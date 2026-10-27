@@ -1,45 +1,31 @@
-# [Project name]
+# Raahi (راہی): project context for Replit Agent
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Raahi is a driving theory test prep app for Pakistanis living abroad. Questions are in English with Urdu support. This project is an **academic, solo project** built with AI assistance. Every AI step is logged in `docs/AI_USAGE_LOG.md`.
 
-## Run & Operate
+## Current stage: Milestone 0 (demo prototype)
+Build ONLY what `docs/PRD.md` lists as M0. Screens are in `docs/SCREENS.md`.
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+## Tech rules
+- Expo + React Native + TypeScript + Expo Router. Target Android first (preview in Expo Go).
+- No backend, no login, no database server, no payments, no ads, no AI/LLM feature in the app.
+- Local persistence only: `@react-native-async-storage/async-storage`.
+- Questions come from `data/questions.json` via `src/data/questionRepository.ts`.
+  - Define a `QuestionRepository` interface and a `JsonQuestionRepository` implementation.
+  - Screens must call the repository. Never hard-code questions in components.
+  - A SQLite implementation will replace the JSON one in a later milestone.
+- Never edit, shorten or "improve" the text in `data/questions.json`.
 
-## Stack
+## UI rules
+- App UI is English. Urdu appears only as question content (question, options, explanation).
+- Use the design tokens in `docs/SCREENS.md`. Fonts: Inter (UI), Noto Nastaliq Urdu (Urdu text), loaded with expo-font.
+- Do NOT force RTL for the whole app. Apply right-to-left only to Urdu text blocks (`writingDirection: 'rtl'`, right-aligned, line height about 2x font size).
+- Minimum touch target 48dp. Keep one primary button per screen.
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+## Working rules
+- Do not add features that are not in `docs/PRD.md`. If something is unclear, ask me.
+- Make small, reviewable changes. Keep files short and readable.
+- Add a short comment above each screen naming the requirement IDs it covers (for example `// M0-03, M0-04`).
+- When you finish a task, list the requirement IDs done and the manual test steps.
 
-## Where things live
-
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
-
-## Architecture decisions
-
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+## Content disclaimer (must appear in the app)
+Questions are AI-drafted samples and are not verified. Raahi is not affiliated with any government body.

@@ -1,0 +1,45 @@
+import questionData from '../../data/questions.json';
+
+export type CountryCode = 'UK' | 'ON';
+
+export interface QuizQuestion {
+  id: string;
+  country: CountryCode;
+  category: string;
+  text_en: string;
+  text_ur: string;
+  options_en: [string, string, string, string];
+  options_ur: [string, string, string, string];
+  correct_index: number;
+  explanation_en: string;
+  explanation_ur: string;
+  source_ref: string;
+}
+
+export interface QuestionRepository {
+  getQuestions(country: CountryCode): Promise<QuizQuestion[]>;
+}
+
+export const COUNTRY_LABELS: Record<CountryCode, string> = {
+  UK: 'United Kingdom',
+  ON: 'Ontario, Canada',
+};
+
+const questions = questionData as QuizQuestion[];
+
+export class JsonQuestionRepository implements QuestionRepository {
+  async getQuestions(country: CountryCode): Promise<QuizQuestion[]> {
+    const countryQuestions = questions.filter(
+      (question) => question.country === country,
+    );
+
+    if (countryQuestions.length === 0) {
+      throw new Error(`No questions are available for ${COUNTRY_LABELS[country]}.`);
+    }
+
+    return countryQuestions;
+  }
+}
+
+export const questionRepository: QuestionRepository =
+  new JsonQuestionRepository();

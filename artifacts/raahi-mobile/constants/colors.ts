@@ -14,46 +14,34 @@
 
 const colors = {
   light: {
-    // Legacy aliases (kept for backward compatibility)
-    text: '#0a0a0a',
-    tint: '#2f95dc',
-
-    // Core surfaces
-    background: '#ffffff',
-    foreground: '#0a0a0a',
-
-    // Cards / elevated surfaces
-    card: '#f9f9f9',
-    cardForeground: '#0a0a0a',
-
-    // Primary action color (buttons, links, active states)
-    primary: '#2f95dc',
-    primaryForeground: '#ffffff',
-
-    // Secondary / less-emphasis interactive surfaces
-    secondary: '#f0f0f0',
-    secondaryForeground: '#1a1a1a',
-
-    // Muted / subdued elements (dividers, timestamps, placeholders)
-    muted: '#f0f0f0',
-    mutedForeground: '#737373',
-
-    // Accent highlights (badges, selected items, focus rings)
-    accent: '#f0f0f0',
-    accentForeground: '#1a1a1a',
-
-    // Destructive actions (delete, error states)
-    destructive: '#ef4444',
-    destructiveForeground: '#ffffff',
-
-    // Borders and input outlines
-    border: '#e5e5e5',
-    input: '#e5e5e5',
+    text: '#172033',
+    tint: '#4F46E5',
+    background: '#F8FAFC',
+    foreground: '#172033',
+    card: '#FFFFFF',
+    cardForeground: '#172033',
+    primary: '#4F46E5',
+    primaryForeground: '#FFFFFF',
+    primaryTint: '#EEF2FF',
+    secondary: '#EEF2FF',
+    secondaryForeground: '#172033',
+    muted: '#F1F5F9',
+    mutedForeground: '#64748B',
+    accent: '#EEF2FF',
+    accentForeground: '#172033',
+    destructive: '#DC2626',
+    destructiveForeground: '#FFFFFF',
+    error: '#DC2626',
+    errorBackground: '#FEF2F2',
+    success: '#16A34A',
+    successBackground: '#F0FDF4',
+    warning: '#F59E0B',
+    warningBackground: '#FFFBEB',
+    border: '#E2E8F0',
+    input: '#E2E8F0',
   },
 
-  // Border radius (in px). Sync from the sibling web artifact's --radius
-  // CSS variable. This value applies to cards, buttons, inputs, and modals.
-  radius: 8,
+  radius: 16,
 };
 
 export default colors;

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "UK-001", "country": "UK", "category": "Road rules",
+    "text_en": "Which side of the road do you drive on in the UK?",
+    "text_ur": "برطانیہ میں آپ سڑک کے کس طرف گاڑی چلاتے ہیں؟",
+    "options_en": ["The left", "The right", "Either side", "The middle"],
+    "options_ur": ["بائیں طرف", "دائیں طرف", "کسی بھی طرف", "سڑک کے درمیان میں"],
+    "correct_index": 0,
+    "explanation_en": "In the UK, traffic keeps to the left. This is the same as in Pakistan.",
+    "explanation_ur": "برطانیہ میں ٹریفک سڑک کے بائیں طرف چلتی ہے۔ یہ پاکستان جیسا ہی ہے۔",
+    "source_ref": "UK Highway Code (section to be added)"
+  },
+  {
+    "id": "UK-002", "country": "UK", "category": "Signals",
+    "text_en": "What does a red traffic light mean?",
+    "text_ur": "سرخ ٹریفک لائٹ کا کیا مطلب ہے؟",
+    "options_en": ["Stop and wait behind the stop line", "Slow down", "Proceed with caution", "Stop only if pedestrians are crossing"],
+    "options_ur": ["رک جائیں اور اسٹاپ لائن کے پیچھے انتظار کریں", "رفتار کم کریں", "احتیاط سے آگے بڑھیں", "صرف پیدل چلنے والوں کے لیے رکیں"],
+    "correct_index": 0,
+    "explanation_en": "A red light means you must stop and wait until the light changes.",
+    "explanation_ur": "سرخ بتی کا مطلب ہے کہ آپ کو رکنا ہے اور بتی بدلنے تک انتظار کرنا ہے۔",
+    "source_ref": "UK Highway Code (section to be added)"
+  },
+  {
+    "id": "UK-003", "country": "UK", "category": "Speed limits",
+    "text_en": "What is the national speed limit for cars on a single carriageway road in the UK?",
+    "text_ur": "برطانیہ میں سنگل کیریج وے سڑک پر کاروں کی قومی حد رفتار کیا ہے؟",
+    "options_en": ["30 mph", "50 mph", "60 mph", "70 mph"],
+    "options_ur": ["30 میل فی گھنٹہ", "50 میل فی گھنٹہ", "60 میل فی گھنٹہ", "70 میل فی گھنٹہ"],
+    "correct_index": 2,
+    "explanation_en": "The national speed limit for cars on a single carriageway is 60 mph, unless a lower limit is posted.",
+    "explanation_ur": "کاروں کے لیے سنگل کیریج وے پر قومی حد رفتار 60 میل فی گھنٹہ ہے، جب تک کوئی کم حد نہ لگی ہو۔",
+    "source_ref": "UK Highway Code (section to be added)"
+  },
+  {
+    "id": "UK-004", "country": "UK", "category": "Safe driving",
+    "text_en": "What is the safest choice about using a hand-held phone while driving in the UK?",
+    "text_ur": "برطانیہ میں گاڑی چلاتے ہوئے ہاتھ میں پکڑے موبائل فون کے بارے میں سب سے محفوظ انتخاب کون سا ہے؟",
+    "options_en": ["Do not use it while driving", "Use it only at traffic lights", "Use it only on motorways", "Use it only in slow traffic"],
+    "options_ur": ["گاڑی چلاتے ہوئے اسے استعمال نہ کریں", "صرف ٹریفک لائٹ پر", "صرف موٹروے پر", "صرف سست ٹریفک میں"],
+    "correct_index": 0,
+    "explanation_en": "Using a hand-held phone while driving is illegal, including when stopped at traffic lights.",
+    "explanation_ur": "گاڑی چلاتے ہوئے ہاتھ میں پکڑا فون استعمال کرنا غیر قانونی ہے، ٹریفک لائٹ پر رکنے کے دوران بھی۔",
+    "source_ref": "UK Highway Code (section to be added)"
+  },
+  {
+    "id": "ON-001", "country": "ON", "category": "Road rules",
+    "text_en": "Which side of the road do you drive on in Ontario?",
+    "text_ur": "آنٹاریو میں آپ سڑک کے کس طرف گاڑی چلاتے ہیں؟",
+    "options_en": ["The left", "The right", "Either side", "The middle"],
+    "options_ur": ["بائیں طرف", "دائیں طرف", "کسی بھی طرف", "سڑک کے درمیان میں"],
+    "correct_index": 1,
+    "explanation_en": "Ontario traffic keeps to the right. This is different from Pakistan, where traffic keeps to the left.",
+    "explanation_ur": "آنٹاریو میں ٹریفک سڑک کے دائیں طرف چلتی ہے۔ یہ پاکستان سے مختلف ہے، جہاں ٹریفک بائیں طرف چلتی ہے۔",
+    "source_ref": "Ontario Driver's Handbook (section to be added)"
+  },
+  {
+    "id": "ON-002", "country": "ON", "category": "School buses",
+    "text_en": "On a typical two-way road, a school bus ahead has its red lights flashing and stop arm out. What must you do?",
+    "text_ur": "ایک عام دو طرفہ سڑک پر، سامنے اسکول بس کی سرخ بتیاں چمک رہی ہوں اور اسٹاپ آرم باہر نکلا ہو تو آپ کو کیا کرنا چاہیے؟",
+    "options_en": ["Stop and wait until the lights stop flashing and the arm is retracted", "Slow down and pass carefully", "Pass if no children are visible", "Sound your horn and pass"],
+    "options_ur": ["رک جائیں اور بتیاں بند ہونے اور اسٹاپ آرم اندر جانے تک انتظار کریں", "رفتار کم کریں اور احتیاط سے گزر جائیں", "اگر بچے نظر نہ آئیں تو گزر جائیں", "ہارن بجائیں اور گزر جائیں"],
+    "correct_index": 0,
+    "explanation_en": "Traffic must stop for a school bus with flashing red lights.",
+    "explanation_ur": "اسکول بس کی سرخ بتیاں چمک رہی ہوں تو ٹریفک کو رکنا ہوتا ہے۔",
+    "source_ref": "Ontario Driver's Handbook (section to be added)"
+  },
+  {
+    "id": "ON-003", "country": "ON", "category": "Speed limits",
+    "text_en": "In Ontario cities and towns, what is the speed limit if no sign is posted?",
+    "text_ur": "اگر کوئی نشان نہ لگا ہو تو آنٹاریو کے شہروں اور قصبوں میں رفتار کی حد کیا ہے؟",
+    "options_en": ["40 km/h", "50 km/h", "60 km/h", "80 km/h"],
+    "options_ur": ["40 کلومیٹر فی گھنٹہ", "50 کلومیٹر فی گھنٹہ", "60 کلومیٹر فی گھنٹہ", "80 کلومیٹر فی گھنٹہ"],
+    "correct_index": 1,
+    "explanation_en": "With no sign posted, the usual limit in cities and towns is 50 km/h.",
+    "explanation_ur": "نشان نہ ہونے پر شہروں اور قصبوں میں عام حد 50 کلومیٹر فی گھنٹہ ہے۔",
+    "source_ref": "Ontario Driver's Handbook (section to be added)"
+  },
+  {
+    "id": "ON-004", "country": "ON", "category": "Signals",
+    "text_en": "When may you turn right on a red light in Ontario?",
+    "text_ur": "آنٹاریو میں سرخ بتی پر دائیں مڑنا کب جائز ہے؟",
+    "options_en": ["Never", "After a full stop, when safe, unless a sign forbids it", "Only with a green arrow", "Only at night"],
+    "options_ur": ["کبھی نہیں", "مکمل رکنے کے بعد، جب محفوظ ہو اور کوئی نشان منع نہ کرے", "صرف سبز تیر کے ساتھ", "صرف رات کو"],
+    "correct_index": 1,
+    "explanation_en": "You may turn right after coming to a full stop when it is safe, unless a sign prohibits it.",
+    "explanation_ur": "مکمل رکنے کے بعد اور راستہ محفوظ ہونے پر دائیں مڑا جا سکتا ہے، سوائے اس کے کہ نشان اس کو منع کرے۔",
+    "source_ref": "Ontario Driver's Handbook (section to be added)"
+  }
+]
