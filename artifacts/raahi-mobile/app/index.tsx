@@ -1,4 +1,4 @@
-// M0-01, M0-05, M0-06
+// M0-01, M0-05, M0-06, M2-02
 import { useCallback, useState } from 'react';
 import {
   Pressable,
@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
+import { EXAM_CONFIGS } from '@/src/config/exams';
 import {
   COUNTRY_LABELS,
   questionRepository,
@@ -20,6 +21,8 @@ import {
   loadLastResult,
   type LastQuizResult,
 } from '@/src/data/resultStorage';
+
+type PracticeMode = 'quiz' | 'mock';
 
 const countryChoices: {
   code: CountryCode;
@@ -50,9 +53,13 @@ export default function HomeScreen() {
     null,
   );
   const [selectedTopic, setSelectedTopic] = useState('All');
+  const [selectedMode, setSelectedMode] = useState<PracticeMode>('quiz');
   const topicChoices = selectedCountry
     ? ['All', ...questionRepository.getTopics(selectedCountry)]
     : [];
+  const availableQuestionCount = selectedCountry
+    ? questionRepository.getQuestionCount(selectedCountry)
+    : 0;
 
   useFocusEffect(
     useCallback(() => {
@@ -120,11 +127,12 @@ export default function HomeScreen() {
                 accessibilityState={{
                   selected: selectedCountry === choice.code,
                 }}
-                accessibilityLabel={`Start ${choice.title} quiz`}
+                accessibilityLabel={`Select ${choice.title}`}
                 testID={`country-button-${choice.code.toLowerCase()}`}
                 onPress={() => {
                   setSelectedCountry(choice.code);
                   setSelectedTopic('All');
+                  setSelectedMode('quiz');
                 }}
                 style={({ pressed }) => [
                   styles.countryCard,
@@ -172,60 +180,134 @@ export default function HomeScreen() {
         </View>
 
         {selectedCountry ? (
-          <View style={styles.topicSection}>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              Choose a topic
-            </Text>
-            <View style={styles.topicList}>
-              {topicChoices.map((topic) => {
-                const isSelected = selectedTopic === topic;
-                return (
-                  <Pressable
-                    key={topic}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: isSelected }}
-                    testID={`topic-filter-${topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                    onPress={() => setSelectedTopic(topic)}
-                    style={({ pressed }) => [
-                      styles.topicChip,
-                      {
-                        backgroundColor: isSelected
-                          ? colors.primaryTint
-                          : colors.card,
-                        borderColor: isSelected ? colors.primary : colors.border,
-                        opacity: pressed ? 0.76 : 1,
-                      },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.topicChipText,
+          <View style={styles.practiceSection}>
+            <View style={styles.modeSection}>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                Choose a practice mode
+              </Text>
+              <View style={styles.modeOptions}>
+                {([
+                  ['quiz', 'Quiz'],
+                  ['mock', 'Mock test'],
+                ] as const).map(([mode, title]) => {
+                  const isSelected = selectedMode === mode;
+                  return (
+                    <Pressable
+                      key={mode}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: isSelected }}
+                      testID={`practice-mode-${mode}`}
+                      onPress={() => setSelectedMode(mode)}
+                      style={({ pressed }) => [
+                        styles.modeOption,
                         {
-                          color: isSelected
+                          backgroundColor: isSelected
+                            ? colors.primaryTint
+                            : colors.card,
+                          borderColor: isSelected
                             ? colors.primary
-                            : colors.foreground,
+                            : colors.border,
+                          opacity: pressed ? 0.76 : 1,
                         },
                       ]}
                     >
-                      {topic}
-                    </Text>
-                  </Pressable>
-                );
-              })}
+                      <Text
+                        style={[
+                          styles.modeTitle,
+                          {
+                            color: isSelected
+                              ? colors.primary
+                              : colors.foreground,
+                          },
+                        ]}
+                      >
+                        {title}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              {selectedMode === 'mock' &&
+              availableQuestionCount <
+                EXAM_CONFIGS[selectedCountry].totalQuestions ? (
+                <Text
+                  style={[styles.availabilityNote, { color: colors.mutedForeground }]}
+                >
+                  Only {availableQuestionCount} questions available
+                </Text>
+              ) : null}
             </View>
+
+            {selectedMode === 'quiz' ? (
+              <View style={styles.topicSection}>
+                <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                  Choose a topic
+                </Text>
+                <View style={styles.topicList}>
+                  {topicChoices.map((topic) => {
+                    const isSelected = selectedTopic === topic;
+                    return (
+                      <Pressable
+                        key={topic}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: isSelected }}
+                        testID={`topic-filter-${topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                        onPress={() => setSelectedTopic(topic)}
+                        style={({ pressed }) => [
+                          styles.topicChip,
+                          {
+                            backgroundColor: isSelected
+                              ? colors.primaryTint
+                              : colors.card,
+                            borderColor: isSelected
+                              ? colors.primary
+                              : colors.border,
+                            opacity: pressed ? 0.76 : 1,
+                          },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.topicChipText,
+                            {
+                              color: isSelected
+                                ? colors.primary
+                                : colors.foreground,
+                            },
+                          ]}
+                        >
+                          {topic}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+            ) : null}
+
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`Start ${selectedTopic === 'All' ? 'all topics' : selectedTopic} practice`}
+              accessibilityLabel={
+                selectedMode === 'mock' ? 'Start mock test' : 'Start quiz'
+              }
               testID="start-practice"
-              onPress={() =>
+              onPress={() => {
+                if (selectedMode === 'mock') {
+                  router.push({
+                    pathname: '/mock',
+                    params: { country: selectedCountry },
+                  });
+                  return;
+                }
+
                 router.push({
                   pathname: '/quiz',
                   params: {
                     country: selectedCountry,
                     ...(selectedTopic !== 'All' ? { topic: selectedTopic } : {}),
                   },
-                })
-              }
+                });
+              }}
               style={({ pressed }) => [
                 styles.startButton,
                 {
@@ -240,7 +322,7 @@ export default function HomeScreen() {
                   { color: colors.primaryForeground },
                 ]}
               >
-                Start practice
+                {selectedMode === 'mock' ? 'Start mock test' : 'Start quiz'}
               </Text>
               <Feather
                 name="arrow-right"
@@ -316,6 +398,29 @@ const styles = StyleSheet.create({
     lineHeight: 28,
   },
   countryList: { gap: 12 },
+  practiceSection: { gap: 20 },
+  modeSection: { gap: 12 },
+  modeOptions: { flexDirection: 'row', gap: 12 },
+  modeOption: {
+    flex: 1,
+    minHeight: 56,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+  },
+  modeTitle: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  availabilityNote: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 12,
+    lineHeight: 17,
+  },
   topicSection: { gap: 14 },
   topicList: {
     flexDirection: 'row',

@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
+import { LanguageToggle, type Language } from '@/components/LanguageToggle';
 import { useColors } from '@/hooks/useColors';
 import {
   COUNTRY_LABELS,
@@ -18,8 +19,6 @@ import {
   type CountryCode,
   type QuizQuestion,
 } from '@/src/data/questionRepository';
-
-type Language = 'en' | 'ur';
 
 function parseCountry(value: string | string[] | undefined): CountryCode | null {
   if (value === 'UK' || value === 'ON') return value;
@@ -95,6 +94,7 @@ export default function QuizScreen() {
           country,
           score: String(score),
           total: String(questions.length),
+          finishedAt: new Date().toISOString(),
         },
       });
       return;
@@ -175,61 +175,7 @@ export default function QuizScreen() {
           <Text style={[styles.questionCount, { color: colors.foreground }]}>
             Question {questionIndex + 1}/{questions.length}
           </Text>
-          <View
-            accessibilityRole="tablist"
-            style={[styles.languageToggle, { backgroundColor: colors.muted }]}
-          >
-            <Pressable
-              accessibilityRole="tab"
-              accessibilityState={{ selected: language === 'en' }}
-              testID="language-en"
-              onPress={() => setLanguage('en')}
-              style={[
-                styles.languageOption,
-                language === 'en' && [
-                  styles.languageSelected,
-                  { backgroundColor: colors.primary },
-                ],
-              ]}
-            >
-              <Text
-                style={[
-                  styles.languageText,
-                  { color: language === 'en' ? colors.primaryForeground : colors.foreground },
-                ]}
-              >
-                EN
-              </Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="tab"
-              accessibilityState={{ selected: language === 'ur' }}
-              testID="language-ur"
-              onPress={() => setLanguage('ur')}
-              style={[
-                styles.languageOption,
-                language === 'ur' && [
-                  styles.languageSelected,
-                  { backgroundColor: colors.primary },
-                ],
-              ]}
-            >
-              <Text
-                style={[
-                  styles.languageText,
-                  styles.urduToggle,
-                  {
-                    color:
-                      language === 'ur'
-                        ? colors.primaryForeground
-                        : colors.foreground,
-                  },
-                ]}
-              >
-                اردو
-              </Text>
-            </Pressable>
-          </View>
+          <LanguageToggle language={language} onChange={setLanguage} />
         </View>
 
         <View
@@ -438,31 +384,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_500Medium',
     fontSize: 14,
     lineHeight: 20,
-  },
-  languageToggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: 999,
-    padding: 4,
-  },
-  languageOption: {
-    minWidth: 48,
-    minHeight: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 999,
-    paddingHorizontal: 12,
-  },
-  languageSelected: {},
-  languageText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 12,
-    lineHeight: 16,
-  },
-  urduToggle: {
-    fontFamily: 'NotoNastaliqUrdu_400Regular',
-    fontSize: 14,
-    lineHeight: 28,
   },
   progressTrack: { height: 8, borderRadius: 99, overflow: 'hidden' },
   progressFill: { height: '100%', borderRadius: 99 },

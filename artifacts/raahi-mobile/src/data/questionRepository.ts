@@ -22,6 +22,11 @@ export interface QuizQuestion {
 export interface QuestionRepository {
   getQuestions(country: CountryCode, topic?: string): Promise<QuizQuestion[]>;
   getTopics(country: CountryCode): string[];
+  getQuestionCount(country: CountryCode): number;
+  getRandomQuestions(
+    country: CountryCode,
+    totalQuestions: number,
+  ): Promise<QuizQuestion[]>;
 }
 
 export const COUNTRY_LABELS: Record<CountryCode, string> = {
@@ -56,6 +61,24 @@ export class JsonQuestionRepository implements QuestionRepository {
           .map((question) => question.topic),
       ),
     ];
+  }
+
+  getQuestionCount(country: CountryCode): number {
+    return questions.filter((question) => question.country === country).length;
+  }
+
+  async getRandomQuestions(
+    country: CountryCode,
+    totalQuestions: number,
+  ): Promise<QuizQuestion[]> {
+    const pool = await this.getQuestions(country);
+    for (let index = pool.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [pool[index], pool[swapIndex]] = [pool[swapIndex], pool[index]];
+    }
+
+    const requestedCount = Math.max(0, Math.floor(totalQuestions));
+    return pool.slice(0, Math.min(requestedCount, pool.length));
   }
 }
 

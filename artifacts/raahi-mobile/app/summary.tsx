@@ -1,4 +1,4 @@
-// M0-03, M0-05
+// M0-03, M0-05, M2-04
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -7,6 +7,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
 import type { CountryCode } from '@/src/data/questionRepository';
 import { saveLastResult } from '@/src/data/resultStorage';
+import { saveAttempt } from '@/src/storage/attempts';
 
 function parseCountry(value: string | string[] | undefined): CountryCode | null {
   if (value === 'UK' || value === 'ON') return value;
@@ -19,10 +20,19 @@ export default function SummaryScreen() {
     country?: string | string[];
     score?: string | string[];
     total?: string | string[];
+    finishedAt?: string | string[];
   }>();
   const country = parseCountry(params.country);
   const scoreValue = Array.isArray(params.score) ? params.score[0] : params.score;
   const totalValue = Array.isArray(params.total) ? params.total[0] : params.total;
+  const finishedAtValue = Array.isArray(params.finishedAt)
+    ? params.finishedAt[0]
+    : params.finishedAt;
+  const [fallbackFinishedAt] = useState(() => new Date().toISOString());
+  const finishedAt =
+    finishedAtValue && !Number.isNaN(Date.parse(finishedAtValue))
+      ? finishedAtValue
+      : fallbackFinishedAt;
   const score = Number(scoreValue);
   const total = Number(totalValue);
   const validResult =
@@ -42,12 +52,21 @@ export default function SummaryScreen() {
     }
 
     let active = true;
-    saveLastResult({
-      country,
-      score,
-      total,
-      savedAt: new Date().toISOString(),
-    })
+    Promise.all([
+      saveLastResult({
+        country,
+        score,
+        total,
+        savedAt: finishedAt,
+      }),
+      saveAttempt({
+        country,
+        score,
+        total,
+        finishedAt,
+        type: 'quiz',
+      }),
+    ])
       .then(() => {
         if (active) {
           setSaved(true);
@@ -63,7 +82,7 @@ export default function SummaryScreen() {
     return () => {
       active = false;
     };
-  }, [country, score, total, validResult]);
+  }, [country, finishedAt, score, total, validResult]);
 
   if (!validResult || !country) return null;
 
