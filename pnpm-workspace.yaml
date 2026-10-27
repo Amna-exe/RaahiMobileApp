@@ -39,6 +39,13 @@ minimumReleaseAgeExclude:
   - expo-router
   - expo-modules-cli
   - '@expo/fingerprint'
+  - expo-file-system
+  - expo-modules-core
+  - babel-preset-expo
+  - '@expo/metro-config'
+  - '@expo/cli'
+  - '@expo/router-server'
+  - expo-modules-jsi
 
 packages:
   - artifacts/*
