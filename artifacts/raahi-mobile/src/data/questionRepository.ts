@@ -6,6 +6,7 @@ export interface QuizQuestion {
   id: string;
   country: CountryCode;
   category: string;
+  topic: string;
   text_en: string;
   text_ur: string;
   options_en: [string, string, string, string];
@@ -14,10 +15,13 @@ export interface QuizQuestion {
   explanation_en: string;
   explanation_ur: string;
   source_ref: string;
+  source: string;
+  source_url: string;
 }
 
 export interface QuestionRepository {
-  getQuestions(country: CountryCode): Promise<QuizQuestion[]>;
+  getQuestions(country: CountryCode, topic?: string): Promise<QuizQuestion[]>;
+  getTopics(country: CountryCode): string[];
 }
 
 export const COUNTRY_LABELS: Record<CountryCode, string> = {
@@ -28,9 +32,13 @@ export const COUNTRY_LABELS: Record<CountryCode, string> = {
 const questions = questionData as QuizQuestion[];
 
 export class JsonQuestionRepository implements QuestionRepository {
-  async getQuestions(country: CountryCode): Promise<QuizQuestion[]> {
+  async getQuestions(
+    country: CountryCode,
+    topic?: string,
+  ): Promise<QuizQuestion[]> {
     const countryQuestions = questions.filter(
-      (question) => question.country === country,
+      (question) =>
+        question.country === country && (!topic || question.topic === topic),
     );
 
     if (countryQuestions.length === 0) {
@@ -38,6 +46,16 @@ export class JsonQuestionRepository implements QuestionRepository {
     }
 
     return countryQuestions;
+  }
+
+  getTopics(country: CountryCode): string[] {
+    return [
+      ...new Set(
+        questions
+          .filter((question) => question.country === country)
+          .map((question) => question.topic),
+      ),
+    ];
   }
 }
 

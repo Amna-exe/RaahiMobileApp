@@ -28,10 +28,13 @@ function parseCountry(value: string | string[] | undefined): CountryCode | null 
 
 export default function QuizScreen() {
   const colors = useColors();
-  const { country: rawCountry } = useLocalSearchParams<{
+  const { country: rawCountry, topic: rawTopic } = useLocalSearchParams<{
     country?: string | string[];
+    topic?: string | string[];
   }>();
   const country = parseCountry(rawCountry);
+  const topic =
+    typeof rawTopic === 'string' && rawTopic !== 'All' ? rawTopic : undefined;
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -49,7 +52,7 @@ export default function QuizScreen() {
     let active = true;
     setLoading(true);
     questionRepository
-      .getQuestions(country)
+      .getQuestions(country, topic)
       .then((loadedQuestions) => {
         if (active) {
           setQuestions(loadedQuestions);
@@ -68,7 +71,7 @@ export default function QuizScreen() {
     return () => {
       active = false;
     };
-  }, [country]);
+  }, [country, topic]);
 
   const question = questions[questionIndex];
   const answered = selectedAnswer !== null;
@@ -344,7 +347,7 @@ export default function QuizScreen() {
                   { color: colors.mutedForeground },
                 ]}
               >
-                Source: {question.source_ref} (sample, not verified)
+                Source: {question.source}
               </Text>
             </View>
             <Pressable

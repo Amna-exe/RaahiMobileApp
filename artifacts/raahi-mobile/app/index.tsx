@@ -13,6 +13,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
 import {
   COUNTRY_LABELS,
+  questionRepository,
   type CountryCode,
 } from '@/src/data/questionRepository';
 import {
@@ -45,6 +46,13 @@ export default function HomeScreen() {
   const colors = useColors();
   const [lastResult, setLastResult] = useState<LastQuizResult | null>(null);
   const [resultError, setResultError] = useState<string | null>(null);
+  const [selectedCountry, setSelectedCountry] = useState<CountryCode | null>(
+    null,
+  );
+  const [selectedTopic, setSelectedTopic] = useState('All');
+  const topicChoices = selectedCountry
+    ? ['All', ...questionRepository.getTopics(selectedCountry)]
+    : [];
 
   useFocusEffect(
     useCallback(() => {
@@ -109,19 +117,23 @@ export default function HomeScreen() {
               <Pressable
                 key={choice.code}
                 accessibilityRole="button"
+                accessibilityState={{
+                  selected: selectedCountry === choice.code,
+                }}
                 accessibilityLabel={`Start ${choice.title} quiz`}
                 testID={`country-button-${choice.code.toLowerCase()}`}
-                onPress={() =>
-                  router.push({
-                    pathname: '/quiz',
-                    params: { country: choice.code },
-                  })
-                }
+                onPress={() => {
+                  setSelectedCountry(choice.code);
+                  setSelectedTopic('All');
+                }}
                 style={({ pressed }) => [
                   styles.countryCard,
                   {
                     backgroundColor: colors.card,
-                    borderColor: colors.border,
+                    borderColor:
+                      selectedCountry === choice.code
+                        ? colors.primary
+                        : colors.border,
                     opacity: pressed ? 0.76 : 1,
                   },
                 ]}
@@ -158,6 +170,86 @@ export default function HomeScreen() {
             ))}
           </View>
         </View>
+
+        {selectedCountry ? (
+          <View style={styles.topicSection}>
+            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+              Choose a topic
+            </Text>
+            <View style={styles.topicList}>
+              {topicChoices.map((topic) => {
+                const isSelected = selectedTopic === topic;
+                return (
+                  <Pressable
+                    key={topic}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
+                    testID={`topic-filter-${topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                    onPress={() => setSelectedTopic(topic)}
+                    style={({ pressed }) => [
+                      styles.topicChip,
+                      {
+                        backgroundColor: isSelected
+                          ? colors.primaryTint
+                          : colors.card,
+                        borderColor: isSelected ? colors.primary : colors.border,
+                        opacity: pressed ? 0.76 : 1,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.topicChipText,
+                        {
+                          color: isSelected
+                            ? colors.primary
+                            : colors.foreground,
+                        },
+                      ]}
+                    >
+                      {topic}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Start ${selectedTopic === 'All' ? 'all topics' : selectedTopic} practice`}
+              testID="start-practice"
+              onPress={() =>
+                router.push({
+                  pathname: '/quiz',
+                  params: {
+                    country: selectedCountry,
+                    ...(selectedTopic !== 'All' ? { topic: selectedTopic } : {}),
+                  },
+                })
+              }
+              style={({ pressed }) => [
+                styles.startButton,
+                {
+                  backgroundColor: colors.primary,
+                  opacity: pressed ? 0.82 : 1,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.startButtonText,
+                  { color: colors.primaryForeground },
+                ]}
+              >
+                Start practice
+              </Text>
+              <Feather
+                name="arrow-right"
+                size={18}
+                color={colors.primaryForeground}
+              />
+            </Pressable>
+          </View>
+        ) : null}
 
         {lastResult ? (
           <View
@@ -224,6 +316,38 @@ const styles = StyleSheet.create({
     lineHeight: 28,
   },
   countryList: { gap: 12 },
+  topicSection: { gap: 14 },
+  topicList: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  topicChip: {
+    minHeight: 48,
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 16,
+  },
+  topicChipText: {
+    fontFamily: 'Inter_500Medium',
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  startButton: {
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    borderRadius: 12,
+    paddingHorizontal: 18,
+  },
+  startButtonText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 16,
+    lineHeight: 24,
+  },
   countryCard: {
     minHeight: 88,
     flexDirection: 'row',
