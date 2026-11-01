@@ -4,15 +4,25 @@
     "slug": "raahi-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/raahi-icon.png",
+    "icon": "./assets/images/icon.png",
     "scheme": "raahi-mobile",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false
     },
-    "android": {},
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#3525CD"
+      }
+    },
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#3525CD"
+    },
     "web": {
-      "favicon": "./assets/images/raahi-icon.png"
+      "favicon": "./assets/images/icon.png"
     },
     "plugins": ["expo-router"],
     "experiments": {

@@ -21,6 +21,7 @@ const colors = {
     card: '#FFFFFF',
     cardForeground: '#172033',
     primary: '#4F46E5',
+    primaryContainer: '#3525CD',
     primaryForeground: '#FFFFFF',
     primaryTint: '#EEF2FF',
     secondary: '#EEF2FF',
@@ -37,11 +38,24 @@ const colors = {
     successBackground: '#F0FDF4',
     warning: '#F59E0B',
     warningBackground: '#FFFBEB',
+    onSurfaceVariant: '#464555',
+    outlineVariant: '#C7C4D8',
     border: '#E2E8F0',
     input: '#E2E8F0',
+    surface: '#FAF9FF',
+    surfaceLow: '#F1F3FF',
+    surfaceContainer: '#E9EDFF',
+    surfaceHigh: '#E1E8FF',
+    primaryFixed: '#E2DFFF',
+    secondaryFixed: '#EADDFF',
+    outline: '#777587',
+    successBg: '#F0FDF4',
+    errorBg: '#FEF2F2',
   },
 
   radius: 16,
+  cardRadius: 12,
+  buttonRadius: 12,
 };
 
 export default colors;

@@ -20,6 +20,8 @@ if (!Array.isArray(questions)) {
 
 const badQuestions = new Map();
 const seenIds = new Set();
+const seenEnglishText = new Set();
+const seenUrduText = new Set();
 
 function addProblem(id, problem) {
   if (!badQuestions.has(id)) badQuestions.set(id, []);
@@ -34,6 +36,24 @@ questions.forEach((question, index) => {
 
   if (seenIds.has(id)) addProblem(id, 'duplicate id');
   seenIds.add(id);
+
+  if (
+    typeof question?.text_en !== 'string' ||
+    !question.text_en.trim() ||
+    typeof question?.text_ur !== 'string' ||
+    !question.text_ur.trim()
+  ) {
+    addProblem(id, 'English and Urdu question text must be non-empty');
+  }
+
+  if (seenEnglishText.has(question?.text_en)) {
+    addProblem(id, 'duplicate English question text');
+  }
+  if (seenUrduText.has(question?.text_ur)) {
+    addProblem(id, 'duplicate Urdu question text');
+  }
+  seenEnglishText.add(question?.text_en);
+  seenUrduText.add(question?.text_ur);
 
   const englishOptions = question?.options_en;
   const urduOptions = question?.options_ur;
@@ -75,6 +95,23 @@ questions.forEach((question, index) => {
 
   if (typeof question?.source !== 'string' || !question.source.trim()) {
     addProblem(id, 'source must be present');
+  }
+
+  if (
+    question?.source_url !== undefined &&
+    question.source_url !== '' &&
+    (typeof question.source_url !== 'string' ||
+      !question.source_url.startsWith('https://'))
+  ) {
+    addProblem(id, 'source_url must start with https:// when present');
+  }
+
+  if (
+    question?.review_status !== undefined &&
+    question.review_status !== 'unverified' &&
+    question.review_status !== 'verified'
+  ) {
+    addProblem(id, 'review_status must be unverified or verified when present');
   }
 });
 

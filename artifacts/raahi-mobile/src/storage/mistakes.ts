@@ -12,7 +12,18 @@ export interface MockMistake {
   type: 'mock';
 }
 
-function isMockMistake(value: unknown): value is MockMistake {
+export interface PracticeMistake {
+  country: CountryCode;
+  questionId: string;
+  selectedIndex: number;
+  correctIndex: number;
+  finishedAt: string;
+  type: 'practice';
+}
+
+type StoredMistake = MockMistake | PracticeMistake;
+
+function isStoredMistake(value: unknown): value is StoredMistake {
   if (typeof value !== 'object' || value === null) return false;
   const record = value as Record<string, unknown>;
   return (
@@ -22,17 +33,22 @@ function isMockMistake(value: unknown): value is MockMistake {
     Number.isInteger(record.correctIndex) &&
     typeof record.finishedAt === 'string' &&
     !Number.isNaN(Date.parse(record.finishedAt)) &&
-    record.type === 'mock'
+    (record.type === 'mock' || record.type === 'practice')
   );
 }
 
 export async function loadMockMistakes(): Promise<MockMistake[]> {
+  const mistakes = await loadMistakes();
+  return mistakes.filter((mistake): mistake is MockMistake => mistake.type === 'mock');
+}
+
+async function loadMistakes(): Promise<StoredMistake[]> {
   const stored = await AsyncStorage.getItem(MISTAKES_KEY);
   if (stored === null) return [];
 
   const parsed: unknown = JSON.parse(stored);
-  if (!Array.isArray(parsed) || !parsed.every(isMockMistake)) {
-    throw new Error('Saved mock mistakes have an invalid format.');
+  if (!Array.isArray(parsed) || !parsed.every(isStoredMistake)) {
+    throw new Error('Saved mistakes have an invalid format.');
   }
 
   return parsed;
@@ -43,7 +59,7 @@ export async function saveMockMistakes(
 ): Promise<void> {
   if (mistakes.length === 0) return;
 
-  const existing = await loadMockMistakes();
+  const existing = await loadMistakes();
   const merged = [...existing];
   for (const mistake of mistakes) {
     const alreadySaved = merged.some(
@@ -56,4 +72,22 @@ export async function saveMockMistakes(
   }
 
   await AsyncStorage.setItem(MISTAKES_KEY, JSON.stringify(merged));
+}
+
+export async function savePracticeMistake(
+  mistake: PracticeMistake,
+): Promise<void> {
+  const existing = await loadMistakes();
+  const alreadySaved = existing.some(
+    (saved) =>
+      saved.type === 'practice' &&
+      saved.country === mistake.country &&
+      saved.questionId === mistake.questionId,
+  );
+  if (alreadySaved) return;
+
+  await AsyncStorage.setItem(
+    MISTAKES_KEY,
+    JSON.stringify([mistake, ...existing]),
+  );
 }

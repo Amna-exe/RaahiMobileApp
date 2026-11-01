@@ -1,0 +1,34 @@
+[
+  {
+    "id": "UK-R1",
+    "country": "UK",
+    "topic": "Driving side",
+    "tip_en": "Your lane position should feel familiar. Stay alert at roundabouts and junctions, where the local rules still need learning.",
+    "tip_ur": "سڑک پر آپ کی لین کی پوزیشن جانی پہچانی لگے گی۔ گول چکروں اور چوراہوں پر خاص طور پر چوکس رہیں، کیونکہ وہاں کے مقامی قواعد پھر بھی سیکھنے ہوتے ہیں۔",
+    "source_ref": "UK Highway Code"
+  },
+  {
+    "id": "UK-R2",
+    "country": "UK",
+    "topic": "Speed units",
+    "tip_en": "A 30 mph limit is about 48 km/h. Do not read UK signs as km/h.",
+    "tip_ur": "30 میل فی گھنٹہ تقریباً 48 کلومیٹر فی گھنٹہ کے برابر ہے۔ برطانوی نشانات کو کلومیٹر فی گھنٹہ نہ سمجھیں۔",
+    "source_ref": "UK Highway Code"
+  },
+  {
+    "id": "ON-R1",
+    "country": "ON",
+    "topic": "Driving side",
+    "tip_en": "This is the opposite of Pakistan. Take extra care at junctions, when turning and when entering a road.",
+    "tip_ur": "یہ پاکستان کے بالکل برعکس ہے۔ چوراہوں پر، مڑتے وقت اور سڑک میں داخل ہوتے وقت خاص احتیاط کریں۔",
+    "source_ref": "Ontario Driver's Handbook"
+  },
+  {
+    "id": "ON-R2",
+    "country": "ON",
+    "topic": "Speed units",
+    "tip_en": "The unit is the same as in Pakistan, but check the posted sign every time, because limits differ by road.",
+    "tip_ur": "اکائی پاکستان جیسی ہی ہے، لیکن ہر بار لگا ہوا نشان دیکھیں، کیونکہ مختلف سڑکوں پر حدیں مختلف ہوتی ہیں۔",
+    "source_ref": "Ontario Driver's Handbook"
+  }
+]

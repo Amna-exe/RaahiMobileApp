@@ -14,6 +14,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { LanguageToggle, type Language } from '@/components/LanguageToggle';
 import { useColors } from '@/hooks/useColors';
 import { EXAM_CONFIGS } from '@/src/config/exams';
+import { loadSettings } from '@/src/storage/settings';
 import {
   COUNTRY_LABELS,
   questionRepository,
@@ -48,6 +49,9 @@ export default function MockScreen() {
   const [isReviewing, setIsReviewing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  useEffect(() => {
+    loadSettings().then((settings) => setLanguage(settings.language));
+  }, []);
   const deadlineRef = useRef<number | null>(null);
   const submittedRef = useRef(false);
   const submitRef = useRef<() => void>(() => undefined);

@@ -20,6 +20,7 @@ import {
   type QuizQuestion,
 } from '@/src/data/questionRepository';
 import { loadMockMistakes } from '@/src/storage/mistakes';
+import { loadSettings } from '@/src/storage/settings';
 
 interface ReviewedWrongAnswer {
   question: QuizQuestion;
@@ -54,6 +55,9 @@ export default function MockReviewScreen() {
   const [wrongAnswers, setWrongAnswers] = useState<ReviewedWrongAnswer[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  useEffect(() => {
+    loadSettings().then((settings) => setLanguage(settings.language));
+  }, []);
 
   useEffect(() => {
     if (

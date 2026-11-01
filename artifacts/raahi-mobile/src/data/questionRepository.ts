@@ -16,7 +16,9 @@ export interface QuizQuestion {
   explanation_ur: string;
   source_ref: string;
   source: string;
-  source_url: string;
+  source_url?: string;
+  review_status?: 'unverified' | 'verified';
+  image?: string;
 }
 
 export interface QuestionRepository {

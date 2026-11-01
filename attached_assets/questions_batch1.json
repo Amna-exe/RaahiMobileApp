@@ -1,0 +1,322 @@
+[
+  {
+    "id": "UK-B1-01", "country": "UK", "topic": "Safety margins",
+    "question_en": "In good conditions, what is the typical overall stopping distance at 70 mph?",
+    "question_ur": "اچھے حالات میں 70 میل فی گھنٹہ پر عمومی مجموعی رکنے کا فاصلہ کتنا ہوتا ہے؟",
+    "options": [
+      {"en": "53 metres", "ur": "53 میٹر"},
+      {"en": "73 metres", "ur": "73 میٹر"},
+      {"en": "96 metres", "ur": "96 میٹر"},
+      {"en": "120 metres", "ur": "120 میٹر"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "The Highway Code gives about 96 metres at 70 mph. This is thinking distance plus braking distance.",
+    "explanation_ur": "ہائی وے کوڈ کے مطابق 70 میل فی گھنٹہ پر یہ فاصلہ تقریباً 96 میٹر ہے۔ یہ سوچنے کے فاصلے اور بریک لگانے کے فاصلے کا مجموعہ ہے۔",
+    "source": "Highway Code, Rule 126",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+  },
+  {
+    "id": "UK-B1-02", "country": "UK", "topic": "Safety margins",
+    "question_en": "In good, dry conditions, what is the minimum time gap you should leave between you and the vehicle in front?",
+    "question_ur": "اچھے خشک حالات میں آگے والی گاڑی سے کم از کم کتنے وقت کا فاصلہ رکھنا چاہیے؟",
+    "options": [
+      {"en": "One second", "ur": "ایک سیکنڈ"},
+      {"en": "Two seconds", "ur": "دو سیکنڈ"},
+      {"en": "Four seconds", "ur": "چار سیکنڈ"},
+      {"en": "Ten seconds", "ur": "دس سیکنڈ"}
+    ],
+    "correct_index": 1,
+    "explanation_en": "Rule 126 advises at least a two-second gap in good conditions.",
+    "explanation_ur": "رول 126 اچھے حالات میں کم از کم دو سیکنڈ کا فاصلہ رکھنے کی ہدایت دیتا ہے۔",
+    "source": "Highway Code, Rule 126",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+  },
+  {
+    "id": "UK-B1-03", "country": "UK", "topic": "Safety margins",
+    "question_en": "On a wet road, what is the minimum time gap you should leave from the vehicle in front?",
+    "question_ur": "گیلی سڑک پر آگے والی گاڑی سے کم از کم کتنے وقت کا فاصلہ رکھنا چاہیے؟",
+    "options": [
+      {"en": "Two seconds", "ur": "دو سیکنڈ"},
+      {"en": "Three seconds", "ur": "تین سیکنڈ"},
+      {"en": "Four seconds", "ur": "چار سیکنڈ"},
+      {"en": "One second", "ur": "ایک سیکنڈ"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "On wet roads the gap should be at least doubled, so four seconds. Increase it further on icy roads.",
+    "explanation_ur": "گیلی سڑک پر یہ فاصلہ کم از کم دگنا ہونا چاہیے، یعنی چار سیکنڈ۔ برفیلی سڑک پر اسے اور بڑھائیں۔",
+    "source": "Highway Code, Rule 126",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+  },
+  {
+    "id": "UK-B1-04", "country": "UK", "topic": "Seat belts",
+    "question_en": "Who is responsible for making sure a passenger under 14 wears a seat belt or uses a suitable child restraint?",
+    "question_ur": "14 سال سے کم عمر مسافر کے سیٹ بیلٹ یا موزوں چائلڈ سیٹ استعمال کرنے کی ذمہ داری کس پر ہے؟",
+    "options": [
+      {"en": "The passenger", "ur": "مسافر پر"},
+      {"en": "The driver", "ur": "ڈرائیور پر"},
+      {"en": "Only a parent in the car", "ur": "صرف گاڑی میں موجود والدین پر"},
+      {"en": "No one, on short journeys", "ur": "کسی پر نہیں، مختصر سفر میں"}
+    ],
+    "correct_index": 1,
+    "explanation_en": "The driver must make sure children under 14 use a seat belt or an approved child restraint.",
+    "explanation_ur": "ڈرائیور کو یقینی بنانا ہوتا ہے کہ 14 سال سے کم عمر بچے سیٹ بیلٹ یا منظور شدہ چائلڈ سیٹ استعمال کریں۔",
+    "source": "Highway Code, Rule 99",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+  },
+  {
+    "id": "UK-B1-05", "country": "UK", "topic": "Mobile phones",
+    "question_en": "You need to make a phone call while driving. What is correct?",
+    "question_ur": "آپ کو گاڑی چلاتے ہوئے فون کال کرنی ہے۔ درست بات کیا ہے؟",
+    "options": [
+      {"en": "Hold the phone if traffic is slow", "ur": "ٹریفک سست ہو تو فون ہاتھ میں پکڑ لیں"},
+      {"en": "Hold the phone only at red lights", "ur": "صرف سرخ بتی پر فون ہاتھ میں پکڑیں"},
+      {"en": "Do not use a hand-held phone while driving; find a safe place to stop", "ur": "گاڑی چلاتے ہوئے ہاتھ میں پکڑ کر فون استعمال نہ کریں؛ محفوظ جگہ رک کر کال کریں"},
+      {"en": "Hold it if you drive very carefully", "ur": "بہت احتیاط سے چلائیں تو فون پکڑ سکتے ہیں"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "Using a hand-held phone while driving is illegal. Stop in a safe place before calling.",
+    "explanation_ur": "گاڑی چلاتے ہوئے ہاتھ میں پکڑ کر فون استعمال کرنا غیر قانونی ہے۔ کال سے پہلے کسی محفوظ جگہ رکیں۔",
+    "source": "Highway Code, Rule 149",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+  },
+  {
+    "id": "UK-B1-06", "country": "UK", "topic": "Speed limits",
+    "question_en": "What is the national speed limit for cars on a single carriageway road?",
+    "question_ur": "سنگل کیریج وے سڑک پر کاروں کے لیے قومی رفتار کی حد کیا ہے؟",
+    "options": [
+      {"en": "50 mph", "ur": "50 میل فی گھنٹہ"},
+      {"en": "60 mph", "ur": "60 میل فی گھنٹہ"},
+      {"en": "70 mph", "ur": "70 میل فی گھنٹہ"},
+      {"en": "80 mph", "ur": "80 میل فی گھنٹہ"}
+    ],
+    "correct_index": 1,
+    "explanation_en": "Cars and motorcycles may travel up to 60 mph on a single carriageway, unless a sign shows a lower limit. Limits are in miles per hour.",
+    "explanation_ur": "اگر نشان میں کم حد نہ دی ہو تو کاروں اور موٹر سائیکلوں کے لیے سنگل کیریج وے پر حد 60 میل فی گھنٹہ ہے۔ حدیں میل فی گھنٹہ میں ہوتی ہیں۔",
+    "source": "Highway Code, Rule 124",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+  },
+  {
+    "id": "UK-B1-07", "country": "UK", "topic": "Crossings",
+    "question_en": "A pedestrian has stepped onto a zebra crossing ahead of you. What must you do?",
+    "question_ur": "آپ کے آگے زیبرا کراسنگ پر ایک پیدل شخص قدم رکھ چکا ہے۔ آپ کو کیا کرنا چاہیے؟",
+    "options": [
+      {"en": "Sound your horn", "ur": "ہارن بجائیں"},
+      {"en": "Speed up to pass first", "ur": "پہلے گزرنے کے لیے رفتار بڑھائیں"},
+      {"en": "Give way", "ur": "راستہ دیں"},
+      {"en": "Flash your headlights and continue", "ur": "ہیڈ لائٹس چمکائیں اور آگے بڑھیں"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "You must give way once someone has moved onto a zebra crossing.",
+    "explanation_ur": "جب کوئی شخص زیبرا کراسنگ پر قدم رکھ دے تو آپ کو راستہ دینا لازم ہے۔",
+    "source": "Highway Code, Rule 195",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203"
+  },
+  {
+    "id": "UK-B1-08", "country": "UK", "topic": "Alcohol and drugs",
+    "question_en": "What is the legal alcohol limit for drivers in England, Wales and Northern Ireland (per 100 ml of blood)?",
+    "question_ur": "انگلینڈ، ویلز اور شمالی آئرلینڈ میں ڈرائیوروں کے لیے خون کے ہر 100 ملی لیٹر میں الکحل کی قانونی حد کیا ہے؟",
+    "options": [
+      {"en": "20 mg", "ur": "20 ملی گرام"},
+      {"en": "50 mg", "ur": "50 ملی گرام"},
+      {"en": "80 mg", "ur": "80 ملی گرام"},
+      {"en": "100 mg", "ur": "100 ملی گرام"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "The limit is 80 mg per 100 ml of blood. Scotland has a lower limit of 50 mg. The safest choice is not to drink at all if you will drive.",
+    "explanation_ur": "حد خون کے ہر 100 ملی لیٹر میں 80 ملی گرام ہے۔ اسکاٹ لینڈ میں حد کم، یعنی 50 ملی گرام ہے۔ ڈرائیونگ کرنی ہو تو سب سے محفوظ بات بالکل نہ پینا ہے۔",
+    "source": "Highway Code, Alcohol and drugs section (rules 95 to 98)",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+  },
+  {
+    "id": "UK-B1-09", "country": "UK", "topic": "Lights",
+    "question_en": "You must use headlights when visibility is seriously reduced. Generally, that means you cannot see further than:",
+    "question_ur": "جب نظر آنا بہت کم ہو جائے تو ہیڈ لائٹس استعمال کرنا لازم ہے۔ عمومی طور پر اس کا مطلب ہے کہ آپ اس سے زیادہ دور نہیں دیکھ سکتے:",
+    "options": [
+      {"en": "50 metres", "ur": "50 میٹر"},
+      {"en": "100 metres", "ur": "100 میٹر"},
+      {"en": "200 metres", "ur": "200 میٹر"},
+      {"en": "300 metres", "ur": "300 میٹر"}
+    ],
+    "correct_index": 1,
+    "explanation_en": "Use headlights when you generally cannot see for more than 100 metres.",
+    "explanation_ur": "جب عموماً آپ 100 میٹر سے زیادہ دور نہ دیکھ سکیں تو ہیڈ لائٹس استعمال کریں۔",
+    "source": "Highway Code, Rule 113",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+  },
+  {
+    "id": "UK-B1-10", "country": "UK", "topic": "Roundabouts",
+    "question_en": "When approaching a roundabout, unless signs or markings say otherwise, who should you give priority to?",
+    "question_ur": "گول چکر کے قریب پہنچتے ہوئے، جب تک نشانات یا لکیریں کچھ اور نہ بتائیں، آپ کو کس ٹریفک کو ترجیح دینی چاہیے؟",
+    "options": [
+      {"en": "Traffic approaching from your left", "ur": "اپنی بائیں طرف سے آنے والی ٹریفک کو"},
+      {"en": "Traffic approaching from your right", "ur": "اپنی دائیں طرف سے آنے والی ٹریفک کو"},
+      {"en": "The largest vehicle", "ur": "سب سے بڑی گاڑی کو"},
+      {"en": "The fastest vehicle", "ur": "سب سے تیز گاڑی کو"}
+    ],
+    "correct_index": 1,
+    "explanation_en": "Give priority to traffic already on the roundabout, which comes from your right because traffic goes clockwise in the UK.",
+    "explanation_ur": "پہلے سے گول چکر میں موجود ٹریفک کو ترجیح دیں۔ برطانیہ میں ٹریفک گھڑی کی سمت چلتی ہے، اس لیے یہ آپ کی دائیں طرف سے آتی ہے۔",
+    "source": "Highway Code, Rule 185",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203"
+  },
+  {
+    "id": "ON-B1-01", "country": "ON", "topic": "School buses",
+    "question_en": "A school bus is stopped with its upper red lights flashing. You are driving behind it. How far back must you stop?",
+    "question_ur": "ایک اسکول بس رکی ہوئی ہے اور اس کی اوپر والی سرخ بتیاں چمک رہی ہیں۔ آپ اس کے پیچھے ہیں۔ آپ کو کم از کم کتنے فاصلے پر رکنا ہے؟",
+    "options": [
+      {"en": "5 metres", "ur": "5 میٹر"},
+      {"en": "10 metres", "ur": "10 میٹر"},
+      {"en": "20 metres", "ur": "20 میٹر"},
+      {"en": "50 metres", "ur": "50 میٹر"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "When coming from behind, stop at least 20 metres away and wait until the lights stop flashing and the stop arm folds away.",
+    "explanation_ur": "پیچھے سے آتے ہوئے کم از کم 20 میٹر پہلے رکیں، اور اس وقت تک انتظار کریں جب تک بتیاں چمکنا بند نہ ہوں اور اسٹاپ آرم بند نہ ہو جائے۔",
+    "source": "Ontario MTO Driver's Handbook / Bus Handbook, school buses; Highway Traffic Act s.175",
+    "source_url": "https://www.ontario.ca/document/official-ministry-transportation-mto-bus-handbook/stopping-school-buses-law"
+  },
+  {
+    "id": "ON-B1-02", "country": "ON", "topic": "School buses",
+    "question_en": "A school bus is stopped with red lights flashing on a road with no median. You are coming from the opposite direction. What must you do?",
+    "question_ur": "ایک اسکول بس رکی ہے اور سرخ بتیاں چمک رہی ہیں، سڑک کے درمیان میڈین نہیں ہے۔ آپ مخالف سمت سے آ رہے ہیں۔ آپ کو کیا کرنا ہے؟",
+    "options": [
+      {"en": "Continue slowly", "ur": "آہستہ آگے بڑھتے رہیں"},
+      {"en": "Stop at a safe distance", "ur": "محفوظ فاصلے پر رک جائیں"},
+      {"en": "Pass if no children are visible", "ur": "کوئی بچہ نظر نہ آئے تو گزر جائیں"},
+      {"en": "Flash your lights and drive on", "ur": "لائٹس چمکا کر آگے بڑھ جائیں"}
+    ],
+    "correct_index": 1,
+    "explanation_en": "On a road without a median, traffic in both directions must stop. Only on a road with a median do oncoming drivers not need to stop.",
+    "explanation_ur": "میڈین کے بغیر سڑک پر دونوں طرف کی ٹریفک کو رکنا ہوتا ہے۔ صرف میڈین والی سڑک پر مخالف سمت کی ٹریفک کو رکنا ضروری نہیں۔",
+    "source": "Ontario MTO Bus Handbook, stopping-for-school-buses law",
+    "source_url": "https://www.ontario.ca/document/official-ministry-transportation-mto-bus-handbook/stopping-school-buses-law"
+  },
+  {
+    "id": "ON-B1-03", "country": "ON", "topic": "School buses",
+    "question_en": "For a first offence of not stopping for a school bus with red lights flashing, how many demerit points can you receive?",
+    "question_ur": "اسکول بس کی سرخ بتیاں چمکنے پر نہ رکنے کے پہلے جرم میں کتنے ڈی میرٹ پوائنٹس مل سکتے ہیں؟",
+    "options": [
+      {"en": "2", "ur": "2"},
+      {"en": "4", "ur": "4"},
+      {"en": "6", "ur": "6"},
+      {"en": "8", "ur": "8"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "A first offence can bring a fine of $400 to $2,000 and six demerit points.",
+    "explanation_ur": "پہلے جرم پر 400 سے 2,000 ڈالر جرمانہ اور چھ ڈی میرٹ پوائنٹس ہو سکتے ہیں۔",
+    "source": "Ontario MTO Bus Handbook, stopping-for-school-buses law",
+    "source_url": "https://www.ontario.ca/document/official-ministry-transportation-mto-bus-handbook/stopping-school-buses-law"
+  },
+  {
+    "id": "ON-B1-04", "country": "ON", "topic": "Speed limits",
+    "question_en": "There is no speed limit sign in a city, town or village. What is the usual maximum speed?",
+    "question_ur": "کسی شہر یا قصبے میں رفتار کی حد کا کوئی نشان نہیں لگا۔ عام زیادہ سے زیادہ رفتار کیا ہے؟",
+    "options": [
+      {"en": "40 km/h", "ur": "40 کلومیٹر فی گھنٹہ"},
+      {"en": "50 km/h", "ur": "50 کلومیٹر فی گھنٹہ"},
+      {"en": "60 km/h", "ur": "60 کلومیٹر فی گھنٹہ"},
+      {"en": "80 km/h", "ur": "80 کلومیٹر فی گھنٹہ"}
+    ],
+    "correct_index": 1,
+    "explanation_en": "With no sign posted, the usual limit in cities, towns and villages is 50 km/h. Always follow the posted sign.",
+    "explanation_ur": "نشان نہ ہونے پر شہروں اور قصبوں میں عام حد 50 کلومیٹر فی گھنٹہ ہے۔ ہمیشہ لگے ہوئے نشان کی پیروی کریں۔",
+    "source": "Ontario MTO Driver's Handbook, speed limits section",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook"
+  },
+  {
+    "id": "ON-B1-05", "country": "ON", "topic": "Seat belts",
+    "question_en": "The driver must make sure passengers under what age wear a seat belt or use a child restraint?",
+    "question_ur": "ڈرائیور کو کس عمر سے کم مسافروں کے سیٹ بیلٹ یا چائلڈ سیٹ استعمال کرنے کو یقینی بنانا ہوتا ہے؟",
+    "options": [
+      {"en": "Under 12", "ur": "12 سال سے کم"},
+      {"en": "Under 14", "ur": "14 سال سے کم"},
+      {"en": "Under 16", "ur": "16 سال سے کم"},
+      {"en": "Under 18", "ur": "18 سال سے کم"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "In Ontario the driver is responsible for passengers under 16 using a seat belt or the right child restraint.",
+    "explanation_ur": "اونٹاریو میں 16 سال سے کم مسافروں کے سیٹ بیلٹ یا درست چائلڈ سیٹ استعمال کرنے کی ذمہ داری ڈرائیور پر ہے۔",
+    "source": "Ontario MTO Driver's Handbook, seat belts and child restraints",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook"
+  },
+  {
+    "id": "ON-B1-06", "country": "ON", "topic": "Alcohol and drugs",
+    "question_en": "How much alcohol may a driver with a G1 or G2 licence have in their blood?",
+    "question_ur": "G1 یا G2 لائسنس والے ڈرائیور کے خون میں الکحل کی کتنی مقدار کی اجازت ہے؟",
+    "options": [
+      {"en": "Up to 0.02", "ur": "0.02 تک"},
+      {"en": "Up to 0.05", "ur": "0.05 تک"},
+      {"en": "Up to 0.08", "ur": "0.08 تک"},
+      {"en": "None (zero)", "ur": "بالکل نہیں (صفر)"}
+    ],
+    "correct_index": 3,
+    "explanation_en": "Novice drivers (G1 and G2) must have zero alcohol in their blood while driving.",
+    "explanation_ur": "نئے ڈرائیوروں (G1 اور G2) کے خون میں گاڑی چلاتے وقت الکحل بالکل نہیں ہونی چاہیے۔",
+    "source": "Ontario MTO Driver's Handbook, impaired driving",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook"
+  },
+  {
+    "id": "ON-B1-07", "country": "ON", "topic": "Pedestrians",
+    "question_en": "A car ahead has stopped at a pedestrian crossover to let people cross. May you pass it?",
+    "question_ur": "آپ کے آگے ایک گاڑی پیدل کراسنگ پر لوگوں کو گزرنے دینے کے لیے رکی ہے۔ کیا آپ اسے اوورٹیک کر سکتے ہیں؟",
+    "options": [
+      {"en": "Yes, if you go slowly", "ur": "ہاں، اگر آہستہ جائیں"},
+      {"en": "Yes, if no one is near your lane", "ur": "ہاں، اگر آپ کی لین کے قریب کوئی نہ ہو"},
+      {"en": "No, stop behind it and wait", "ur": "نہیں، اس کے پیچھے رکیں اور انتظار کریں"},
+      {"en": "Yes, using the horn", "ur": "ہاں، ہارن بجا کر"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "You must not overtake a vehicle that has stopped at a pedestrian crossover. Wait until pedestrians have cleared.",
+    "explanation_ur": "پیدل کراسنگ پر رکی ہوئی گاڑی کو اوورٹیک کرنا منع ہے۔ پیدل چلنے والوں کے گزر جانے تک انتظار کریں۔",
+    "source": "Ontario MTO Driver's Handbook, pedestrian crossovers",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook"
+  },
+  {
+    "id": "ON-B1-08", "country": "ON", "topic": "Distracted driving",
+    "question_en": "May you hold and use a hand-held phone while driving in Ontario?",
+    "question_ur": "کیا اونٹاریو میں گاڑی چلاتے ہوئے ہاتھ میں فون پکڑ کر استعمال کرنا جائز ہے؟",
+    "options": [
+      {"en": "Yes, for texting at low speed", "ur": "ہاں، کم رفتار پر میسج کے لیے"},
+      {"en": "Yes, if the road is empty", "ur": "ہاں، اگر سڑک خالی ہو"},
+      {"en": "No, hands-free use is allowed instead", "ur": "نہیں، اس کی جگہ ہینڈز فری استعمال کی اجازت ہے"},
+      {"en": "Yes, if you are stopped at a red light", "ur": "ہاں، اگر آپ سرخ بتی پر رکے ہوں"}
+    ],
+    "correct_index": 2,
+    "explanation_en": "Holding or using a hand-held device while driving is illegal. Hands-free use is allowed.",
+    "explanation_ur": "گاڑی چلاتے ہوئے ہاتھ میں ڈیوائس پکڑنا یا استعمال کرنا غیر قانونی ہے۔ ہینڈز فری استعمال کی اجازت ہے۔",
+    "source": "Ontario MTO Driver's Handbook, distracted driving",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook"
+  },
+  {
+    "id": "ON-B1-09", "country": "ON", "topic": "Traffic lights",
+    "question_en": "At a red light in Ontario, when may you turn right?",
+    "question_ur": "اونٹاریو میں سرخ بتی پر آپ دائیں طرف کب مڑ سکتے ہیں؟",
+    "options": [
+      {"en": "Never", "ur": "کبھی نہیں"},
+      {"en": "After a full stop, when safe, unless a sign forbids it", "ur": "مکمل رک کر، جب محفوظ ہو، جب تک کوئی نشان منع نہ کرے"},
+      {"en": "Without stopping, if the road looks clear", "ur": "بغیر رکے، اگر سڑک خالی لگے"},
+      {"en": "Only with a green arrow", "ur": "صرف سبز تیر کے ساتھ"}
+    ],
+    "correct_index": 1,
+    "explanation_en": "You may turn right on red after coming to a complete stop and yielding to pedestrians and traffic, unless a sign prohibits it.",
+    "explanation_ur": "مکمل رک کر اور پیدل چلنے والوں اور ٹریفک کو راستہ دے کر آپ سرخ بتی پر دائیں مڑ سکتے ہیں، جب تک کوئی نشان منع نہ کرے۔",
+    "source": "Ontario MTO Driver's Handbook, traffic lights",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook"
+  },
+  {
+    "id": "ON-B1-10", "country": "ON", "topic": "Intersections",
+    "question_en": "Two vehicles arrive at an all-way stop at the same time. Who should go first?",
+    "question_ur": "دو گاڑیاں ایک ہی وقت پر آل وے اسٹاپ پر پہنچتی ہیں۔ پہلے کسے جانا چاہیے؟",
+    "options": [
+      {"en": "The larger vehicle", "ur": "بڑی گاڑی"},
+      {"en": "The vehicle on the right", "ur": "دائیں طرف والی گاڑی"},
+      {"en": "The vehicle on the left", "ur": "بائیں طرف والی گاڑی"},
+      {"en": "The faster vehicle", "ur": "تیز گاڑی"}
+    ],
+    "correct_index": 1,
+    "explanation_en": "The driver who arrives first goes first. If two arrive together, the driver on the left yields to the driver on the right.",
+    "explanation_ur": "جو ڈرائیور پہلے پہنچے وہ پہلے جاتا ہے۔ اگر دونوں ساتھ پہنچیں تو بائیں طرف والا دائیں طرف والے کو راستہ دیتا ہے۔",
+    "source": "Ontario MTO Driver's Handbook, intersections and right of way",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook"
+  }
+]

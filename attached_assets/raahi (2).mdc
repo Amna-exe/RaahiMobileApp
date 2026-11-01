@@ -1,0 +1,43 @@
+---
+description: Raahi project rules
+alwaysApply: true
+---
+
+# Raahi (راہی)
+Driving theory test prep app for Pakistanis in the UK and Ontario, Canada. English UI, Urdu support in content. Academic solo project built with AI help. Log every AI prompt in `docs/PROMPTS.md`.
+
+## Stage
+Milestones 0, 0b, 1, 2 and 3 are done (quiz, tabs, Home, rule cards, mistakes, bookmarks, 28 sourced questions, topic filter, nav bar, profile, splash, onboarding, app bar, side panel, test date). Current stage: **Milestone 3a** (visual redesign, frontend only; the database comes later in M3b). Build only the requirement IDs named in the prompt, from `docs/PRD.md`. Screen specs and tokens: `docs/SCREENS.md`. If `docs/mockups/` has PNGs, they show layout only; SCREENS.md wins for colours and text.
+
+## Tech
+- Expo SDK 58, React Native, TypeScript, Expo Router. Android first, tested in Expo Go.
+- Package manager: pnpm. NEVER use npm or npx. Use `pnpm exec ...` from the app folder (for example `pnpm exec tsc --noEmit`, `pnpm exec expo install <pkg>`).
+- No backend, login, payments, ads, or AI feature in the app. Fully offline.
+- Storage until M3b: AsyncStorage, only through helpers in `src/storage/`. Screens never call AsyncStorage directly. Keys: raahi.attempts, raahi.mistakes, raahi.bookmarks, raahi.country, raahi.language, raahi.onboarded, raahi.testDate.
+- Storage from M3b: a local SQLite database (`expo-sqlite`) in `src/db/` behind the same helpers and the `src/data/` repositories. Do not start it before M3b.
+- Attempts have type "quiz" or "mock" (missing means quiz).
+- Content: `data/questions.json`, `data/rules.json` (and later `data/guides.json`) are the source of truth and are seeded into the database when CONTENT_VERSION changes. Never edit or reword text in data files. After data changes run `pnpm run validate:data` and bump CONTENT_VERSION.
+- Colours only from `src/theme/colors.ts`, font sizes only from `src/theme/typography.ts`. No hard-coded colours.
+
+## UI
+- Urdu only in content, right-to-left only on Urdu text blocks (`writingDirection: 'rtl'`, right-aligned, line height about 2x). Inter for UI, Noto Nastaliq Urdu for Urdu.
+- Min touch target 48dp. One primary button per screen. Every icon button has an accessibilityLabel.
+- Side panel is a custom component (Animated + Modal). Do not add a drawer library or new native dependencies without asking.
+- Do NOT add streaks, XP, badges, hazard perception or anything not in `docs/PRD.md`. Ask first.
+
+## Design rules (M3a)
+- Mockup PNGs are in `docs/mockups/` (home, curriculum, quiz, progress). They are a visual target. Follow their layout, spacing and card styles, but not their sample text or numbers: never hard-code names like "Sarah", counts, streaks or scores. Show real data or an empty state.
+- The mockups say "Waypoint Theory". The app is called Raahi.
+- Never write "official DVSA", "DVSA ready", "DVSA clips" or anything implying endorsement. Say "UK Highway Code" or "Ontario Driver's Handbook".
+- Not building yet, so leave these out: streaks, XP, hazard video, audio, AI tutor, road sign drill, pass probability. Use "readiness estimate".
+- Reuse the shared components in `src/components/ui/` (created in M3a-01) instead of writing new card, chip or button styles per screen.
+
+## Working rules (save usage)
+- Make the smallest change that meets the requirement. Edit only the files needed. Do not refactor or reformat other files.
+- Read only the files you need. Reuse existing components.
+- Finish by running `pnpm exec tsc --noEmit` and fix errors. Do not start the dev server.
+- Reply with: files changed, and the manual test steps. Nothing else. Do not claim a test passed unless you ran it.
+- Comment above each screen with its requirement IDs, e.g. `// M2-02`.
+
+## Disclaimer (must appear in the app)
+Questions and rule cards are study drafts based on the UK Highway Code and the Ontario MTO Driver's Handbook and are not verified by any authority. Raahi is not affiliated with any government body.
