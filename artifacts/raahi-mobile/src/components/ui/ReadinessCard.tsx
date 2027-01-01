@@ -1,8 +1,8 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
-import type { CountryCode, QuizQuestion } from '@/src/data/questionRepository';
-import { getProgressStats, getReadiness } from '@/src/data/progressStats';
+import type { CountryCode } from '@/src/data/questionRepository';
+import { getProgressStats, getReadiness, type TopicProgress } from '@/src/data/progressStats';
 import type { ExamAttempt } from '@/src/storage/attempts';
 import { Card } from './Card';
 import { Chip } from './Chip';
@@ -17,16 +17,16 @@ const CHIP_VARIANT = { LOW: 'neutral', MEDIUM: 'primaryFixed', HIGH: 'success' }
 export function ReadinessCard({
   attempts,
   country,
-  bank,
+  topics,
 }: {
   attempts: ExamAttempt[];
   country: CountryCode | null;
-  bank: QuizQuestion[];
+  topics: TopicProgress[];
 }) {
   const colors = useColors();
   const { t } = useTranslation();
   const stats = getProgressStats(attempts, country);
-  const readiness = getReadiness(attempts, country, bank);
+  const readiness = getReadiness(attempts, country, topics);
 
   return (
     <Card>

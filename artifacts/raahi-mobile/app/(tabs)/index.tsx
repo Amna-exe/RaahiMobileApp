@@ -17,8 +17,9 @@ import { QUICK_QUIZ_SIZE } from '@/src/config/practice';
 import {
   COUNTRY_LABELS,
   questionRepository,
-  type QuizQuestion,
 } from '@/src/data/questionRepository';
+import { loadTopicProgress } from '@/src/storage/topicProgress';
+import type { TopicProgress } from '@/src/data/progressStats';
 import { ruleRepository } from '@/src/data/ruleRepository';
 import { loadAttempts, type ExamAttempt } from '@/src/storage/attempts';
 import { loadMistakes, type Mistake } from '@/src/storage/mistakes';
@@ -74,7 +75,7 @@ export default function HomeScreen() {
   const country = settings?.country ?? null;
   const [attempts, setAttempts] = useState<ExamAttempt[] | null>(null);
   const [mistakes, setMistakes] = useState<Mistake[]>([]);
-  const [bank, setBank] = useState<QuizQuestion[]>([]);
+  const [topics, setTopics] = useState<TopicProgress[]>([]);
   const [loadError, setLoadError] = useState(false);
 
   useFocusEffect(
@@ -83,13 +84,13 @@ export default function HomeScreen() {
       Promise.all([
         loadAttempts(),
         loadMistakes(country),
-        country ? questionRepository.getQuestions(country) : [],
+        country ? loadTopicProgress(country) : [],
       ])
-        .then(([loadedAttempts, loadedMistakes, loadedBank]) => {
+        .then(([loadedAttempts, loadedMistakes, loadedTopics]) => {
           if (!active) return;
           setAttempts(loadedAttempts);
           setMistakes(loadedMistakes);
-          setBank(loadedBank);
+          setTopics(loadedTopics);
           setLoadError(false);
         })
         .catch(() => {
@@ -132,7 +133,7 @@ export default function HomeScreen() {
           <Notice tone="error">Could not load saved progress from this device.</Notice>
         ) : null}
 
-        {attempts ? <ReadinessCard attempts={attempts} country={country} bank={bank} /> : null}
+        {attempts ? <ReadinessCard attempts={attempts} country={country} topics={topics} /> : null}
 
         <View style={styles.section}>
           <SectionHeader title="Quick Practice Modes" />
@@ -140,7 +141,7 @@ export default function HomeScreen() {
             <ActionCard
               icon="bolt"
               title="Quick quiz"
-              subtitle={country ? t('{count} random questions', { count: Math.min(QUICK_QUIZ_SIZE, bank.length) }) : 'Choose a country in Practice'}
+              subtitle={country ? t('{count} random questions', { count: Math.min(QUICK_QUIZ_SIZE, questionRepository.getQuestionCount(country)) }) : 'Choose a country in Practice'}
               disabled={!country}
               colors={colors}
               onPress={() => country && router.push({ pathname: '/quiz', params: { country, mode: 'quick' } })}

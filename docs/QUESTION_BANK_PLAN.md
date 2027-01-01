@@ -1,0 +1,44 @@
+# Question bank: can Raahi reach 200 UK and 120 Ontario questions?
+
+**Yes, but reviewers set the pace, not the software.** The database and checks can already hold that many. Every question needs a source and a person who can confirm it. None has been confirmed yet.
+
+## Where the bank is now
+
+| | UK | Ontario |
+| --- | --- | --- |
+| Questions | 44 | 14 |
+| Target | 200 | 120 |
+| Still to write | 156 | 106 |
+| Verified | 0 | 0 |
+
+Before adding more, fix these:
+
+- Eight questions have no exact source: UK-001 to UK-004 and ON-001 to ON-004.
+- Near-duplicates to merge or rewrite: UK-003 and UK-B1-06, UK-004 and UK-B1-05, ON-003 and ON-B1-04, ON-004 and ON-B1-09.
+- UK-B2-12 needs checking against Highway Code Rule 195.
+- In 25 of 58 questions the right answer is the longest option, which gives it away.
+- Ontario's largest topic is school buses, with 4 of 14 questions. It has no road sign questions.
+
+## What can be used
+
+| Source | Use |
+| --- | --- |
+| The Highway Code | Write original questions from it under the Open Government Licence, with attribution |
+| Official DVSA revision questions | Only with a paid DVSA licence |
+| Ontario MTO Driver's Handbook | Use it to check facts. Copying its text or images commercially generally needs a licence from the Ontario government |
+| Questions from other apps or websites | Do not use |
+
+These are working notes, not legal advice.
+
+## Steps for each batch
+
+1. Write 20 to 25 questions from named rules, in English and Urdu, marked `unverified`.
+2. Run `pnpm run validate:data`.
+3. A qualified instructor checks the answer and explanation against the source.
+4. A native Urdu speaker checks the translation.
+5. Mark the question `verified` only after both checks, with the exact source and link.
+6. Before a public release, run `pnpm run validate:data --release`. It fails while any question is unverified.
+
+## Recommendation
+
+Get the 58 current questions corrected and verified first. That shows how long a batch takes, and the targets can then be planned from that.

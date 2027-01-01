@@ -33,7 +33,7 @@ prototype.
 - Topic progress and a readiness estimate based on saved answers
 - Pakistan and local rule comparison, with a verification status on each side
 - Optional test-date tracking
-- Offline-first mobile prototype using local device storage
+- Offline-first mobile prototype using an on-device SQLite database
 - Shared TypeScript API schemas and database models for future expansion
 
 ## Repository layout
@@ -88,6 +88,9 @@ Run these from the repository root.
 - [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
 - [Phase 1 report: changes, decisions, test results and limitations](docs/PHASE_1_REPORT.md)
 - [Phase 2 report: dark mode, Urdu layout, test results and limitations](docs/PHASE_2_REPORT.md)
+- [Phase 3 report: offline database, import and test results](docs/PHASE_3_REPORT.md)
+- [Database: schema, diagram, seeding and dumps](docs/DATABASE.md)
+- [Question bank plan](docs/QUESTION_BANK_PLAN.md)
 
 ## License
 

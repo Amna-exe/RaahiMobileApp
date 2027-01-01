@@ -127,7 +127,7 @@ export default function QuizScreen() {
     setSelectedAnswer(index);
     setAnswers((current) => [
       ...current,
-      { questionId: question.id, topic: question.topic, correct },
+      { questionId: question.id, topic: question.topic, correct, selectedIndex: index },
     ]);
 
     try {
@@ -144,7 +144,7 @@ export default function QuizScreen() {
         ]);
       } else if (mode === 'mistakes' || mode === 'question') {
         // Getting it right during review clears it from My mistakes.
-        await removeMistake(question.country, question.id);
+        await removeMistake(question.id);
       }
     } catch {
       setSaveError('My mistakes could not be updated on this device. You can keep going.');

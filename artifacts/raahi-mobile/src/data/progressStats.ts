@@ -1,4 +1,4 @@
-import type { CountryCode, QuizQuestion } from './questionRepository';
+import type { CountryCode } from './questionRepository';
 import type { ExamAttempt } from '@/src/storage/attempts';
 
 /** Readiness looks at this many of the latest attempts. */
@@ -37,37 +37,14 @@ export function getProgressStats(attempts: ExamAttempt[], country: CountryCode |
   return { attempts: newestFirst(filtered), ...totals(filtered) };
 }
 
-/** Progress per topic, using only the latest answer to each question. */
-export function getTopicProgress(
-  attempts: readonly ExamAttempt[],
-  bank: readonly QuizQuestion[],
-): TopicProgress[] {
-  const latest = new Map<string, boolean>();
-  for (const attempt of newestFirst(attempts)) {
-    for (const answer of attempt.answers ?? []) {
-      if (!latest.has(answer.questionId)) latest.set(answer.questionId, answer.correct);
-    }
-  }
-
-  const topics = new Map<string, { questionCount: number; answered: number; correct: number }>();
-  for (const question of bank) {
-    const entry = topics.get(question.topic) ?? { questionCount: 0, answered: 0, correct: 0 };
-    entry.questionCount += 1;
-    if (latest.has(question.id)) entry.answered += 1;
-    if (latest.get(question.id)) entry.correct += 1;
-    topics.set(question.topic, entry);
-  }
-
-  return [...topics].map(([topic, entry]) => {
-    const topicPercent = percent(entry.correct, entry.questionCount);
-    const status: TopicStatus =
-      entry.answered === 0
-        ? 'Not started'
-        : topicPercent >= MASTERED_PERCENT
-          ? 'Mastered'
-          : 'In progress';
-    return { topic, ...entry, percent: topicPercent, status };
-  });
+/** Adds the percentage and status to a topic's counts. */
+export function toTopicProgress(
+  counts: Pick<TopicProgress, 'topic' | 'questionCount' | 'answered' | 'correct'>,
+): TopicProgress {
+  const topicPercent = percent(counts.correct, counts.questionCount);
+  const status: TopicStatus =
+    counts.answered === 0 ? 'Not started' : topicPercent >= MASTERED_PERCENT ? 'Mastered' : 'In progress';
+  return { ...counts, percent: topicPercent, status };
 }
 
 /**
@@ -78,12 +55,11 @@ export function getTopicProgress(
 export function getReadiness(
   attempts: ExamAttempt[],
   country: CountryCode | null,
-  bank: readonly QuizQuestion[],
+  topics: readonly TopicProgress[],
 ) {
   const stats = getProgressStats(attempts, country);
   const recent = stats.attempts.slice(0, READINESS_ATTEMPTS);
   const recentAccuracy = totals(recent).accuracy;
-  const topics = getTopicProgress(stats.attempts, bank);
   const topicsCovered = topics.filter((topic) => topic.answered > 0).length;
   const coverage = topics.length > 0 ? topicsCovered / topics.length : 0;
   const score = Math.round(recentAccuracy * (0.5 + 0.5 * coverage));

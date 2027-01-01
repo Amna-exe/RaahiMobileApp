@@ -1,7 +1,5 @@
 import type { CountryCode } from '@/src/data/questionRepository';
-import { readList, updateList } from './jsonList';
-
-const ATTEMPTS_KEY = 'raahi.attempts';
+import { read, write } from './database';
 
 export type AttemptType = 'quiz' | 'mock';
 
@@ -9,6 +7,8 @@ export interface AttemptAnswer {
   questionId: string;
   topic: string;
   correct: boolean;
+  /** Missing on blank mock answers and on answers saved before choices were kept. */
+  selectedIndex?: number;
 }
 
 export interface ExamAttempt {
@@ -17,71 +17,42 @@ export interface ExamAttempt {
   total: number;
   finishedAt: string;
   type: AttemptType;
-  /** Missing on attempts saved before answers were tracked. */
+  /** Saved with a new attempt. Lists of attempts leave it out. */
   answers?: AttemptAnswer[];
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
-
-function parseAnswers(value: unknown): AttemptAnswer[] | undefined {
-  if (!Array.isArray(value)) return undefined;
-  return value.filter(
-    (item): item is AttemptAnswer =>
-      isRecord(item) &&
-      typeof item.questionId === 'string' &&
-      typeof item.topic === 'string' &&
-      typeof item.correct === 'boolean',
+/** Every attempt, newest first. */
+export function loadAttempts(): Promise<ExamAttempt[]> {
+  return read((db) =>
+    db.getAllAsync<ExamAttempt>(
+      `SELECT country, score, total, finished_at AS finishedAt, type
+       FROM attempts ORDER BY finished_at DESC, id DESC`,
+      [],
+    ),
   );
 }
 
-function parseAttempt(value: unknown): ExamAttempt | null {
-  if (!isRecord(value)) return null;
-
-  const type = value.type === undefined ? 'quiz' : value.type;
-  // Early versions stored the time as savedAt.
-  const finishedAt = value.finishedAt ?? value.savedAt;
-
-  if (
-    (value.country !== 'UK' && value.country !== 'ON') ||
-    typeof value.score !== 'number' ||
-    !Number.isInteger(value.score) ||
-    typeof value.total !== 'number' ||
-    !Number.isInteger(value.total) ||
-    value.total <= 0 ||
-    value.score < 0 ||
-    value.score > value.total ||
-    typeof finishedAt !== 'string' ||
-    Number.isNaN(Date.parse(finishedAt)) ||
-    (type !== 'quiz' && type !== 'mock')
-  ) {
-    return null;
-  }
-
-  const answers = parseAnswers(value.answers);
-  return {
-    country: value.country,
-    score: value.score,
-    total: value.total,
-    finishedAt,
-    type,
-    ...(answers ? { answers } : {}),
-  };
-}
-
-export async function loadAttempts(): Promise<ExamAttempt[]> {
-  return readList(ATTEMPTS_KEY, parseAttempt);
-}
-
-export async function saveAttempt(attempt: ExamAttempt): Promise<void> {
-  await updateList(ATTEMPTS_KEY, parseAttempt, (existing) => {
-    const alreadySaved = existing.some(
-      (saved) =>
-        saved.country === attempt.country &&
-        saved.finishedAt === attempt.finishedAt &&
-        saved.type === attempt.type,
+/** Saves an attempt with its answers. Saving the same attempt again changes nothing. */
+export function saveAttempt(attempt: ExamAttempt): Promise<void> {
+  const { country, type, finishedAt, score, total, answers = [] } = attempt;
+  return write(async (db) => {
+    const key = [country, type, finishedAt];
+    const [existing] = await db.getAllAsync(
+      'SELECT 1 FROM attempts WHERE country = ? AND type = ? AND finished_at = ?',
+      key,
     );
-    return alreadySaved ? existing : [attempt, ...existing];
+    if (existing) return;
+    await db.runAsync(
+      'INSERT INTO attempts (country, type, finished_at, score, total) VALUES (?, ?, ?, ?, ?)',
+      [...key, score, total],
+    );
+    const [{ id }] = await db.getAllAsync<{ id: number }>('SELECT last_insert_rowid() AS id', []);
+    for (const [position, answer] of answers.entries()) {
+      await db.runAsync(
+        `INSERT INTO responses (attempt_id, position, question_id, topic, selected_index, correct)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [id, position, answer.questionId, answer.topic, answer.selectedIndex ?? null, Number(answer.correct)],
+      );
+    }
   });
 }

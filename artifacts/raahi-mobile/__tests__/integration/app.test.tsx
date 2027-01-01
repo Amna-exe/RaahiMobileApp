@@ -4,6 +4,9 @@ import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import { Alert } from 'react-native';
 import { questionRepository, type QuizQuestion } from '@/src/data/questionRepository';
+import { failNext } from '@/test-support/nodeSqlite';
+import { resetStorage } from '@/test-support/resetStorage';
+import { closeDatabase, read } from '@/src/storage/database';
 import { loadAttempts } from '@/src/storage/attempts';
 import { loadBookmarks, setBookmark } from '@/src/storage/bookmarks';
 import { loadMistakes, saveMistakes } from '@/src/storage/mistakes';
@@ -19,7 +22,7 @@ beforeAll(async () => {
   uk = await questionRepository.getQuestions('UK');
 });
 beforeEach(async () => {
-  await AsyncStorage.clear();
+  await resetStorage();
 });
 afterEach(async () => {
   await cleanup();
@@ -139,7 +142,8 @@ describe('practice', () => {
     await screen.findByText('1 question to review');
     const attempts = await loadAttempts();
     expect(attempts).toEqual([expect.objectContaining({ score: 9, total: 10, type: 'quiz' })]);
-    expect(attempts[0].answers).toHaveLength(10);
+    const answers = await read((db) => db.getAllAsync('SELECT correct FROM responses', []));
+    expect(answers).toHaveLength(10);
 
     await press(screen.getByText('My mistakes'));
     await screen.findByText('Mistakes (1)');
@@ -221,7 +225,7 @@ describe('practice', () => {
     await screen.findByText('Question 1 / 1');
     await press(screen.getByTestId(`answer-option-${uk[0].correct_index + 1}`));
     await screen.findByText('Finish');
-    jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('disk full'));
+    failNext(/INSERT INTO attempts/);
     await press(screen.getByText('Finish'));
     await screen.findByText('Your result could not be saved. Tap Finish to try again.');
     await press(screen.getByText('Finish'));
@@ -296,6 +300,7 @@ describe('profile and data', () => {
     await settle();
     expect(await loadSettings()).toMatchObject({ displayName: 'Sana', country: 'ON' });
     await cleanup();
+    await closeDatabase();
 
     await openApp();
     await screen.findByText('Welcome back, Sana');
@@ -312,12 +317,28 @@ describe('profile and data', () => {
     await act(async () => button?.onPress?.());
     await screen.findByText('Choose your language');
     expect(await AsyncStorage.getAllKeys()).toEqual([]);
+    expect(await loadBookmarks()).toEqual([]);
   });
 
   it('shows a recoverable error when settings cannot be read', async () => {
-    jest.mocked(AsyncStorage.multiGet).mockRejectedValueOnce(new Error('storage unavailable'));
+    await closeDatabase();
+    jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('storage unavailable'));
     await openApp();
     await screen.findByText('Something went wrong');
+  });
+
+  it('opens an earlier version’s data without asking the learner to set up again', async () => {
+    await resetStorage();
+    await AsyncStorage.multiSet([
+      ['raahi.onboarded', 'true'],
+      ['raahi.country', 'UK'],
+      ['raahi.displayName', 'Sana'],
+      ['raahi.bookmarks', JSON.stringify([uk[4].id])],
+    ]);
+    await openApp('/progress?view=saved');
+    await screen.findByText('Bookmarks (1)');
+    await act(() => router.replace('/'));
+    await screen.findByText('Welcome back, Sana');
   });
 
   it('compares both countries and labels what is not verified', async () => {

@@ -1,9 +1,14 @@
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
-const dataUrl = new URL(
-  '../artifacts/raahi-mobile/data/questions.json',
-  import.meta.url,
-);
+// node scripts/validate-data.js [--release] [file]
+// --release also fails while any question is unverified.
+const release = process.argv.includes('--release');
+const file = process.argv.slice(2).find((argument) => !argument.startsWith('--'));
+
+const dataUrl = file
+  ? pathToFileURL(file)
+  : new URL('../artifacts/raahi-mobile/data/questions.json', import.meta.url);
 
 let questions;
 try {
@@ -115,6 +120,52 @@ questions.forEach((question, index) => {
   }
 });
 
+const structureIsSound = badQuestions.size === 0;
+const URDU = /[\u0600-\u06ff]/;
+const warnings = [];
+
+for (const question of questions) {
+  if (badQuestions.has(question?.id)) continue;
+  if (![question.text_ur, question.explanation_ur].every((text) => URDU.test(text))) {
+    addProblem(question.id, 'the Urdu question and explanation must be written in Urdu');
+  }
+  if (new Set(question.options_en).size < 4 || new Set(question.options_ur).size < 4) {
+    addProblem(question.id, 'options must all be different');
+  }
+  const verified = question.review_status === 'verified';
+  if (verified && (!question.source_url || /not verified|to be added/i.test(`${question.source} ${question.source_ref}`))) {
+    addProblem(question.id, 'a verified question needs a source link and an exact source');
+  }
+  if (release && !verified) addProblem(question.id, 'not verified, so it cannot be released');
+  if (/to be added/i.test(question.source_ref ?? '') || !question.source_url) {
+    warnings.push(`${question.id}: no exact source yet`);
+  }
+}
+
+// Same words in the question and the same right answer usually means the same question twice.
+const COMMON = new Set('the you your what when are must for and does with that which how may can should'.split(' '));
+const words = (text) => new Set((text.toLowerCase().match(/[a-z0-9]{2,}/g) ?? []).filter((word) => !COMMON.has(word)));
+function overlap(a, b) {
+  const [first, second] = [words(a), words(b)];
+  const shared = [...first].filter((word) => second.has(word)).length;
+  return shared / Math.max(1, Math.min(first.size, second.size));
+}
+if (structureIsSound) {
+  questions.forEach((a, index) => {
+    for (const b of questions.slice(index + 1)) {
+      if (
+        a.country === b.country &&
+        overlap(a.text_en, b.text_en) >= 0.75 &&
+        overlap(a.options_en[a.correct_index], b.options_en[b.correct_index]) > 0.5
+      ) {
+        warnings.push(`${a.id} and ${b.id}: may be the same question`);
+      }
+    }
+  });
+}
+
+if (warnings.length > 0) console.warn(`Check by hand (${warnings.length}):\n- ${warnings.join('\n- ')}`);
+
 if (badQuestions.size > 0) {
   console.error(`Validation failed for ${badQuestions.size} question id(s):`);
   for (const [id, problems] of badQuestions) {
@@ -123,4 +174,7 @@ if (badQuestions.size > 0) {
   process.exit(1);
 }
 
-console.log(`Validated ${questions.length} questions.`);
+const verifiedCount = questions.filter((question) => question.review_status === 'verified').length;
+console.log(
+  `Validated ${questions.length} questions. ${verifiedCount} verified, ${questions.length - verifiedCount} unverified.`,
+);

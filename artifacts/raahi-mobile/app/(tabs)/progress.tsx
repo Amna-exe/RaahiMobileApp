@@ -14,8 +14,9 @@ import { loadAttempts, type ExamAttempt } from '@/src/storage/attempts';
 import { loadBookmarks, setBookmark } from '@/src/storage/bookmarks';
 import { loadMistakes, removeMistake, type Mistake } from '@/src/storage/mistakes';
 import { useSettings } from '@/hooks/useSettings';
-import { getProgressStats } from '@/src/data/progressStats';
-import { questionRepository, type QuizQuestion } from '@/src/data/questionRepository';
+import { loadTopicProgress } from '@/src/storage/topicProgress';
+import { getProgressStats, type TopicProgress } from '@/src/data/progressStats';
+import { questionRepository } from '@/src/data/questionRepository';
 import type { QuizMode } from '@/src/quiz/selection';
 import { Text } from '@/src/components/ui/Text';
 import { Notice } from '@/src/components/ui/Notice';
@@ -45,21 +46,21 @@ export default function ProgressScreen() {
   const [attempts, setAttempts] = useState<ExamAttempt[] | null>(null);
   const [mistakes, setMistakes] = useState<Mistake[]>([]);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
-  const [bank, setBank] = useState<QuizQuestion[]>([]);
+  const [topics, setTopics] = useState<TopicProgress[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
-      const [loadedAttempts, loadedMistakes, loadedBookmarks, loadedBank] = await Promise.all([
+      const [loadedAttempts, loadedMistakes, loadedBookmarks, loadedTopics] = await Promise.all([
         loadAttempts(),
         loadMistakes(),
         loadBookmarks(),
-        country ? questionRepository.getQuestions(country) : [],
+        country ? loadTopicProgress(country) : [],
       ]);
       setAttempts(loadedAttempts);
       setMistakes(loadedMistakes);
       setBookmarks(loadedBookmarks);
-      setBank(loadedBank);
+      setTopics(loadedTopics);
       setError(null);
     } catch {
       setError('Could not load saved progress from this device.');
@@ -123,7 +124,7 @@ export default function ProgressScreen() {
 
         {attempts === null ? null : view === 'overview' ? (
           <>
-            <ReadinessCard attempts={attempts} country={country} bank={bank} />
+            <ReadinessCard attempts={attempts} country={country} topics={topics} />
 
             <Card>
               <View style={styles.cardHeader}>
@@ -233,7 +234,7 @@ export default function ProgressScreen() {
               language={language}
               onOpen={(question) => openQuiz('question', question.id)}
               onPractise={() => openQuiz('mistakes')}
-              onRemove={(question) => void remove(removeMistake(question.country, question.id))}
+              onRemove={(question) => void remove(removeMistake(question.id))}
             />
             <SavedQuestions
               title="Bookmarks"

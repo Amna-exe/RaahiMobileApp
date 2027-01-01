@@ -16,9 +16,9 @@ import {
   COUNTRY_LABELS,
   questionRepository,
 } from '@/src/data/questionRepository';
-import { getTopicProgress, type TopicProgress } from '@/src/data/progressStats';
+import type { TopicProgress } from '@/src/data/progressStats';
 import { ruleRepository } from '@/src/data/ruleRepository';
-import { loadAttempts } from '@/src/storage/attempts';
+import { loadTopicProgress } from '@/src/storage/topicProgress';
 import { Text } from '@/src/components/ui/Text';
 import { Notice } from '@/src/components/ui/Notice';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -86,10 +86,10 @@ export default function LearnScreen() {
     useCallback(() => {
       if (!country) return;
       let active = true;
-      Promise.all([loadAttempts(), questionRepository.getQuestions(country)])
-        .then(([attempts, bank]) => {
+      loadTopicProgress(country)
+        .then((loaded) => {
           if (!active) return;
-          setTopics(getTopicProgress(attempts, bank));
+          setTopics(loaded);
           setLoadError(false);
         })
         .catch(() => {

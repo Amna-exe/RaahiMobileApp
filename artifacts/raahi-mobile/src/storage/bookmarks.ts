@@ -1,20 +1,20 @@
-import { readList, updateList } from './jsonList';
+import { read, write } from './database';
 
-const BOOKMARKS_KEY = 'raahi.bookmarks';
-
-function parseBookmark(value: unknown): string | null {
-  return typeof value === 'string' && value.trim() ? value : null;
-}
-
+/** Bookmarked question ids, oldest first. */
 export async function loadBookmarks(): Promise<string[]> {
-  return [...new Set(await readList(BOOKMARKS_KEY, parseBookmark))];
+  const rows = await read((db) =>
+    db.getAllAsync<{ question_id: string }>('SELECT question_id FROM bookmarks ORDER BY id', []),
+  );
+  return rows.map((row) => row.question_id);
 }
 
 export async function setBookmark(questionId: string, bookmarked: boolean): Promise<void> {
-  await updateList(BOOKMARKS_KEY, parseBookmark, (existing) => {
-    if (existing.includes(questionId) === bookmarked) return existing;
-    return bookmarked
-      ? [...existing, questionId]
-      : existing.filter((id) => id !== questionId);
-  });
+  await write((db) =>
+    db.runAsync(
+      bookmarked
+        ? 'INSERT INTO bookmarks (question_id) VALUES (?) ON CONFLICT (question_id) DO NOTHING'
+        : 'DELETE FROM bookmarks WHERE question_id = ?',
+      [questionId],
+    ),
+  );
 }
