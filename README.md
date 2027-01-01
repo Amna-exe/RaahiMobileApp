@@ -33,7 +33,9 @@ prototype.
 - Topic progress and a readiness estimate based on saved answers
 - Pakistan and local rule comparison, with a verification status on each side
 - Optional test-date tracking
-- Offline-first mobile prototype using local device storage
+- Offline-first mobile prototype using an on-device SQLite database
+- AI tutor that answers only from approved sources (built, switched off)
+- Plans screen showing what is free and what is planned. Nothing is on sale
 - Shared TypeScript API schemas and database models for future expansion
 
 ## Repository layout
@@ -59,7 +61,7 @@ prototype.
 
 ## Prerequisites
 
-- Node.js 20 or newer
+- Node.js 22.13 or newer
 - pnpm 10 or newer
 - Expo Go for the quickest Android/iOS device preview, or an Android
   emulator
@@ -81,12 +83,21 @@ Run these from the repository root.
 | `pnpm --filter @workspace/raahi-mobile test:unit` | Runs the unit tests only |
 | `pnpm --filter @workspace/raahi-mobile test:integration` | Runs the integration tests only |
 | `pnpm run typecheck` | Type checks every package |
+| `pnpm --filter @workspace/api-server test` | Runs the server tests |
 | `pnpm run validate:data` | Checks the structure of the question bank |
 
-## Progress documents
+## Documents
 
-- [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
-- [Phase 1 report: changes, decisions, test results and limitations](docs/PHASE_1_REPORT.md)
+**Start here:** [what is complete and what is not](docs/COMPLETION_MATRIX.md) and [known limitations](docs/KNOWN_LIMITATIONS.md).
+
+| Topic | Documents |
+| --- | --- |
+| Product | [Requirements](docs/SRS.md), [business model](docs/BUSINESS_MODEL.md), [question bank plan](docs/QUESTION_BANK_PLAN.md) |
+| Design | [Architecture](docs/ARCHITECTURE.md), [database and diagram](docs/DATABASE.md), [API](docs/API.md) |
+| AI | [AI tutor](docs/AI_TUTOR.md), [AI usage log](docs/AI_USAGE_LOG.md) |
+| Testing | [Unit](docs/UNIT_TEST_REPORT.md), [integration](docs/INTEGRATION_TEST_REPORT.md), [system](docs/SYSTEM_TEST_REPORT.md), [security](docs/SECURITY_REPORT.md), [performance and reliability](docs/PERFORMANCE_RELIABILITY_REPORT.md) |
+| Release | [Install and deploy](docs/INSTALL_AND_DEPLOY.md) |
+| History | [Roadmap](docs/IMPLEMENTATION_ROADMAP.md), phase reports [1](docs/PHASE_1_REPORT.md), [2](docs/PHASE_2_REPORT.md), [3](docs/PHASE_3_REPORT.md), [4](docs/PHASE_4_REPORT.md), [5 and 6](docs/PHASE_5_6_REPORT.md) |
 
 ## License
 

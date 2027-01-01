@@ -1,0 +1,19 @@
+appId: com.raahi.mobile
+---
+# A finished quiz is saved and is still there after the app is closed.
+- runFlow: helpers/onboard.yaml
+- tapOn: "Quick quiz"
+- tapOn: "Bookmark question"
+- repeat:
+    times: 10
+    commands:
+      - runFlow: helpers/answer.yaml
+- assertVisible: "Quiz complete"
+- tapOn:
+    id: "summary-back-to-start"
+- stopApp
+- launchApp
+- assertVisible: "Welcome back"
+- tapOn: "Progress"
+- tapOn: "Saved"
+- assertVisible: "Bookmarks \\(1\\)"

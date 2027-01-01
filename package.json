@@ -8,6 +8,8 @@
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
     "validate:data": "node scripts/validate-data.js",
+    "db:seed": "pnpm --filter @workspace/raahi-mobile run db:seed",
+    "db:dump": "pnpm --filter @workspace/raahi-mobile run db:dump",
     "import:batch": "node scripts/import-batch.js"
   },
   "private": true,

@@ -1,0 +1,9 @@
+appId: com.raahi.mobile
+---
+# A fresh install, set up for the UK.
+- launchApp:
+    clearState: true
+- tapOn: "Next"
+- tapOn: "United Kingdom"
+- tapOn: "Skip"
+- assertVisible: "Welcome back"

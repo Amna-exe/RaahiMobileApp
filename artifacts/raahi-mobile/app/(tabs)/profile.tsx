@@ -1,7 +1,7 @@
 // PROF-02: Profile summary, progress stats, and account navigation.
-import { MaterialIcons } from '@expo/vector-icons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
@@ -15,6 +15,10 @@ import { loadAttempts, type ExamAttempt } from '@/src/storage/attempts';
 import { useSettings } from '@/hooks/useSettings';
 import { COUNTRY_LABELS } from '@/src/data/questionRepository';
 import { testDateLabel } from '@/src/utils/testDate';
+import { PrimaryButton } from '@/src/components/ui/PrimaryButton';
+import { Text } from '@/src/components/ui/Text';
+import { Notice } from '@/src/components/ui/Notice';
+import { useTranslation } from '@/hooks/useTranslation';
 
 function initials(name?: string): string {
   const words = name?.trim().split(/\s+/).filter(Boolean) ?? [];
@@ -25,6 +29,7 @@ function initials(name?: string): string {
 
 export default function ProfileScreen() {
   const colors = useColors();
+  const { t } = useTranslation();
   const { settings, failed } = useSettings();
   const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
   const [loadError, setLoadError] = useState(false);
@@ -69,16 +74,14 @@ export default function ProfileScreen() {
             <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>{countryLabel}</Text>
             {settings?.testDate ? (
               <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-                {testDateLabel(settings.testDate)}
+                {testDateLabel(settings.testDate, t)}
               </Text>
             ) : null}
           </View>
         </View>
 
         {loadError || failed ? (
-          <Text style={[styles.subtitle, { color: colors.error }]}>
-            Could not load your saved data from this device.
-          </Text>
+          <Notice tone="error">Could not load your saved data from this device.</Notice>
         ) : null}
 
         <Card>
@@ -91,14 +94,7 @@ export default function ProfileScreen() {
           <StatTile value={stats.accuracy} label="Accuracy" suffix="%" />
         </View>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Edit profile"
-          onPress={() => router.push('/edit-profile')}
-          style={[styles.editButton, { backgroundColor: colors.primary }]}
-        >
-          <Text style={[styles.editButtonText, { color: colors.primaryForeground }]}>Edit profile</Text>
-        </Pressable>
+        <PrimaryButton title="Edit profile" onPress={() => router.push('/edit-profile')} />
 
         <View style={styles.rows}>
           <SettingsRow icon="settings" label="Settings" onPress={() => router.push('/settings')} />
@@ -126,8 +122,6 @@ const styles = StyleSheet.create({
   cardLabel: { fontFamily: 'Inter_500Medium', fontSize: 13, lineHeight: 18 },
   cardValue: { marginTop: 4, fontFamily: 'Inter_600SemiBold', fontSize: 17, lineHeight: 24 },
   stats: { flexDirection: 'row', gap: 12, marginTop: 12 },
-  editButton: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 14, marginTop: 20 },
-  editButtonText: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 22 },
   rows: { gap: 10, marginTop: 24 },
   note: { textAlign: 'center', fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, marginVertical: 24 },
 });

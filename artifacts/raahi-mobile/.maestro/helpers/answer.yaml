@@ -1,0 +1,6 @@
+appId: com.raahi.mobile
+---
+- tapOn:
+    id: "answer-option-1"
+- tapOn: "Next|Finish"
+- waitForAnimationToEnd

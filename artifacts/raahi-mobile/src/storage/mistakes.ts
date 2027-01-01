@@ -1,7 +1,5 @@
 import type { CountryCode } from '@/src/data/questionRepository';
-import { readList, updateList } from './jsonList';
-
-const MISTAKES_KEY = 'raahi.mistakes';
+import { read, write } from './database';
 
 export type MistakeType = 'mock' | 'practice';
 
@@ -14,49 +12,37 @@ export interface Mistake {
   type: MistakeType;
 }
 
-function parseMistake(value: unknown): Mistake | null {
-  if (typeof value !== 'object' || value === null) return null;
-  const record = value as Record<string, unknown>;
-  const valid =
-    (record.country === 'UK' || record.country === 'ON') &&
-    typeof record.questionId === 'string' &&
-    Number.isInteger(record.selectedIndex) &&
-    Number.isInteger(record.correctIndex) &&
-    typeof record.finishedAt === 'string' &&
-    !Number.isNaN(Date.parse(record.finishedAt)) &&
-    (record.type === 'mock' || record.type === 'practice');
-  return valid ? (value as Mistake) : null;
-}
-
-function sameQuestion(a: Mistake, b: Mistake): boolean {
-  return a.country === b.country && a.questionId === b.questionId;
-}
-
-/** One entry per question, newest first. */
-function latestPerQuestion(mistakes: Mistake[]): Mistake[] {
-  return [...mistakes]
-    .sort((a, b) => Date.parse(b.finishedAt) - Date.parse(a.finishedAt))
-    .filter((item, index, all) => all.findIndex((other) => sameQuestion(item, other)) === index);
-}
-
-/** Mistakes from practice quizzes and mock tests, one entry per question. */
-export async function loadMistakes(country?: CountryCode | null): Promise<Mistake[]> {
-  const mistakes = latestPerQuestion(await readList(MISTAKES_KEY, parseMistake));
-  return country ? mistakes.filter((mistake) => mistake.country === country) : mistakes;
-}
-
-export async function saveMistakes(mistakes: Mistake[]): Promise<void> {
-  if (mistakes.length === 0) return;
-  await updateList(MISTAKES_KEY, parseMistake, (existing) =>
-    latestPerQuestion([...mistakes, ...existing]),
+/** Mistakes from practice quizzes and mock tests, one per question, newest first. */
+export function loadMistakes(country?: CountryCode | null): Promise<Mistake[]> {
+  return read((db) =>
+    db.getAllAsync<Mistake>(
+      `SELECT q.country, m.question_id AS questionId, m.selected_index AS selectedIndex,
+         m.correct_index AS correctIndex, m.finished_at AS finishedAt, m.type
+       FROM mistakes m JOIN questions q ON q.id = m.question_id
+       WHERE ?1 IS NULL OR q.country = ?1
+       ORDER BY m.finished_at DESC, q.sort_order`,
+      [country ?? null],
+    ),
   );
 }
 
-export async function removeMistake(country: CountryCode, questionId: string): Promise<void> {
-  await updateList(MISTAKES_KEY, parseMistake, (existing) => {
-    const next = existing.filter(
-      (mistake) => mistake.country !== country || mistake.questionId !== questionId,
-    );
-    return next.length === existing.length ? existing : next;
+/** Keeps the newest wrong answer to each question. */
+export async function saveMistakes(mistakes: Mistake[]): Promise<void> {
+  if (mistakes.length === 0) return;
+  await write(async (db) => {
+    for (const mistake of mistakes) {
+      await db.runAsync(
+        `INSERT INTO mistakes (question_id, selected_index, correct_index, type, finished_at)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT (question_id) DO UPDATE SET selected_index = excluded.selected_index,
+           correct_index = excluded.correct_index, type = excluded.type, finished_at = excluded.finished_at
+         WHERE excluded.finished_at >= mistakes.finished_at`,
+        [mistake.questionId, mistake.selectedIndex, mistake.correctIndex, mistake.type, mistake.finishedAt],
+      );
+    }
   });
+}
+
+export async function removeMistake(questionId: string): Promise<void> {
+  await write((db) => db.runAsync('DELETE FROM mistakes WHERE question_id = ?', [questionId]));
 }

@@ -1,14 +1,7 @@
 // M3a-03, M3b-02
-import { MaterialIcons } from '@expo/vector-icons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { LanguageToggle, type Language } from '@/components/LanguageToggle';
@@ -30,6 +23,9 @@ import { saveAttempt, type AttemptAnswer } from '@/src/storage/attempts';
 import { loadBookmarks, setBookmark } from '@/src/storage/bookmarks';
 import { loadMistakes, removeMistake, saveMistakes } from '@/src/storage/mistakes';
 import { loadSettings } from '@/src/storage/settings';
+import { tutorUrl } from '@/src/tutor/client';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
 
 // The next question appears under the finger that tapped Next, so a double tap
 // must not answer it.
@@ -38,6 +34,7 @@ const letters = ['A', 'B', 'C', 'D'] as const;
 
 export default function QuizScreen() {
   const colors = useColors();
+  const { t } = useTranslation();
   const params = useLocalSearchParams<{
     country?: string;
     mode?: string;
@@ -131,7 +128,7 @@ export default function QuizScreen() {
     setSelectedAnswer(index);
     setAnswers((current) => [
       ...current,
-      { questionId: question.id, topic: question.topic, correct },
+      { questionId: question.id, topic: question.topic, correct, selectedIndex: index },
     ]);
 
     try {
@@ -148,7 +145,7 @@ export default function QuizScreen() {
         ]);
       } else if (mode === 'mistakes' || mode === 'question') {
         // Getting it right during review clears it from My mistakes.
-        await removeMistake(question.country, question.id);
+        await removeMistake(question.id);
       }
     } catch {
       setSaveError('My mistakes could not be updated on this device. You can keep going.');
@@ -250,7 +247,7 @@ export default function QuizScreen() {
         <View style={styles.topRow}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Leave quiz"
+            accessibilityLabel={t('Leave quiz')}
             testID="quiz-exit"
             onPress={() => void leave()}
             style={[styles.bookmark, { backgroundColor: colors.card }]}
@@ -261,7 +258,7 @@ export default function QuizScreen() {
             <LanguageToggle language={language} onChange={setLanguage} />
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={bookmarked ? 'Remove bookmark' : 'Bookmark question'}
+              accessibilityLabel={t(bookmarked ? 'Remove bookmark' : 'Bookmark question')}
               accessibilityState={{ selected: bookmarked }}
               onPress={() => void toggleBookmark()}
               style={[styles.bookmark, { backgroundColor: colors.card }]}
@@ -277,7 +274,7 @@ export default function QuizScreen() {
 
         <View style={styles.questionCountRow}>
           <Text style={[styles.questionCount, { color: colors.foreground }]}>
-            Question {questionIndex + 1} / {questions.length}
+            {t('Question {number} / {total}', { number: questionIndex + 1, total: questions.length })}
           </Text>
           <Chip variant="primaryFixed">{question.topic}</Chip>
         </View>
@@ -293,7 +290,7 @@ export default function QuizScreen() {
           </Text>
           {question.image ? (
             <Image
-              accessibilityLabel="Question illustration"
+              accessibilityLabel={t('Question illustration')}
               source={{ uri: question.image }}
               style={styles.questionImage}
               resizeMode="contain"
@@ -392,6 +389,19 @@ export default function QuizScreen() {
           </View>
         ) : null}
 
+        {answered && tutorUrl() ? (
+          <PrimaryButton
+            variant="secondary"
+            title="Ask the tutor"
+            onPress={() =>
+              router.push({
+                pathname: '/tutor',
+                params: { questionId: question.id, selected: String(selectedAnswer) },
+              })
+            }
+          />
+        ) : null}
+
         {saveError ? (
           <Text accessibilityRole="alert" style={[styles.saveError, { color: colors.error }]}>{saveError}</Text>
         ) : null}
@@ -418,20 +428,20 @@ const styles = StyleSheet.create({
   topActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   questionCount: { fontFamily: 'Inter_700Bold', fontSize: 20, lineHeight: 28 },
   bookmark: { width: 48, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  questionText: { fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 32 },
-  urduQuestion: { marginTop: 16, fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 20, lineHeight: 40, textAlign: 'right', writingDirection: 'rtl' },
+  questionText: { textAlign: 'left', fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 32 },
+  urduQuestion: { marginTop: 16, fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 20, lineHeight: 40, textAlign: 'right' },
   questionImage: { width: '100%', height: 180, marginTop: 16 },
   options: { gap: 12 },
   optionCard: { minHeight: 88, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 16, padding: 14 },
   letter: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   letterText: { fontFamily: 'Inter_600SemiBold', fontSize: 16, lineHeight: 24 },
   optionCopy: { flex: 1, gap: 3 },
-  optionText: { fontFamily: 'Inter_500Medium', fontSize: 16, lineHeight: 24 },
-  urduOptionText: { fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 16, lineHeight: 32, textAlign: 'right', writingDirection: 'rtl' },
+  optionText: { textAlign: 'left', fontFamily: 'Inter_500Medium', fontSize: 16, lineHeight: 24 },
+  urduOptionText: { fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 16, lineHeight: 32, textAlign: 'right' },
   tipBox: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderRadius: 12, padding: 14 },
   tipCopy: { flex: 1, gap: 4 },
   tipTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
-  explanationText: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22 },
-  urduExplanationText: { fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 17, lineHeight: 34, textAlign: 'right', writingDirection: 'rtl' },
+  explanationText: { textAlign: 'left', fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22 },
+  urduExplanationText: { fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 17, lineHeight: 34, textAlign: 'right' },
   saveError: { fontFamily: 'Inter_500Medium', fontSize: 14, lineHeight: 20 },
 });

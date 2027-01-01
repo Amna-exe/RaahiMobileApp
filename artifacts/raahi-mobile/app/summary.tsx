@@ -1,11 +1,13 @@
 // M0-03, M0-05, M2-04
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
 import { parseCountry } from '@/src/data/questionRepository';
+import { PrimaryButton } from '@/src/components/ui/PrimaryButton';
+import { Text } from '@/src/components/ui/Text';
 
 export default function SummaryScreen() {
   const colors = useColors();
@@ -35,18 +37,12 @@ export default function SummaryScreen() {
   if (!validResult || !country) return null;
 
   return (
-    <SafeAreaView
-      style={[styles.safeArea, { backgroundColor: colors.background }]}
-    >
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <View
-          style={[styles.resultIcon, { backgroundColor: colors.primaryTint }]}
-        >
+        <View style={[styles.resultIcon, { backgroundColor: colors.primaryTint }]}>
           <Feather name="check" size={26} color={colors.primary} />
         </View>
-        <Text style={[styles.title, { color: colors.foreground }]}>
-          Quiz complete
-        </Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>Quiz complete</Text>
         <Text style={[styles.score, { color: colors.primary }]}>
           {score} / {total}
         </Text>
@@ -55,8 +51,8 @@ export default function SummaryScreen() {
         </Text>
 
         <View style={styles.actions}>
-          <Pressable
-            accessibilityRole="button"
+          <PrimaryButton
+            title={params.mode === 'mistakes' ? 'Review remaining mistakes' : 'Try again'}
             testID="summary-try-again"
             onPress={() =>
               router.replace({
@@ -69,46 +65,13 @@ export default function SummaryScreen() {
                 },
               })
             }
-            style={({ pressed }) => [
-              styles.primaryButton,
-              {
-                backgroundColor: colors.primary,
-                opacity: pressed ? 0.82 : 1,
-              },
-            ]}
-          >
-            <Text
-              style={[
-                styles.primaryButtonText,
-                { color: colors.primaryForeground },
-              ]}
-            >
-              {params.mode === 'mistakes' ? 'Review remaining mistakes' : 'Try again'}
-            </Text>
-            <Feather
-              name="rotate-ccw"
-              size={18}
-              color={colors.primaryForeground}
-            />
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
+          />
+          <PrimaryButton
+            title="Back to start"
+            variant="secondary"
             testID="summary-back-to-start"
             onPress={() => router.dismissTo('/')}
-            style={({ pressed }) => [
-              styles.secondaryButton,
-              {
-                borderColor: colors.border,
-                opacity: pressed ? 0.72 : 1,
-              },
-            ]}
-          >
-            <Text
-              style={[styles.secondaryButtonText, { color: colors.foreground }]}
-            >
-              Back to start
-            </Text>
-          </Pressable>
+          />
         </View>
       </View>
     </SafeAreaView>
@@ -151,31 +114,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   actions: { width: '100%', gap: 12, marginTop: 24 },
-  primaryButton: {
-    minHeight: 56,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-    borderRadius: 12,
-    paddingHorizontal: 18,
-  },
-  primaryButtonText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  secondaryButton: {
-    minHeight: 56,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: 18,
-  },
-  secondaryButtonText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 16,
-    lineHeight: 24,
-  },
 });

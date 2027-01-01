@@ -1,13 +1,7 @@
 // M3a-04
-import { MaterialIcons } from '@expo/vector-icons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useCallback, useState } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { TopBar } from '@/src/components/ui/TopBar';
 import { ScreenContainer } from '@/src/components/ui/ScreenContainer';
@@ -22,11 +16,12 @@ import {
   COUNTRY_LABELS,
   questionRepository,
 } from '@/src/data/questionRepository';
-import { getTopicProgress, type TopicProgress } from '@/src/data/progressStats';
+import type { TopicProgress } from '@/src/data/progressStats';
 import { ruleRepository } from '@/src/data/ruleRepository';
-import { LanguageToggle } from '@/components/LanguageToggle';
-import { loadAttempts } from '@/src/storage/attempts';
-import { updateSettings } from '@/src/storage/settings';
+import { loadTopicProgress } from '@/src/storage/topicProgress';
+import { Text } from '@/src/components/ui/Text';
+import { Notice } from '@/src/components/ui/Notice';
+import { useTranslation } from '@/hooks/useTranslation';
 
 type LearnView = 'topics' | 'rules';
 
@@ -37,12 +32,13 @@ interface TopicCardProps {
 
 function TopicCard({ progress, onPress }: TopicCardProps) {
   const colors = useColors();
+  const { t } = useTranslation();
   const { topic, questionCount, percent, status } = progress;
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Start ${topic} quiz`}
+      accessibilityLabel={t('Start {topic} quiz', { topic: t(topic) })}
       onPress={onPress}
       style={({ pressed }) => [
         styles.topicCard,
@@ -59,7 +55,7 @@ function TopicCard({ progress, onPress }: TopicCardProps) {
               {status}
             </Text>
             <Text style={[styles.count, { color: colors.mutedForeground }]}>
-              {questionCount === 1 ? '1 question' : `${questionCount} questions`}
+              {t(questionCount === 1 ? '1 question' : '{count} questions', { count: questionCount })}
             </Text>
           </View>
           <Text style={[styles.topicTitle, { color: colors.foreground }]}>
@@ -77,23 +73,23 @@ function TopicCard({ progress, onPress }: TopicCardProps) {
 
 export default function LearnScreen() {
   const colors = useColors();
+  const { t, language, rtl } = useTranslation();
   const view: LearnView =
     useLocalSearchParams<{ view?: string }>().view === 'rules' ? 'rules' : 'topics';
   const { settings, failed } = useSettings();
   const country = settings?.country ?? null;
-  const language = settings?.language ?? 'en';
   const [query, setQuery] = useState('');
-  const [topics, setTopics] = useState<TopicProgress[]>([]);
+  const [topics, setTopics] = useState<TopicProgress[] | null>(null);
   const [loadError, setLoadError] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       if (!country) return;
       let active = true;
-      Promise.all([loadAttempts(), questionRepository.getQuestions(country)])
-        .then(([attempts, bank]) => {
+      loadTopicProgress(country)
+        .then((loaded) => {
           if (!active) return;
-          setTopics(getTopicProgress(attempts, bank));
+          setTopics(loaded);
           setLoadError(false);
         })
         .catch(() => {
@@ -105,8 +101,8 @@ export default function LearnScreen() {
     }, [country]),
   );
 
-  const filteredTopics = topics.filter(({ topic }) =>
-    topic.toLowerCase().includes(query.trim().toLowerCase()),
+  const filteredTopics = (topics ?? []).filter(({ topic }) =>
+    [topic, t(topic)].some((name) => name.toLowerCase().includes(query.trim().toLowerCase())),
   );
   const totalQuestions = country ? questionRepository.getQuestionCount(country) : 0;
   const rules = country ? ruleRepository.getRules(country) : [];
@@ -117,7 +113,7 @@ export default function LearnScreen() {
       <ScreenContainer scroll>
         <View style={styles.heading}>
           <Text style={[styles.eyebrow, { color: colors.primary }]}>
-            {country ? COUNTRY_LABELS[country].toUpperCase() : 'LEARN'}
+            {country ? COUNTRY_LABELS[country] : 'Learn'}
           </Text>
           <Text style={[styles.title, { color: colors.foreground }]}>Learn</Text>
           <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
@@ -133,9 +129,7 @@ export default function LearnScreen() {
         />
 
         {loadError || failed ? (
-          <Text style={[styles.error, { color: colors.error }]}>
-            Could not load learning content from this device.
-          </Text>
+          <Notice tone="error">Could not load learning content from this device.</Notice>
         ) : null}
 
         {view === 'topics' ? (
@@ -143,25 +137,25 @@ export default function LearnScreen() {
             <View style={[styles.search, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <MaterialIcons name="search" size={22} color={colors.mutedForeground} />
               <TextInput
-                accessibilityLabel="Search topics"
-                placeholder="Search topics..."
+                accessibilityLabel={t('Search topics')}
+                placeholder={t('Search topics...')}
                 placeholderTextColor={colors.mutedForeground}
                 value={query}
                 onChangeText={setQuery}
-                style={[styles.searchInput, { color: colors.foreground }]}
+                style={[styles.searchInput, { color: colors.foreground, textAlign: rtl ? 'right' : 'left' }]}
               />
             </View>
 
             <Card>
               <Text style={[styles.summaryTitle, { color: colors.foreground }]}>
-                {topics.length} topics · {totalQuestions} questions
+                {t('{topics} topics · {questions} questions', { topics: topics?.length ?? 0, questions: totalQuestions })}
               </Text>
               <Text style={[styles.summaryText, { color: colors.mutedForeground }]}>
                 Choose a topic to start a focused quiz. A topic counts as mastered when your latest answers are right for at least 80% of its questions.
               </Text>
             </Card>
 
-            {filteredTopics.length === 0 ? (
+            {topics === null ? null : filteredTopics.length === 0 ? (
               <Text style={[styles.empty, { color: colors.mutedForeground }]}>
                 {topics.length === 0 ? 'No topics are available yet.' : 'No topics match your search.'}
               </Text>
@@ -180,12 +174,6 @@ export default function LearnScreen() {
           </>
         ) : (
           <>
-            <View style={styles.ruleToolbar}>
-              <Text style={[styles.ruleHeading, { color: colors.foreground }]}>
-                Pakistan vs Local rules
-              </Text>
-              <LanguageToggle language={language} onChange={(next) => void updateSettings({ language: next }).catch(() => setLoadError(true))} />
-            </View>
             {rules.length === 0 ? (
               <Text style={[styles.empty, { color: colors.mutedForeground }]}>
                 No rules are available yet.
@@ -203,10 +191,9 @@ export default function LearnScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   heading: { gap: 4 },
-  eyebrow: { fontFamily: 'Inter_700Bold', fontSize: 12, lineHeight: 16, letterSpacing: 0.8 },
+  eyebrow: { fontFamily: 'Inter_700Bold', fontSize: 12, lineHeight: 16, letterSpacing: 0.8, textTransform: 'uppercase' },
   title: { fontFamily: 'Inter_700Bold', fontSize: 28, lineHeight: 36 },
   subtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
-  error: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   search: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14 },
   searchInput: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22 },
   summaryTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 18, lineHeight: 26 },
@@ -220,6 +207,4 @@ const styles = StyleSheet.create({
   status: { fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 16 },
   count: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 16 },
   topicTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 17, lineHeight: 24 },
-  ruleToolbar: { gap: 12 },
-  ruleHeading: { fontFamily: 'Inter_600SemiBold', fontSize: 20, lineHeight: 28 },
 });

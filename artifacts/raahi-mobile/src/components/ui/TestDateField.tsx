@@ -1,13 +1,17 @@
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { MaterialIcons } from '@expo/vector-icons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { isValidTestDate } from '@/src/utils/testDate';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
+import { formatDate } from '@/src/utils/formatDate';
 
 /** Optional test date. The picker opens from a button, so it can be reopened after cancelling. */
 export function TestDateField({ value, onChange }: { value: string | null; onChange: (value: string | null) => void }) {
   const colors = useColors();
+  const { t, language } = useTranslation();
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,12 +33,12 @@ export function TestDateField({ value, onChange }: { value: string | null; onCha
     <View style={styles.container}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Choose test date"
+        accessibilityLabel={t('Choose test date')}
         onPress={() => setOpen((current) => !current)}
         style={[styles.field, { backgroundColor: colors.surfaceLow }]}
       >
         <Text style={[styles.text, { color: colors.foreground }]}>
-          {value ? new Date(value).toLocaleDateString() : 'No date set'}
+          {value ? formatDate(value, language) : 'No date set'}
         </Text>
         <MaterialIcons name="event" size={24} color={colors.primaryContainer} />
       </Pressable>
@@ -51,7 +55,7 @@ export function TestDateField({ value, onChange }: { value: string | null; onCha
       {error ? <Text style={[styles.error, { color: colors.error }]}>{error}</Text> : null}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Clear test date"
+        accessibilityLabel={t('Clear test date')}
         onPress={() => {
           setOpen(false);
           setError(null);

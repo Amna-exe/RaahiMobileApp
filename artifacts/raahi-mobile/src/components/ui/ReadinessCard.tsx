@@ -1,13 +1,15 @@
-import { MaterialIcons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { StyleSheet, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
-import type { CountryCode, QuizQuestion } from '@/src/data/questionRepository';
-import { getProgressStats, getReadiness } from '@/src/data/progressStats';
+import type { CountryCode } from '@/src/data/questionRepository';
+import { getProgressStats, getReadiness, type TopicProgress } from '@/src/data/progressStats';
 import type { ExamAttempt } from '@/src/storage/attempts';
 import { Card } from './Card';
 import { Chip } from './Chip';
 import { ProgressRing } from './ProgressRing';
 import { StatTile } from './StatTile';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
 
 const CHIP_VARIANT = { LOW: 'neutral', MEDIUM: 'primaryFixed', HIGH: 'success' } as const;
 
@@ -15,15 +17,16 @@ const CHIP_VARIANT = { LOW: 'neutral', MEDIUM: 'primaryFixed', HIGH: 'success' }
 export function ReadinessCard({
   attempts,
   country,
-  bank,
+  topics,
 }: {
   attempts: ExamAttempt[];
   country: CountryCode | null;
-  bank: QuizQuestion[];
+  topics: TopicProgress[];
 }) {
   const colors = useColors();
+  const { t } = useTranslation();
   const stats = getProgressStats(attempts, country);
-  const readiness = getReadiness(attempts, country, bank);
+  const readiness = getReadiness(attempts, country, topics);
 
   return (
     <Card>
@@ -50,13 +53,21 @@ export function ReadinessCard({
                 {readiness.score}%
               </Text>
               <Text style={[styles.description, { color: colors.mutedForeground }]}>
-                {`Based on ${readiness.recentAccuracy}% accuracy in your last ${
-                  readiness.recentCount === 1 ? 'attempt' : `${readiness.recentCount} attempts`
-                } and ${readiness.topicsCovered} of ${readiness.topicCount} topics tried. Not a guarantee of passing.`}
+                {t(
+                  readiness.recentCount === 1
+                    ? 'Based on {accuracy}% accuracy in your last attempt and {covered} of {topics} topics tried. Not a guarantee of passing.'
+                    : 'Based on {accuracy}% accuracy in your last {attempts} attempts and {covered} of {topics} topics tried. Not a guarantee of passing.',
+                  {
+                    accuracy: readiness.recentAccuracy,
+                    attempts: readiness.recentCount,
+                    covered: readiness.topicsCovered,
+                    topics: readiness.topicCount,
+                  },
+                )}
               </Text>
             </View>
             <ProgressRing progress={readiness.score / 100} size={96}>
-              <Text style={[styles.level, { color: colors.primaryContainer }]}>{readiness.level}</Text>
+              <Text maxFontSizeMultiplier={1.3} style={[styles.level, { color: colors.primaryContainer }]}>{readiness.level}</Text>
             </ProgressRing>
           </View>
           <View style={styles.stats}>

@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: tutor
+    description: Bilingual driving theory tutor
 paths:
   /healthz:
     get:
@@ -24,8 +26,104 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /tutor:
+    post:
+      operationId: askTutor
+      tags: [tutor]
+      summary: Ask the driving theory tutor
+      description: >
+        Answers from Raahi's approved passages only. When no passage covers the
+        question, status is no_source and no AI model is used to fill the gap.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TutorRequest"
+      responses:
+        "200":
+          description: An answer, or a statement that no approved source covers it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TutorReply"
+        "400":
+          description: The request is not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorReply"
+        "429":
+          description: Too many questions. Retry-After gives the wait in seconds
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorReply"
+        "503":
+          description: The tutor is not available
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorReply"
 components:
   schemas:
+    TutorRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        country: { type: string, enum: [UK, ON] }
+        language: { type: string, enum: [en, ur] }
+        message: { type: string, minLength: 2, maxLength: 500 }
+        questionId:
+          type: string
+          maxLength: 40
+          description: The quiz question the learner is asking about
+        selectedIndex:
+          type: integer
+          minimum: 0
+          maximum: 3
+          description: The option the learner chose
+        history:
+          type: array
+          maxItems: 6
+          description: Earlier turns, oldest first
+          items:
+            $ref: "#/components/schemas/TutorTurn"
+      required: [country, language, message]
+    TutorTurn:
+      type: object
+      additionalProperties: false
+      properties:
+        role: { type: string, enum: [learner, tutor] }
+        text: { type: string, minLength: 1, maxLength: 1500 }
+      required: [role, text]
+    TutorReply:
+      type: object
+      properties:
+        status: { type: string, enum: [answered, no_source] }
+        rule:
+          type: string
+          description: What the official source says. Empty when status is no_source
+        explanation:
+          type: string
+          description: General explanation, not an official rule. May be empty
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/TutorSource"
+      required: [status, rule, explanation, sources]
+    TutorSource:
+      type: object
+      properties:
+        title: { type: string }
+        url: { type: string }
+        checkedOn: { type: string }
+      required: [title, url, checkedOn]
+    ErrorReply:
+      type: object
+      properties:
+        error: { type: string }
+      required: [error]
     HealthStatus:
       type: object
       properties:

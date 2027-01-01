@@ -1,15 +1,8 @@
 // M4-02
 import { useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import { router, useLocalSearchParams } from 'expo-router';
 import { LanguageToggle, type Language } from '@/components/LanguageToggle';
 import { useColors } from '@/hooks/useColors';
@@ -17,12 +10,14 @@ import { useExitGuard } from '@/hooks/useExitGuard';
 import { EXAM_CONFIGS } from '@/src/config/exams';
 import { UNANSWERED } from '@/src/quiz/mockScoring';
 import { loadSettings } from '@/src/storage/settings';
-import {
-  COUNTRY_LABELS,
-  parseCountry,
+import { parseCountry,
   questionRepository,
   type QuizQuestion,
 } from '@/src/data/questionRepository';
+import { PrimaryButton } from '@/src/components/ui/PrimaryButton';
+import { Text } from '@/src/components/ui/Text';
+import { DirectionalIcon } from '@/src/components/ui/DirectionalIcon';
+import { useTranslation } from '@/hooks/useTranslation';
 
 function formatTime(seconds: number): string {
   const minutes = Math.floor(seconds / 60);
@@ -32,6 +27,7 @@ function formatTime(seconds: number): string {
 
 export default function MockScreen() {
   const colors = useColors();
+  const { t } = useTranslation();
   const { country: rawCountry } = useLocalSearchParams<{
     country?: string | string[];
   }>();
@@ -72,13 +68,8 @@ export default function MockScreen() {
 
         setQuestions(loadedQuestions);
         setAnswers(Array.from({ length: loadedQuestions.length }, () => null));
-        deadlineRef.current =
-          exam.minutes === null
-            ? null
-            : Date.now() + exam.minutes * 60 * 1000;
-        setSecondsLeft(
-          exam.minutes === null ? null : exam.minutes * 60,
-        );
+        deadlineRef.current = exam.minutes === null ? null : Date.now() + exam.minutes * 60 * 1000;
+        setSecondsLeft(exam.minutes === null ? null : exam.minutes * 60);
         setLoadError(null);
       })
       .catch(() => {
@@ -140,9 +131,7 @@ export default function MockScreen() {
     return (
       <SafeAreaView style={[styles.centered, { backgroundColor: colors.background }]}>
         <ActivityIndicator color={colors.primary} />
-        <Text style={[styles.supportingText, { color: colors.mutedForeground }]}>
-          Preparing mock test…
-        </Text>
+        <Text style={[styles.supportingText, { color: colors.mutedForeground }]}>Preparing mock test…</Text>
       </SafeAreaView>
     );
   }
@@ -153,16 +142,11 @@ export default function MockScreen() {
         <Text style={[styles.errorText, { color: colors.error }]}>
           {loadError ?? 'This mock test is unavailable.'}
         </Text>
-        <Pressable
-          accessibilityRole="button"
+        <PrimaryButton
+          title="Back to practice"
           testID="mock-error-back"
           onPress={() => router.replace('/')}
-          style={[styles.primaryButton, { backgroundColor: colors.primary }]}
-        >
-          <Text style={[styles.primaryButtonText, { color: colors.primaryForeground }]}>
-            Back to practice
-          </Text>
-        </Pressable>
+        />
       </SafeAreaView>
     );
   }
@@ -179,30 +163,22 @@ export default function MockScreen() {
         edges={['top', 'bottom']}
         style={[styles.safeArea, { backgroundColor: colors.background }]}
       >
-        <ScrollView
-          contentContainerStyle={styles.content}
-          showsVerticalScrollIndicator={false}
-        >
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <View style={styles.appBar}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Back to test"
+              accessibilityLabel={t('Back to test')}
               testID="mock-review-back"
               onPress={() => setIsReviewing(false)}
               style={[styles.iconButton, { backgroundColor: colors.card }]}
             >
-              <Feather name="arrow-left" size={20} color={colors.foreground} />
+              <DirectionalIcon name="arrow-back" size={20} color={colors.foreground} />
             </Pressable>
-            <Text style={[styles.title, { color: colors.foreground }]}>
-              Review your answers
-            </Text>
+            <Text style={[styles.title, { color: colors.foreground }]}>Review your answers</Text>
             {secondsLeft !== null ? (
               <Text
-                accessibilityLabel={`Time remaining ${formatTime(secondsLeft)}`}
-                style={[
-                  styles.timer,
-                  { color: secondsLeft <= 60 ? colors.error : colors.foreground },
-                ]}
+                accessibilityLabel={`${t('Time remaining')} ${formatTime(secondsLeft)}`}
+                style={[styles.timer, { color: secondsLeft <= 60 ? colors.error : colors.foreground }]}
               >
                 {formatTime(secondsLeft)}
               </Text>
@@ -210,7 +186,11 @@ export default function MockScreen() {
           </View>
 
           <Text style={[styles.summaryText, { color: colors.mutedForeground }]}>
-            Answered {answeredCount} · Unanswered {unansweredCount} · Flagged {flaggedCount}
+            {t('Answered {answered} · Unanswered {unanswered} · Flagged {flagged}', {
+              answered: answeredCount,
+              unanswered: unansweredCount,
+              flagged: flaggedCount,
+            })}
           </Text>
 
           <View style={styles.reviewList}>
@@ -218,14 +198,14 @@ export default function MockScreen() {
               const answered = answers[index] !== null && answers[index] !== undefined;
               const flagged = flaggedIndices.includes(index);
               const status = [
-                answered ? 'Answered' : 'Unanswered',
-                ...(flagged ? ['Flagged'] : []),
+                t(answered ? 'Answered' : 'Unanswered'),
+                ...(flagged ? [t('Flagged')] : []),
               ].join(' · ');
               return (
                 <Pressable
                   key={reviewQuestion.id}
                   accessibilityRole="button"
-                  accessibilityLabel={`Question ${index + 1}, ${status}. Tap to jump.`}
+                  accessibilityLabel={`${t('Question {number}', { number: index + 1 })}, ${status}`}
                   testID={`mock-review-question-${index + 1}`}
                   onPress={() => {
                     setQuestionIndex(index);
@@ -242,34 +222,17 @@ export default function MockScreen() {
                 >
                   <View style={styles.reviewRowCopy}>
                     <Text style={[styles.reviewRowTitle, { color: colors.foreground }]}>
-                      Question {index + 1}
+                      {t('Question {number}', { number: index + 1 })}
                     </Text>
-                    <Text style={[styles.supportingText, { color: colors.mutedForeground }]}>
-                      {status}
-                    </Text>
+                    <Text style={[styles.supportingText, { color: colors.mutedForeground }]}>{status}</Text>
                   </View>
-                  <Feather name="chevron-right" size={20} color={colors.mutedForeground} />
+                  <DirectionalIcon name="chevron-right" size={20} color={colors.mutedForeground} />
                 </Pressable>
               );
             })}
           </View>
 
-          <Pressable
-            accessibilityRole="button"
-            testID="mock-submit"
-            onPress={submitMock}
-            style={({ pressed }) => [
-              styles.primaryButton,
-              {
-                backgroundColor: colors.primary,
-                opacity: pressed ? 0.82 : 1,
-              },
-            ]}
-          >
-            <Text style={[styles.primaryButtonText, { color: colors.primaryForeground }]}>
-              Submit mock test
-            </Text>
-          </Pressable>
+          <PrimaryButton title="Submit mock test" testID="mock-submit" onPress={submitMock} />
         </ScrollView>
       </SafeAreaView>
     );
@@ -278,39 +241,27 @@ export default function MockScreen() {
   if (!question) return null;
 
   const selectedAnswer = answers[questionIndex];
-  const progress =
-    `${((questionIndex + 1) / questions.length) * 100}%` as `${number}%`;
+  const progress = `${((questionIndex + 1) / questions.length) * 100}%` as `${number}%`;
 
   return (
-    <SafeAreaView
-      edges={['top', 'bottom']}
-      style={[styles.safeArea, { backgroundColor: colors.background }]}
-    >
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
+    <SafeAreaView edges={['top', 'bottom']} style={[styles.safeArea, { backgroundColor: colors.background }]}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.appBar}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Exit mock test"
+            accessibilityLabel={t('Exit mock test')}
             testID="mock-exit"
             onPress={() => void leave()}
             style={[styles.iconButton, { backgroundColor: colors.card }]}
           >
-            <Feather name="arrow-left" size={20} color={colors.foreground} />
+            <DirectionalIcon name="arrow-back" size={20} color={colors.foreground} />
           </Pressable>
-          <Text style={[styles.title, { color: colors.foreground }]}>
-            {COUNTRY_LABELS[country]} mock
-          </Text>
+          <Text style={[styles.title, { color: colors.foreground }]}>Mock test</Text>
           {secondsLeft !== null ? (
             <Text
-              accessibilityLabel={`Time remaining ${formatTime(secondsLeft)}`}
+              accessibilityLabel={`${t('Time remaining')} ${formatTime(secondsLeft)}`}
               testID="mock-timer"
-              style={[
-                styles.timer,
-                { color: secondsLeft <= 60 ? colors.error : colors.foreground },
-              ]}
+              style={[styles.timer, { color: secondsLeft <= 60 ? colors.error : colors.foreground }]}
             >
               {formatTime(secondsLeft)}
             </Text>
@@ -319,7 +270,7 @@ export default function MockScreen() {
 
         <View style={styles.questionHeader}>
           <Text style={[styles.questionCount, { color: colors.foreground }]}>
-            Question {questionIndex + 1}/{questions.length}
+            {t('Question {number} / {total}', { number: questionIndex + 1, total: questions.length })}
           </Text>
           <LanguageToggle language={language} onChange={setLanguage} />
         </View>
@@ -333,21 +284,12 @@ export default function MockScreen() {
           }}
           style={[styles.progressTrack, { backgroundColor: colors.border }]}
         >
-          <View
-            style={[
-              styles.progressFill,
-              { backgroundColor: colors.primary, width: progress },
-            ]}
-          />
+          <View style={[styles.progressFill, { backgroundColor: colors.primary, width: progress }]} />
         </View>
 
         <View style={styles.questionActions}>
           <Text
-            style={[
-              styles.questionText,
-              { color: colors.foreground },
-              isUrdu && styles.urduQuestionText,
-            ]}
+            style={[styles.questionText, { color: colors.foreground }, isUrdu && styles.urduQuestionText]}
           >
             {isUrdu ? question.text_ur : question.text_en}
           </Text>
@@ -356,8 +298,8 @@ export default function MockScreen() {
             accessibilityState={{ selected: flaggedIndices.includes(questionIndex) }}
             accessibilityLabel={
               flaggedIndices.includes(questionIndex)
-                ? 'Remove flag from question'
-                : 'Flag question for review'
+                ? t('Remove flag from question')
+                : t('Flag question for review')
             }
             testID="mock-flag"
             onPress={() =>
@@ -370,124 +312,88 @@ export default function MockScreen() {
             style={[
               styles.flagButton,
               {
-                backgroundColor: flaggedIndices.includes(questionIndex)
-                  ? colors.primaryTint
-                  : colors.card,
-                borderColor: flaggedIndices.includes(questionIndex)
-                  ? colors.primary
-                  : colors.border,
+                backgroundColor: flaggedIndices.includes(questionIndex) ? colors.primaryTint : colors.card,
+                borderColor: flaggedIndices.includes(questionIndex) ? colors.primary : colors.border,
               },
             ]}
           >
             <Feather
               name="flag"
               size={18}
-              color={
-                flaggedIndices.includes(questionIndex)
-                  ? colors.primary
-                  : colors.mutedForeground
-              }
+              color={flaggedIndices.includes(questionIndex) ? colors.primary : colors.mutedForeground}
             />
           </Pressable>
         </View>
 
         <View style={styles.options}>
-          {(isUrdu ? question.options_ur : question.options_en).map(
-            (option, index) => {
-              const selected = selectedAnswer === index;
-              return (
-                <Pressable
-                  key={`${question.id}-${index}`}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected }}
-                  testID={`mock-option-${index + 1}`}
-                  onPress={() =>
-                    setAnswers((current) =>
-                      current.map((answer, answerIndex) =>
-                        answerIndex === questionIndex ? index : answer,
-                      ),
-                    )
-                  }
-                  style={({ pressed }) => [
-                    styles.optionCard,
+          {(isUrdu ? question.options_ur : question.options_en).map((option, index) => {
+            const selected = selectedAnswer === index;
+            return (
+              <Pressable
+                key={`${question.id}-${index}`}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                testID={`mock-option-${index + 1}`}
+                onPress={() =>
+                  setAnswers((current) =>
+                    current.map((answer, answerIndex) => (answerIndex === questionIndex ? index : answer)),
+                  )
+                }
+                style={({ pressed }) => [
+                  styles.optionCard,
+                  {
+                    backgroundColor: selected ? colors.primaryTint : colors.card,
+                    borderColor: selected ? colors.primary : colors.border,
+                    opacity: pressed ? 0.76 : 1,
+                  },
+                ]}
+              >
+                <Text
+                  style={[styles.optionText, { color: colors.foreground }, isUrdu && styles.urduOptionText]}
+                >
+                  {option}
+                </Text>
+                <View
+                  style={[
+                    styles.selectionIndicator,
                     {
-                      backgroundColor: selected ? colors.primaryTint : colors.card,
                       borderColor: selected ? colors.primary : colors.border,
-                      opacity: pressed ? 0.76 : 1,
                     },
                   ]}
                 >
-                  <Text
-                    style={[
-                      styles.optionText,
-                      { color: colors.foreground },
-                      isUrdu && styles.urduOptionText,
-                    ]}
-                  >
-                    {option}
-                  </Text>
-                  <View
-                    style={[
-                      styles.selectionIndicator,
-                      {
-                        borderColor: selected ? colors.primary : colors.border,
-                      },
-                    ]}
-                  >
-                    {selected ? (
-                      <View
-                        style={[
-                          styles.selectionDot,
-                          { backgroundColor: colors.primary },
-                        ]}
-                      />
-                    ) : null}
-                  </View>
-                </Pressable>
-              );
-            },
-          )}
+                  {selected ? (
+                    <View style={[styles.selectionDot, { backgroundColor: colors.primary }]} />
+                  ) : null}
+                </View>
+              </Pressable>
+            );
+          })}
         </View>
 
         <View style={styles.navigation}>
           {questionIndex > 0 ? (
-            <Pressable
-              accessibilityRole="button"
-              testID="mock-previous"
-              onPress={() => setQuestionIndex(questionIndex - 1)}
-              style={({ pressed }) => [
-                styles.secondaryButton,
-                { borderColor: colors.border, opacity: pressed ? 0.72 : 1 },
-              ]}
-            >
-              <Text style={[styles.secondaryButtonText, { color: colors.foreground }]}>
-                Previous
-              </Text>
-            </Pressable>
+            <View style={styles.navigationButton}>
+              <PrimaryButton
+                title="Previous"
+                variant="secondary"
+                testID="mock-previous"
+                onPress={() => setQuestionIndex(questionIndex - 1)}
+              />
+            </View>
           ) : null}
-          <Pressable
-            accessibilityRole="button"
-            testID="mock-next"
-            onPress={() => {
-              if (questionIndex === questions.length - 1) {
-                setIsReviewing(true);
-              } else {
-                setQuestionIndex(questionIndex + 1);
-              }
-            }}
-            style={({ pressed }) => [
-              styles.primaryButton,
-              styles.navigationPrimary,
-              {
-                backgroundColor: colors.primary,
-                opacity: pressed ? 0.82 : 1,
-              },
-            ]}
-          >
-            <Text style={[styles.primaryButtonText, { color: colors.primaryForeground }]}>
-              {questionIndex === questions.length - 1 ? 'Review & submit' : 'Next'}
-            </Text>
-          </Pressable>
+          <View style={styles.navigationButton}>
+            <PrimaryButton
+              title={questionIndex === questions.length - 1 ? 'Review & submit' : 'Next'}
+              testID="mock-next"
+              onPress={() => {
+                if (questionIndex === questions.length - 1) {
+                  setIsReviewing(true);
+                } else {
+                  setQuestionIndex(questionIndex + 1);
+                }
+              }}
+            />
+          </View>
         </View>
         <Pressable
           accessibilityRole="button"
@@ -495,9 +401,7 @@ export default function MockScreen() {
           onPress={() => setIsReviewing(true)}
           style={styles.reviewLink}
         >
-          <Text style={[styles.reviewLinkText, { color: colors.primary }]}>
-            Review answers
-          </Text>
+          <Text style={[styles.reviewLinkText, { color: colors.primary }]}>Review answers</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>
@@ -562,7 +466,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 10,
   },
-  questionText: {
+  questionText: { textAlign: 'left',
     flex: 1,
     fontFamily: 'Inter_600SemiBold',
     fontSize: 18,
@@ -574,7 +478,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     lineHeight: 40,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   flagButton: {
     width: 48,
@@ -595,7 +498,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
-  optionText: {
+  optionText: { textAlign: 'left',
     flex: 1,
     fontFamily: 'Inter_400Regular',
     fontSize: 16,
@@ -619,7 +522,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 36,
     textAlign: 'right',
-    writingDirection: 'rtl',
   },
   navigation: {
     flexDirection: 'row',
@@ -627,34 +529,7 @@ const styles = StyleSheet.create({
     gap: 12,
     marginTop: 8,
   },
-  navigationPrimary: { flex: 1 },
-  primaryButton: {
-    minHeight: 56,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-    borderRadius: 12,
-    paddingHorizontal: 18,
-  },
-  primaryButtonText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  secondaryButton: {
-    minHeight: 56,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: 18,
-  },
-  secondaryButtonText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 16,
-    lineHeight: 24,
-  },
+  navigationButton: { flex: 1 },
   reviewLink: {
     minHeight: 48,
     alignItems: 'center',

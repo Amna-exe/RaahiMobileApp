@@ -1,22 +1,14 @@
-import { MaterialIcons } from '@expo/vector-icons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { router, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import {
-  Animated,
-  Dimensions,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Animated, Dimensions, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { useColors } from '@/hooks/useColors';
 import { useSettings } from '@/hooks/useSettings';
 import { TestDateField } from '@/src/components/ui/TestDateField';
 import { COUNTRY_LABELS, questionRepository } from '@/src/data/questionRepository';
+import { tutorUrl } from '@/src/tutor/client';
 import { loadBookmarks } from '@/src/storage/bookmarks';
 import { loadMistakes } from '@/src/storage/mistakes';
 import {
@@ -24,6 +16,10 @@ import {
   type AppLanguage,
   type AppSettings,
 } from '@/src/storage/settings';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
+import { formatDate } from '@/src/utils/formatDate';
+import { directionProps, directionStyle } from '@/src/utils/direction';
 
 const PANEL_WIDTH = Math.min(Dimensions.get('window').width * 0.8, 320);
 
@@ -34,8 +30,9 @@ interface SidePanelProps {
 
 export function SidePanel({ visible, onClose }: SidePanelProps) {
   const colors = useColors();
+  const { t, rtl } = useTranslation();
   const insets = useSafeAreaInsets();
-  const translateX = useRef(new Animated.Value(-PANEL_WIDTH)).current;
+  const hidden = useRef(new Animated.Value(1)).current;
   const backdropOpacity = useRef(new Animated.Value(0)).current;
   const { settings, failed } = useSettings();
   const country = settings?.country ?? null;
@@ -48,7 +45,7 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
     if (!visible) return;
 
     Animated.parallel([
-      Animated.timing(translateX, {
+      Animated.timing(hidden, {
         toValue: 0,
         duration: 250,
         useNativeDriver: true,
@@ -60,7 +57,7 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
       }),
     ]).start();
 
-  }, [backdropOpacity, translateX, visible]);
+  }, [backdropOpacity, hidden, visible]);
 
   useEffect(() => {
     if (!visible) return;
@@ -86,8 +83,8 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
 
   function close() {
     Animated.parallel([
-      Animated.timing(translateX, {
-        toValue: -PANEL_WIDTH,
+      Animated.timing(hidden, {
+        toValue: 1,
         duration: 250,
         useNativeDriver: true,
       }),
@@ -120,17 +117,17 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
       onRequestClose={close}
       statusBarTranslucent
     >
-      <View style={styles.modal}>
+      <View {...directionProps(rtl)} style={[styles.modal, directionStyle(rtl)]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Close menu"
+          accessibilityLabel={t('Close menu')}
           style={styles.backdropPressable}
           onPress={close}
         >
           <Animated.View
             style={[
               styles.backdrop,
-              { backgroundColor: colors.foreground, opacity: backdropOpacity },
+              { backgroundColor: colors.scrim, opacity: backdropOpacity },
             ]}
           />
         </Pressable>
@@ -141,7 +138,15 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
               backgroundColor: colors.card,
               paddingTop: insets.top + 16,
               paddingBottom: insets.bottom + 12,
-              transform: [{ translateX }],
+              transform: [
+                {
+                  // The panel sits on the side where reading starts.
+                  translateX: hidden.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0, rtl ? PANEL_WIDTH : -PANEL_WIDTH],
+                  }),
+                },
+              ],
             },
           ]}
         >
@@ -154,7 +159,7 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
             </View>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Close menu"
+              accessibilityLabel={t('Close menu')}
               style={styles.iconButton}
               onPress={close}
             >
@@ -188,6 +193,15 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
               colors={colors}
               onPress={() => navigate({ pathname: '/learn', params: { view: 'rules' } })}
             />
+            {tutorUrl() ? (
+              <MenuRow
+                icon="chat-bubble-outline"
+                label="Ask the tutor"
+                value={t('Needs internet')}
+                colors={colors}
+                onPress={() => navigate('/tutor')}
+              />
+            ) : null}
             <MenuRow
               icon="error-outline"
               label="My mistakes"
@@ -205,7 +219,7 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
             <MenuRow
               icon="event"
               label="Test date"
-              value={settings?.testDate ? new Date(settings.testDate).toLocaleDateString() : 'Not set'}
+              value={settings?.testDate ? formatDate(settings.testDate, settings.language) : t('Not set')}
               colors={colors}
               onPress={() => setEditingDate((current) => !current)}
             />
@@ -224,6 +238,7 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
                 onChange={(language: AppLanguage) => save({ language })}
               />
             </View>
+            <MenuRow icon="workspace-premium" label="Plans" colors={colors} onPress={() => navigate('/plans')} />
             <MenuRow
               icon="info-outline"
               label="About"
@@ -263,10 +278,11 @@ function MenuRow({
   colors: ReturnType<typeof useColors>;
   onPress: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={value ? `${label}: ${value}` : label}
+      accessibilityLabel={value ? `${t(label)}: ${value}` : t(label)}
       style={styles.menuRow}
       onPress={onPress}
     >
@@ -289,8 +305,8 @@ const styles = StyleSheet.create({
   panel: {
     width: PANEL_WIDTH,
     height: '100%',
-    borderTopRightRadius: 16,
-    borderBottomRightRadius: 16,
+    borderTopEndRadius: 16,
+    borderBottomEndRadius: 16,
     paddingHorizontal: 20,
   },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -299,7 +315,6 @@ const styles = StyleSheet.create({
   logoText: { fontFamily: 'Inter_700Bold', fontSize: 20 },
   wordmark: { fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 28 },
   iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  chipRow: { marginTop: 8, marginBottom: 12 },
   countryChip: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
   countryText: { fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 16 },
   error: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, marginBottom: 8 },
@@ -309,7 +324,7 @@ const styles = StyleSheet.create({
   rowLabel: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   languageRow: { minHeight: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   label: { fontFamily: 'Inter_500Medium', fontSize: 14, lineHeight: 20 },
-  value: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, marginLeft: 'auto' },
+  value: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, marginStart: 'auto' },
   badge: { minWidth: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   editor: { paddingBottom: 8 },

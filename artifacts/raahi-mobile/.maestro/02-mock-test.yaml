@@ -1,0 +1,16 @@
+appId: com.raahi.mobile
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Practice"
+- tapOn: "Full mock test"
+- tapOn: "Start mock test"
+- assertVisible:
+    id: "mock-timer"
+- tapOn:
+    id: "mock-option-1"
+- tapOn:
+    id: "mock-open-review"
+- tapOn:
+    id: "mock-submit"
+- assertVisible:
+    id: "mock-result-back"

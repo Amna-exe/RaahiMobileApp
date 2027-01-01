@@ -42,7 +42,12 @@ export function scoreMock(
       total: topic.total + 1,
     });
     if (!correct) missed.push({ question, selectedIndex });
-    return { questionId: question.id, topic: question.topic, correct };
+    return {
+      questionId: question.id,
+      topic: question.topic,
+      correct,
+      ...(selectedIndex === UNANSWERED ? {} : { selectedIndex }),
+    };
   });
 
   const score = questions.length - missed.length;

@@ -16,9 +16,11 @@ export function isValidTestDate(value: string, now: Date = new Date()): boolean 
   return !Number.isNaN(Date.parse(value)) && daysUntil(value, now) >= 0;
 }
 
-export function testDateLabel(value: string, now: Date = new Date()): string {
+type Translate = (text: string, values?: Record<string, string | number>) => string;
+
+export function testDateLabel(value: string, t: Translate, now: Date = new Date()): string {
   const days = daysUntil(value, now);
-  if (days < 0) return 'Your test date has passed';
-  if (days === 0) return 'Test today';
-  return days === 1 ? 'Test in 1 day' : `Test in ${days} days`;
+  if (days < 0) return t('Your test date has passed');
+  if (days === 0) return t('Test today');
+  return t(days === 1 ? 'Test in 1 day' : 'Test in {days} days', { days });
 }

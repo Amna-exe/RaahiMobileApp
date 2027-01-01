@@ -1,31 +1,35 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { MaterialIcons } from '@expo/vector-icons';
-import { goBack } from '@/src/utils/navigation';
 import { useColors } from '@/hooks/useColors';
 import { confirm } from '@/src/utils/confirm';
 import { clearAllData } from '@/src/storage/settings';
+import { ScreenHeader } from '@/src/components/ui/ScreenHeader';
+import { tutorUrl } from '@/src/tutor/client';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
 
 const disclaimer =
   'Questions and rule cards are study drafts based on the UK Highway Code and the Ontario MTO Driver’s Handbook and are not verified by any authority. Raahi is not affiliated with any government body.';
 
 export default function PrivacyScreen() {
   const colors = useColors();
+  const { t } = useTranslation();
   const [failed, setFailed] = useState(false);
 
   async function deleteData() {
     const agreed = await confirm(
-      'Delete all data?',
-      'This removes your profile, settings, progress, mistakes, bookmarks, and saved results from this device.',
-      'Delete all data',
+      t('Delete all data?'),
+      t('This removes your profile, settings, progress, mistakes, bookmarks, and saved results from this device.'),
+      t('Delete all data'),
+      t('Cancel'),
     );
     if (!agreed) return;
     try {
       await clearAllData();
       if (router.canDismiss()) router.dismissAll();
-      router.replace('/onboarding');
+      // The root layout opens onboarding once the saved country is gone.
     } catch {
       setFailed(true);
     }
@@ -33,21 +37,21 @@ export default function PrivacyScreen() {
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
-      <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={goBack} style={styles.icon}>
-          <MaterialIcons name="arrow-back" size={24} color={colors.foreground} />
-        </Pressable>
-        <Text style={[styles.title, { color: colors.foreground }]}>Privacy and disclaimer</Text>
-      </View>
+      <ScreenHeader title="Privacy and disclaimer" />
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <Text style={[styles.body, { color: colors.foreground }]}>
           Raahi works offline and stores your progress only on this device.
         </Text>
+        {tutorUrl() ? (
+          <Text style={[styles.body, { color: colors.foreground }]}>
+            If you use the AI tutor, your questions are sent to Raahi’s server and to Anthropic, the AI provider. Your name, test date and results are not sent. The app does not save the chat.
+          </Text>
+        ) : null}
         <Text style={[styles.body, { color: colors.mutedForeground }]}>{disclaimer}</Text>
       </View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Delete all my data on this device"
+        accessibilityLabel={t('Delete all my data on this device')}
         onPress={() => void deleteData()}
         style={[styles.deleteButton, { backgroundColor: colors.destructive }]}
       >
@@ -64,11 +68,8 @@ export default function PrivacyScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, padding: 20 },
-  header: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  icon: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  title: { flex: 1, fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 28 },
   card: { marginTop: 20, borderWidth: 1, borderRadius: 16, padding: 20, gap: 16 },
   body: { fontFamily: 'Inter_400Regular', fontSize: 16, lineHeight: 24 },
-  deleteButton: { minHeight: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 24, paddingHorizontal: 16 },
-  deleteText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
+  deleteButton: { minHeight: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 24, paddingHorizontal: 16, paddingVertical: 8 },
+  deleteText: { textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
 });

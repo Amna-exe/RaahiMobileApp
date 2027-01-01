@@ -4,10 +4,14 @@ import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import { Alert } from 'react-native';
 import { questionRepository, type QuizQuestion } from '@/src/data/questionRepository';
+import { failNext } from '@/test-support/nodeSqlite';
+import { resetStorage } from '@/test-support/resetStorage';
+import { closeDatabase, read } from '@/src/storage/database';
 import { loadAttempts } from '@/src/storage/attempts';
 import { loadBookmarks, setBookmark } from '@/src/storage/bookmarks';
 import { loadMistakes, saveMistakes } from '@/src/storage/mistakes';
 import { loadSettings, updateSettings } from '@/src/storage/settings';
+import { PLANS } from '@/src/plans/plans';
 
 // Renders the real app, with every screen and the real storage code. Only the
 // device storage itself and font loading are replaced.
@@ -19,7 +23,7 @@ beforeAll(async () => {
   uk = await questionRepository.getQuestions('UK');
 });
 beforeEach(async () => {
-  await AsyncStorage.clear();
+  await resetStorage();
 });
 afterEach(async () => {
   await cleanup();
@@ -61,8 +65,9 @@ async function completeQuiz(total: number, isCorrect: (index: number) => boolean
 describe('first run', () => {
   it('requires a country, then opens Home', async () => {
     await openApp();
-    await screen.findByText('Where are you taking your test?');
+    await screen.findByText('Choose your language');
     expect(screen.queryByText('Skip')).toBeNull();
+    await press(screen.getByText('Next'));
     await press(screen.getByText('Next'));
     expect(screen.getByText('Where are you taking your test?')).toBeTruthy();
 
@@ -75,9 +80,20 @@ describe('first run', () => {
   it('asks again when an earlier version saved no country, and keeps the name', async () => {
     await updateSettings({ onboarded: true, displayName: 'Sana' });
     await openApp();
-    await press(await screen.findByText('United Kingdom'));
+    await press(await screen.findByText('Next'));
+    await press(screen.getByText('United Kingdom'));
     await press(screen.getByText('Skip'));
     await screen.findByText('Welcome back, Sana');
+  });
+
+  it('continues in Urdu as soon as it is chosen', async () => {
+    await openApp();
+    await press(await screen.findByText('اردو'));
+    await press(await screen.findByText('اگلا'));
+    await press(screen.getByText('برطانیہ'));
+    await press(screen.getByText('چھوڑ دیں'));
+    await screen.findByText('خوش آمدید');
+    expect(await loadSettings()).toMatchObject({ country: 'UK', language: 'ur', onboarded: true });
   });
 
   it('opens a linked screen instead of Home', async () => {
@@ -86,6 +102,31 @@ describe('first run', () => {
     await screen.findByText('Where is my progress stored?');
     await press(screen.getByLabelText('Go back'));
     await screen.findByText('Welcome back');
+  });
+});
+
+describe('language', () => {
+  beforeEach(onboard);
+
+  it('switches the whole interface and back without a restart', async () => {
+    await openApp();
+    await screen.findByText('Full mock test');
+    await press(screen.getByLabelText('اردو'));
+    await screen.findByText('مکمل فرضی ٹیسٹ');
+    expect(screen.queryByText('Full mock test')).toBeNull();
+    await press(screen.getByLabelText('English'));
+    await screen.findByText('Full mock test');
+  });
+
+  it('finds a topic by its Urdu or English name', async () => {
+    await updateSettings({ language: 'ur' });
+    await openApp('/learn');
+    const search = await screen.findByLabelText('موضوعات تلاش کریں');
+    for (const query of ['گول چکر', 'roundabouts']) {
+      await fireEvent.changeText(search, query);
+      expect(screen.getAllByLabelText(/کا کوئز شروع کریں/)).toHaveLength(1);
+      expect(screen.getByText('گول چکر')).toBeTruthy();
+    }
   });
 });
 
@@ -102,7 +143,8 @@ describe('practice', () => {
     await screen.findByText('1 question to review');
     const attempts = await loadAttempts();
     expect(attempts).toEqual([expect.objectContaining({ score: 9, total: 10, type: 'quiz' })]);
-    expect(attempts[0].answers).toHaveLength(10);
+    const answers = await read((db) => db.getAllAsync('SELECT correct FROM responses', []));
+    expect(answers).toHaveLength(10);
 
     await press(screen.getByText('My mistakes'));
     await screen.findByText('Mistakes (1)');
@@ -184,7 +226,7 @@ describe('practice', () => {
     await screen.findByText('Question 1 / 1');
     await press(screen.getByTestId(`answer-option-${uk[0].correct_index + 1}`));
     await screen.findByText('Finish');
-    jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('disk full'));
+    failNext(/INSERT INTO attempts/);
     await press(screen.getByText('Finish'));
     await screen.findByText('Your result could not be saved. Tap Finish to try again.');
     await press(screen.getByText('Finish'));
@@ -229,7 +271,7 @@ describe('mock test', () => {
     await press(await screen.findByText('Full mock test'));
     await screen.findByText('57 minutes');
     await press(screen.getByText('Start mock test'));
-    await screen.findByText(`Question 1/${uk.length}`);
+    await screen.findByText(`Question 1 / ${uk.length}`);
     const question = shownQuestion();
     await press(screen.getByTestId(`mock-option-${((question.correct_index + 1) % 4) + 1}`));
     await press(screen.getByTestId('mock-open-review'));
@@ -254,15 +296,30 @@ describe('profile and data', () => {
   it('keeps a profile change after the app restarts', async () => {
     await openApp('/edit-profile');
     await fireEvent.changeText(await screen.findByLabelText('Display name'), 'Sana');
-    await press(screen.getByLabelText('Ontario'));
+    await press(screen.getByLabelText('Ontario, Canada'));
     await press(screen.getByText('Save changes'));
     await settle();
     expect(await loadSettings()).toMatchObject({ displayName: 'Sana', country: 'ON' });
     await cleanup();
+    await closeDatabase();
 
     await openApp();
     await screen.findByText('Welcome back, Sana');
     expect(screen.getByText(/Ontario, Canada/)).toBeTruthy();
+  });
+
+  it('keeps quiz progress after the app restarts', async () => {
+    await openApp('/quiz?country=UK&mode=quick');
+    await completeQuiz(10, (index) => index > 0);
+    await settle();
+    const [attempt] = await loadAttempts();
+    expect(attempt).toMatchObject({ score: 9, total: 10 });
+    await cleanup();
+    await closeDatabase();
+
+    await openApp('/progress?view=saved');
+    await screen.findByText('Mistakes (1)');
+    expect(await loadAttempts()).toEqual([attempt]);
   });
 
   it('deletes everything only after confirmation', async () => {
@@ -273,14 +330,30 @@ describe('profile and data', () => {
     expect(await loadBookmarks()).toHaveLength(1);
     const button = alert.mock.calls[0][2]?.find((item) => item.text === 'Delete all data');
     await act(async () => button?.onPress?.());
-    await screen.findByText('Where are you taking your test?');
+    await screen.findByText('Choose your language');
     expect(await AsyncStorage.getAllKeys()).toEqual([]);
+    expect(await loadBookmarks()).toEqual([]);
   });
 
   it('shows a recoverable error when settings cannot be read', async () => {
-    jest.mocked(AsyncStorage.multiGet).mockRejectedValueOnce(new Error('storage unavailable'));
+    await closeDatabase();
+    jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('storage unavailable'));
     await openApp();
     await screen.findByText('Something went wrong');
+  });
+
+  it('opens an earlier version’s data without asking the learner to set up again', async () => {
+    await resetStorage();
+    await AsyncStorage.multiSet([
+      ['raahi.onboarded', 'true'],
+      ['raahi.country', 'UK'],
+      ['raahi.displayName', 'Sana'],
+      ['raahi.bookmarks', JSON.stringify([uk[4].id])],
+    ]);
+    await openApp('/progress?view=saved');
+    await screen.findByText('Bookmarks (1)');
+    await act(() => router.replace('/'));
+    await screen.findByText('Welcome back, Sana');
   });
 
   it('compares both countries and labels what is not verified', async () => {
@@ -288,5 +361,20 @@ describe('profile and data', () => {
     expect((await screen.findAllByText('General observation, not verified against Pakistani law')).length).toBe(2);
     expect(screen.getAllByText(/Checked against the official page/)).toHaveLength(2);
     expect(screen.getByText('Source: UK Highway Code, Rule 124')).toBeTruthy();
+  });
+});
+
+describe('plans', () => {
+  beforeEach(onboard);
+
+  it('opens from the menu, labels the planned pass and offers nothing to buy', async () => {
+    await openApp();
+    await press(await screen.findByLabelText('Open profile menu'));
+    await press(await screen.findByLabelText('Plans'));
+    await screen.findByText('Exam Pass');
+    expect(screen.getAllByText('Available now')).toHaveLength(1);
+    expect(screen.getAllByText('Planned, not on sale')).toHaveLength(1);
+    for (const feature of PLANS.flatMap((plan) => plan.features)) expect(screen.getByText(feature)).toBeTruthy();
+    expect(screen.queryByText(/[£$€]|\bbuy\b|subscribe|upgrade now/i)).toBeNull();
   });
 });

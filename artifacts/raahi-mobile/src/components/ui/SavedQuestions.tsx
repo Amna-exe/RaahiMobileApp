@@ -1,10 +1,12 @@
-import { MaterialIcons } from '@expo/vector-icons';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import type { QuizQuestion } from '@/src/data/questionRepository';
 import type { AppLanguage } from '@/src/storage/settings';
 import { Card } from './Card';
 import { PrimaryButton } from './PrimaryButton';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
 
 /** A list of saved questions that can be opened, practised or removed. */
 export function SavedQuestions({
@@ -31,10 +33,11 @@ export function SavedQuestions({
   onRemove: (question: QuizQuestion) => void;
 }) {
   const colors = useColors();
+  const { t } = useTranslation();
   return (
     <Card>
       <Text accessibilityRole="header" style={[styles.title, { color: colors.foreground }]}>
-        {`${title} (${questions.length})`}
+        {`${t(title)} (${questions.length})`}
       </Text>
       {questions.length === 0 ? (
         <Text style={[styles.note, { color: colors.mutedForeground }]}>{emptyText}</Text>
@@ -50,18 +53,18 @@ export function SavedQuestions({
               <View key={question.id} style={[styles.row, { borderTopColor: colors.border }]}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`Open question: ${text}`}
+                  accessibilityLabel={`${t('Open question')}: ${text}`}
                   onPress={() => onOpen(question)}
                   style={styles.copy}
                 >
                   <Text style={[styles.topic, { color: colors.primary }]}>{question.topic}</Text>
-                  <Text style={[styles.text, language === 'ur' && styles.urdu, { color: colors.foreground }]}>
+                  <Text style={[styles.text, { color: colors.foreground }]}>
                     {text}
                   </Text>
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`${removeLabel}: ${text}`}
+                  accessibilityLabel={`${t(removeLabel)}: ${text}`}
                   onPress={() => onRemove(question)}
                   style={styles.remove}
                 >
@@ -84,6 +87,5 @@ const styles = StyleSheet.create({
   copy: { flex: 1, minHeight: 56, justifyContent: 'center', paddingVertical: 10, gap: 2 },
   topic: { fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 17 },
   text: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
-  urdu: { fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 16, lineHeight: 34, textAlign: 'right', writingDirection: 'rtl' },
   remove: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
 });
