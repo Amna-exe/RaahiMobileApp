@@ -24,3 +24,5 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm run validate:data
       - run: pnpm --filter @workspace/raahi-mobile test
+      - run: pnpm --filter @workspace/api-server test
+      - run: pnpm --filter @workspace/api-server build

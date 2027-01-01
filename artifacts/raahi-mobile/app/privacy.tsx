@@ -6,6 +6,7 @@ import { useColors } from '@/hooks/useColors';
 import { confirm } from '@/src/utils/confirm';
 import { clearAllData } from '@/src/storage/settings';
 import { ScreenHeader } from '@/src/components/ui/ScreenHeader';
+import { tutorUrl } from '@/src/tutor/client';
 import { Text } from '@/src/components/ui/Text';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -41,6 +42,11 @@ export default function PrivacyScreen() {
         <Text style={[styles.body, { color: colors.foreground }]}>
           Raahi works offline and stores your progress only on this device.
         </Text>
+        {tutorUrl() ? (
+          <Text style={[styles.body, { color: colors.foreground }]}>
+            If you use the AI tutor, your questions are sent to Raahi’s server and to Anthropic, the AI provider. Your name, test date and results are not sent. The app does not save the chat.
+          </Text>
+        ) : null}
         <Text style={[styles.body, { color: colors.mutedForeground }]}>{disclaimer}</Text>
       </View>
       <Pressable

@@ -91,6 +91,8 @@ Run these from the repository root.
 - [Phase 3 report: offline database, import and test results](docs/PHASE_3_REPORT.md)
 - [Database: schema, diagram, seeding and dumps](docs/DATABASE.md)
 - [Question bank plan](docs/QUESTION_BANK_PLAN.md)
+- [Phase 4 report: AI tutor](docs/PHASE_4_REPORT.md)
+- [AI tutor: design, safety, settings and going live](docs/AI_TUTOR.md)
 
 ## License
 

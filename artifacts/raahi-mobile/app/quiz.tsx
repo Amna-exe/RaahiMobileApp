@@ -23,6 +23,7 @@ import { saveAttempt, type AttemptAnswer } from '@/src/storage/attempts';
 import { loadBookmarks, setBookmark } from '@/src/storage/bookmarks';
 import { loadMistakes, removeMistake, saveMistakes } from '@/src/storage/mistakes';
 import { loadSettings } from '@/src/storage/settings';
+import { tutorUrl } from '@/src/tutor/client';
 import { Text } from '@/src/components/ui/Text';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -386,6 +387,19 @@ export default function QuizScreen() {
               <SourceLine reference={question.source_ref} url={question.source_url} />
             </View>
           </View>
+        ) : null}
+
+        {answered && tutorUrl() ? (
+          <PrimaryButton
+            variant="secondary"
+            title="Ask the tutor"
+            onPress={() =>
+              router.push({
+                pathname: '/tutor',
+                params: { questionId: question.id, selected: String(selectedAnswer) },
+              })
+            }
+          />
         ) : null}
 
         {saveError ? (

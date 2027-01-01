@@ -8,6 +8,7 @@ import { useColors } from '@/hooks/useColors';
 import { useSettings } from '@/hooks/useSettings';
 import { TestDateField } from '@/src/components/ui/TestDateField';
 import { COUNTRY_LABELS, questionRepository } from '@/src/data/questionRepository';
+import { tutorUrl } from '@/src/tutor/client';
 import { loadBookmarks } from '@/src/storage/bookmarks';
 import { loadMistakes } from '@/src/storage/mistakes';
 import {
@@ -192,6 +193,15 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
               colors={colors}
               onPress={() => navigate({ pathname: '/learn', params: { view: 'rules' } })}
             />
+            {tutorUrl() ? (
+              <MenuRow
+                icon="chat-bubble-outline"
+                label="Ask the tutor"
+                value={t('Needs internet')}
+                colors={colors}
+                onPress={() => navigate('/tutor')}
+              />
+            ) : null}
             <MenuRow
               icon="error-outline"
               label="My mistakes"

@@ -314,4 +314,27 @@ export const urdu: Record<string, string> = {
   'Traffic lights': 'ٹریفک لائٹس',
   'Driving side': 'سڑک کی سمت',
   'Speed units': 'رفتار کی اکائی',
+
+  // Tutor
+  'Ask the tutor': 'ٹیوٹر سے پوچھیں',
+  'Needs internet': 'انٹرنیٹ درکار ہے',
+  'This is an AI tutor and it can be wrong. Check the source before you rely on an answer. Your questions are sent to Raahi’s server and to Anthropic, the AI provider, so leave out personal details.':
+    'یہ مصنوعی ذہانت کا ٹیوٹر ہے اور غلط ہو سکتا ہے۔ جواب پر بھروسا کرنے سے پہلے ماخذ دیکھیں۔ آپ کے سوالات راہی کے سرور اور مصنوعی ذہانت فراہم کرنے والی کمپنی Anthropic کو بھیجے جاتے ہیں، اس لیے ذاتی معلومات نہ لکھیں۔',
+  'If you use the AI tutor, your questions are sent to Raahi’s server and to Anthropic, the AI provider. Your name, test date and results are not sent. The app does not save the chat.':
+    'اگر آپ ٹیوٹر استعمال کریں تو آپ کے سوالات راہی کے سرور اور مصنوعی ذہانت فراہم کرنے والی کمپنی Anthropic کو بھیجے جاتے ہیں۔ آپ کا نام، ٹیسٹ کی تاریخ اور نتائج نہیں بھیجے جاتے۔ ایپ یہ گفتگو محفوظ نہیں کرتی۔',
+  'About this question': 'اس سوال کے بارے میں',
+  'Written explanation, not verified': 'تحریری وضاحت، تصدیق شدہ نہیں',
+  'The tutor is not available in this version of the app.': 'ایپ کے اس ورژن میں ٹیوٹر دستیاب نہیں۔',
+  'Checking the sources…': 'ماخذ دیکھے جا رہے ہیں…',
+  'I have no approved source that answers this, so I will not guess. Check the official handbook.':
+    'میرے پاس اس کا جواب دینے والا کوئی منظور شدہ ماخذ نہیں، اس لیے میں اندازہ نہیں لگاؤں گا۔ سرکاری ہینڈ بک دیکھیں۔',
+  'What the source says': 'ماخذ کے مطابق',
+  'General explanation, not a rule': 'عام وضاحت، قاعدہ نہیں',
+  'Explain the right answer': 'درست جواب کی وضاحت کریں',
+  'Your question': 'آپ کا سوال',
+  'Ask about a driving rule': 'ڈرائیونگ کے کسی قاعدے کے بارے میں پوچھیں',
+  Ask: 'پوچھیں',
+  'The tutor needs an internet connection. Check it and try again.': 'ٹیوٹر کے لیے انٹرنیٹ درکار ہے۔ کنکشن دیکھیں اور دوبارہ کوشش کریں۔',
+  'You have asked a lot of questions. Try again later.': 'آپ بہت سے سوالات پوچھ چکے ہیں۔ بعد میں دوبارہ کوشش کریں۔',
+  'The tutor could not answer this. Try again, or ask in another way.': 'ٹیوٹر اس کا جواب نہیں دے سکا۔ دوبارہ کوشش کریں یا کسی اور طرح پوچھیں۔',
 };

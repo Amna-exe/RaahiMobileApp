@@ -1,0 +1,831 @@
+[
+  {
+    "id": "UK-95",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 95",
+    "url": "https://www.gov.uk/guidance/the-highway-code/rules-for-drivers-and-motorcyclists-89-to-102",
+    "checkedOn": "2027-01-01",
+    "text": "In England and Wales the alcohol limit for driving is 35 micrograms per 100 ml of breath or 80 milligrams per 100 ml of blood. In Scotland it is lower: 22 micrograms per 100 ml of breath or 50 milligrams per 100 ml of blood. Any amount of alcohol affects driving, and it can stay in the body into the next day.",
+    "keywords": [
+      "alcohol",
+      "drink",
+      "drinking",
+      "drunk",
+      "limit",
+      "breath",
+      "blood"
+    ],
+    "keywordsUr": [
+      "شراب",
+      "الکحل",
+      "نشہ"
+    ]
+  },
+  {
+    "id": "UK-99",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 99 and 100",
+    "url": "https://www.gov.uk/guidance/the-highway-code/rules-for-drivers-and-motorcyclists-89-to-102",
+    "checkedOn": "2027-01-01",
+    "text": "Drivers must wear a seat belt in cars, vans and goods vehicles if one is fitted. The driver is responsible for passengers under 14. Passengers aged 14 and over are responsible for themselves. Children need a suitable child restraint until they are 1.35 metres tall or reach their 12th birthday, whichever comes first.",
+    "keywords": [
+      "seat",
+      "belt",
+      "belts",
+      "passenger",
+      "passengers",
+      "child",
+      "children",
+      "restraint",
+      "booster"
+    ],
+    "keywordsUr": [
+      "سیٹ",
+      "بیلٹ",
+      "بچہ",
+      "بچے",
+      "بچوں",
+      "مسافر"
+    ]
+  },
+  {
+    "id": "UK-109",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 109",
+    "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "checkedOn": "2027-01-01",
+    "text": "You must obey all traffic light signals and traffic signs that give orders, including temporary signals and signs.",
+    "keywords": [
+      "traffic",
+      "light",
+      "lights",
+      "signal",
+      "signals",
+      "sign",
+      "signs",
+      "red",
+      "amber",
+      "green"
+    ],
+    "keywordsUr": [
+      "ٹریفک",
+      "لائٹ",
+      "سگنل",
+      "بتی",
+      "سرخ",
+      "اشارہ"
+    ]
+  },
+  {
+    "id": "UK-112",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 112",
+    "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "checkedOn": "2027-01-01",
+    "text": "Use the horn only while the vehicle is moving and only to warn others that you are there. Never use it aggressively. You must not use it while stationary on the road, or in a built-up area between 11:30 pm and 7:00 am, except when another road user poses a danger.",
+    "keywords": [
+      "horn",
+      "beep",
+      "honk",
+      "noise"
+    ],
+    "keywordsUr": [
+      "ہارن"
+    ]
+  },
+  {
+    "id": "UK-113",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 113",
+    "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "checkedOn": "2027-01-01",
+    "text": "Sidelights and rear registration plate lights must be lit between sunset and sunrise. You must use headlights at night on roads without lit street lighting, and when visibility is seriously reduced.",
+    "keywords": [
+      "headlight",
+      "headlights",
+      "lights",
+      "lamps",
+      "night",
+      "dark",
+      "fog",
+      "visibility",
+      "sidelights"
+    ],
+    "keywordsUr": [
+      "ہیڈلائٹ",
+      "ہیڈلائٹس",
+      "رات",
+      "دھند",
+      "اندھیرا",
+      "لائٹس"
+    ]
+  },
+  {
+    "id": "UK-116",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 116",
+    "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "checkedOn": "2027-01-01",
+    "text": "Use hazard warning lights when the vehicle is stationary to warn that it is temporarily obstructing traffic. Never use them as an excuse for illegal parking. While driving, use them only on a motorway or unrestricted dual carriageway to warn drivers behind of a hazard ahead.",
+    "keywords": [
+      "hazard",
+      "warning",
+      "lights",
+      "flashers"
+    ],
+    "keywordsUr": [
+      "ہیزرڈ",
+      "خطرے",
+      "وارننگ"
+    ]
+  },
+  {
+    "id": "UK-124",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 124",
+    "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "checkedOn": "2027-01-01",
+    "text": "You must not exceed the speed limit for the road and your vehicle. For cars, unless signs show otherwise: in built-up areas 30 mph in England and Scotland and 20 mph in Wales; 60 mph on single carriageways; 70 mph on dual carriageways and motorways. Some other vehicles have lower limits.",
+    "keywords": [
+      "speed",
+      "limit",
+      "limits",
+      "fast",
+      "mph",
+      "national",
+      "carriageway",
+      "motorway",
+      "built"
+    ],
+    "keywordsUr": [
+      "رفتار",
+      "حد",
+      "اسپیڈ",
+      "موٹروے",
+      "تیز"
+    ]
+  },
+  {
+    "id": "UK-126",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 126",
+    "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "checkedOn": "2027-01-01",
+    "text": "Drive at a speed that lets you stop within the distance you can see to be clear. Leave at least a two-second gap on roads carrying faster traffic. Double it on wet roads, and leave up to ten times as much on icy roads.",
+    "keywords": [
+      "stopping",
+      "distance",
+      "distances",
+      "gap",
+      "following",
+      "wet",
+      "ice",
+      "icy",
+      "rain",
+      "braking",
+      "brake",
+      "two-second",
+      "tailgating"
+    ],
+    "keywordsUr": [
+      "فاصلہ",
+      "فاصلے",
+      "بریک",
+      "گیلی",
+      "بارش",
+      "برف"
+    ]
+  },
+  {
+    "id": "UK-129",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 129",
+    "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "checkedOn": "2027-01-01",
+    "text": "Where the line nearest you is solid white, do not cross or straddle it unless it is safe and you need to enter premises or a side road. You may cross it, if the road is clear, to pass a stationary vehicle, or to overtake a cycle, horse or road maintenance vehicle travelling at 10 mph or less.",
+    "keywords": [
+      "white",
+      "line",
+      "lines",
+      "solid",
+      "double",
+      "markings",
+      "straddle"
+    ],
+    "keywordsUr": [
+      "لکیر",
+      "لائن",
+      "سفید",
+      "لکیریں"
+    ]
+  },
+  {
+    "id": "UK-130",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 130",
+    "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "checkedOn": "2027-01-01",
+    "text": "Where an area of white stripes or chevrons has a broken border, enter it only if necessary and safe. Where it has solid borders, you must not enter it except in an emergency.",
+    "keywords": [
+      "chevron",
+      "chevrons",
+      "stripes",
+      "hatched",
+      "diagonal",
+      "markings"
+    ],
+    "keywordsUr": [
+      "پٹیاں"
+    ]
+  },
+  {
+    "id": "UK-149",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 149",
+    "url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "checkedOn": "2027-01-01",
+    "text": "You must not use a hand-held phone or similar device for any purpose while driving, while supervising a learner, or while stationary in traffic. Exceptions include calling 999 or 112 in a genuine emergency when it is unsafe or impractical to stop.",
+    "keywords": [
+      "phone",
+      "phones",
+      "mobile",
+      "call",
+      "text",
+      "texting",
+      "device",
+      "handheld",
+      "hand-held"
+    ],
+    "keywordsUr": [
+      "فون",
+      "موبائل",
+      "کال"
+    ]
+  },
+  {
+    "id": "UK-160",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 160",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "Keep to the left unless signs or markings say otherwise. Exceptions include overtaking, turning right, and passing parked vehicles or pedestrians in the road.",
+    "keywords": [
+      "left",
+      "side",
+      "keep",
+      "drive",
+      "lane",
+      "position"
+    ],
+    "keywordsUr": [
+      "بائیں",
+      "طرف",
+      "دائیں"
+    ]
+  },
+  {
+    "id": "UK-162",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 162",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "Before overtaking, make sure the road ahead is clear enough, no one is starting to overtake you, and there is a suitable gap in front of the vehicle you plan to pass.",
+    "keywords": [
+      "overtake",
+      "overtaking",
+      "pass",
+      "passing"
+    ],
+    "keywordsUr": [
+      "اوورٹیک",
+      "اوورٹیکنگ"
+    ]
+  },
+  {
+    "id": "UK-163",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 163",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "Overtake only when it is safe and legal. Leave at least 1.5 metres when passing cyclists at up to 30 mph. Leave at least 2 metres for people walking in the road and horse riders. If you cannot leave that space, wait behind.",
+    "keywords": [
+      "overtake",
+      "overtaking",
+      "pass",
+      "passing",
+      "cyclist",
+      "cyclists",
+      "bicycle",
+      "horse",
+      "horses",
+      "space"
+    ],
+    "keywordsUr": [
+      "اوورٹیک",
+      "اوورٹیکنگ",
+      "سائیکل",
+      "گھوڑا"
+    ]
+  },
+  {
+    "id": "UK-171",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 171",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "At a junction with a Stop sign and a solid white line, you must stop behind the line. Wait for a safe gap before you move off.",
+    "keywords": [
+      "stop",
+      "sign",
+      "junction",
+      "line"
+    ],
+    "keywordsUr": [
+      "اسٹاپ",
+      "رکنا",
+      "چوراہا"
+    ]
+  },
+  {
+    "id": "UK-172",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 172",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "Where broken white lines cross the road at a junction, you must give way to traffic on the main road.",
+    "keywords": [
+      "give",
+      "way",
+      "yield",
+      "junction",
+      "main"
+    ],
+    "keywordsUr": [
+      "راستہ",
+      "چوراہا",
+      "ترجیح"
+    ]
+  },
+  {
+    "id": "UK-174",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 174",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "Do not enter a box junction until your exit is clear. You may enter and wait when turning right if only oncoming traffic, or other vehicles waiting to turn right, stop you from turning.",
+    "keywords": [
+      "box",
+      "yellow",
+      "junction",
+      "exit"
+    ],
+    "keywordsUr": [
+      "پیلا",
+      "باکس",
+      "ڈبہ"
+    ]
+  },
+  {
+    "id": "UK-185",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 185",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "At a roundabout, give priority to traffic from your right unless signs, markings or lights say otherwise. Watch for others already on the roundabout.",
+    "keywords": [
+      "roundabout",
+      "roundabouts",
+      "priority",
+      "give",
+      "way"
+    ],
+    "keywordsUr": [
+      "گول",
+      "چکر",
+      "راؤنڈاباؤٹ",
+      "ترجیح"
+    ]
+  },
+  {
+    "id": "UK-186",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 186",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "To take the first exit on the left, signal left and keep to the left lane. To go right or full circle, signal right and approach in the right lane. Give cyclists plenty of room.",
+    "keywords": [
+      "roundabout",
+      "roundabouts",
+      "exit",
+      "lane",
+      "signal",
+      "indicate"
+    ],
+    "keywordsUr": [
+      "گول",
+      "چکر",
+      "راؤنڈاباؤٹ"
+    ]
+  },
+  {
+    "id": "UK-191",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 191",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "You must not park on a pedestrian crossing or in the area covered by zig-zag lines. You must not overtake the moving vehicle nearest the crossing, or the vehicle that has stopped to give way.",
+    "keywords": [
+      "zebra",
+      "crossing",
+      "crossings",
+      "zig-zag",
+      "zigzag",
+      "park",
+      "pedestrian"
+    ],
+    "keywordsUr": [
+      "زیبرا",
+      "کراسنگ"
+    ]
+  },
+  {
+    "id": "UK-195",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 195",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "At a zebra crossing, be ready to slow down or stop for people waiting to cross. You must give way once someone has stepped onto the crossing. Do not wave, flash your lights or sound your horn to invite them across.",
+    "keywords": [
+      "zebra",
+      "crossing",
+      "crossings",
+      "pedestrian",
+      "pedestrians",
+      "waiting"
+    ],
+    "keywordsUr": [
+      "زیبرا",
+      "کراسنگ",
+      "پیدل"
+    ]
+  },
+  {
+    "id": "UK-196",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 196",
+    "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "checkedOn": "2027-01-01",
+    "text": "At a pelican crossing you must stop at a red light. When the amber light flashes, give way to anyone on the crossing. If nobody is on it, you may go on with caution.",
+    "keywords": [
+      "pelican",
+      "crossing",
+      "flashing",
+      "amber"
+    ],
+    "keywordsUr": [
+      "پیلیکن",
+      "کراسنگ"
+    ]
+  },
+  {
+    "id": "UK-238",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 238",
+    "url": "https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252",
+    "checkedOn": "2027-01-01",
+    "text": "You must not wait or park on yellow lines during the times shown on nearby signs. Double yellow lines mean no waiting at any time, even without upright signs.",
+    "keywords": [
+      "yellow",
+      "line",
+      "lines",
+      "double",
+      "park",
+      "parking",
+      "wait",
+      "waiting"
+    ],
+    "keywordsUr": [
+      "پارکنگ",
+      "پارک",
+      "پیلی",
+      "لکیر"
+    ]
+  },
+  {
+    "id": "UK-243",
+    "country": "UK",
+    "title": "UK Highway Code, Rule 243",
+    "url": "https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252",
+    "checkedOn": "2027-01-01",
+    "text": "Do not stop or park near a school entrance, at or near a bus or tram stop or taxi rank, opposite or within 10 metres of a junction, on a bend, or in front of an entrance to a property, unless stationary traffic forces you to.",
+    "keywords": [
+      "park",
+      "parking",
+      "parked",
+      "stop",
+      "junction",
+      "bend",
+      "school",
+      "entrance"
+    ],
+    "keywordsUr": [
+      "پارکنگ",
+      "پارک"
+    ]
+  },
+  {
+    "id": "ON-LIGHTS",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Traffic lights",
+    "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
+    "checkedOn": "2027-01-01",
+    "text": "At a red light, come to a complete stop at the stop line, or at the crosswalk if there is no line. You may turn right on red after a complete stop, when the way is clear, unless a sign forbids it. You may turn left on red only from a one-way road onto another one-way road. At an amber light, stop if you can do so safely. At a flashing red light, stop, then go when it is safe.",
+    "keywords": [
+      "red",
+      "light",
+      "lights",
+      "traffic",
+      "signal",
+      "amber",
+      "yellow",
+      "flashing",
+      "turn",
+      "right",
+      "left"
+    ],
+    "keywordsUr": [
+      "ٹریفک",
+      "لائٹ",
+      "سرخ",
+      "بتی",
+      "دائیں",
+      "مڑنا",
+      "پیلی"
+    ]
+  },
+  {
+    "id": "ON-POWER",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Traffic lights",
+    "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
+    "checkedOn": "2027-01-01",
+    "text": "If traffic lights are not working, treat the intersection like an all-way stop. Yield to vehicles already in it and to vehicles entering from your right.",
+    "keywords": [
+      "lights",
+      "working",
+      "broken",
+      "power",
+      "outage",
+      "intersection"
+    ],
+    "keywordsUr": [
+      "خراب",
+      "لائٹ",
+      "بجلی"
+    ]
+  },
+  {
+    "id": "ON-BUS",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Stopping",
+    "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping",
+    "checkedOn": "2027-01-01",
+    "text": "Stop for a school bus with its upper alternating red lights flashing, whatever the speed limit or time of day. From behind, stop at least 20 metres away. From the front, stop at a safe distance. Do not go until the bus moves or the lights stop flashing. On a road with a median strip, only vehicles coming from behind must stop. A first offence brings a fine and six demerit points.",
+    "keywords": [
+      "school",
+      "bus",
+      "buses",
+      "flashing",
+      "stop",
+      "median",
+      "demerit"
+    ],
+    "keywordsUr": [
+      "اسکول",
+      "بس",
+      "بسیں"
+    ]
+  },
+  {
+    "id": "ON-CROSS",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Stopping",
+    "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping",
+    "checkedOn": "2027-01-01",
+    "text": "At a pedestrian crossover, yield to pedestrians. Go only after they and any school crossing guard are safely on the sidewalk. You must not pass any vehicle within 30 metres of a crossover.",
+    "keywords": [
+      "pedestrian",
+      "pedestrians",
+      "crossover",
+      "crossing",
+      "crosswalk",
+      "pass"
+    ],
+    "keywordsUr": [
+      "پیدل",
+      "کراسنگ",
+      "کراس"
+    ]
+  },
+  {
+    "id": "ON-RAIL",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Stopping",
+    "url": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping",
+    "checkedOn": "2027-01-01",
+    "text": "At a railway crossing, slow down, listen and look both ways. If a train is coming, stop at least 5 metres from the nearest rail or gate. Do not cross until the train has passed and any signal lights have stopped flashing.",
+    "keywords": [
+      "railway",
+      "train",
+      "crossing",
+      "gate",
+      "rail"
+    ],
+    "keywordsUr": [
+      "ریل",
+      "ٹرین",
+      "پھاٹک"
+    ]
+  },
+  {
+    "id": "ON-SPEED",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Speed limits",
+    "url": "https://www.ontario.ca/book/export/html/80362",
+    "checkedOn": "2027-01-01",
+    "text": "Where no limit is posted, the maximum speed is 50 km/h in cities, towns and villages and 80 km/h elsewhere.",
+    "keywords": [
+      "speed",
+      "limit",
+      "limits",
+      "fast",
+      "posted",
+      "km/h"
+    ],
+    "keywordsUr": [
+      "رفتار",
+      "حد",
+      "اسپیڈ",
+      "تیز"
+    ]
+  },
+  {
+    "id": "ON-GAP",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Following distance",
+    "url": "https://www.ontario.ca/book/export/html/80362",
+    "checkedOn": "2027-01-01",
+    "text": "Keep at least two seconds behind the vehicle ahead. Leave more space in bad weather and behind motorcycles or large trucks.",
+    "keywords": [
+      "following",
+      "distance",
+      "gap",
+      "two-second",
+      "tailgating",
+      "space",
+      "rain",
+      "snow"
+    ],
+    "keywordsUr": [
+      "فاصلہ",
+      "فاصلے",
+      "بارش",
+      "برف"
+    ]
+  },
+  {
+    "id": "ON-BELT",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Seat belts",
+    "url": "https://www.ontario.ca/book/export/html/80362",
+    "checkedOn": "2027-01-01",
+    "text": "Everyone must use a seat belt, child car seat or booster seat. The driver is responsible for passengers under 16. A driver who does not buckle up gets a fine and two demerit points.",
+    "keywords": [
+      "seat",
+      "belt",
+      "belts",
+      "passenger",
+      "passengers",
+      "child",
+      "children",
+      "booster",
+      "buckle"
+    ],
+    "keywordsUr": [
+      "سیٹ",
+      "بیلٹ",
+      "بچہ",
+      "بچے",
+      "بچوں",
+      "مسافر"
+    ]
+  },
+  {
+    "id": "ON-ALCOHOL",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Novice drivers",
+    "url": "https://www.ontario.ca/book/export/html/80362",
+    "checkedOn": "2027-01-01",
+    "text": "G1 and G2 drivers must have no alcohol in their blood. Drivers aged 21 and under must also have none. The driver accompanying a G1 driver must be under 0.05%.",
+    "keywords": [
+      "alcohol",
+      "drink",
+      "drinking",
+      "drunk",
+      "blood",
+      "limit",
+      "g1",
+      "g2"
+    ],
+    "keywordsUr": [
+      "شراب",
+      "الکحل",
+      "نشہ"
+    ]
+  },
+  {
+    "id": "ON-ALLWAY",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Driving through intersections",
+    "url": "https://www.ontario.ca/book/export/html/80362",
+    "checkedOn": "2027-01-01",
+    "text": "At an all-way stop, the first vehicle to come to a complete stop goes first. If two stop at the same time, the vehicle on the left yields to the vehicle on the right.",
+    "keywords": [
+      "all-way",
+      "four-way",
+      "stop",
+      "intersection",
+      "right-of-way",
+      "first"
+    ],
+    "keywordsUr": [
+      "چوراہا",
+      "اسٹاپ",
+      "ترجیح"
+    ]
+  },
+  {
+    "id": "ON-RIGHT",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Keeping right",
+    "url": "https://www.ontario.ca/book/export/html/80362",
+    "checkedOn": "2027-01-01",
+    "text": "Keep to the right of the road, or in the right-hand lane where there are several lanes, unless you are turning left or passing.",
+    "keywords": [
+      "right",
+      "side",
+      "keep",
+      "drive",
+      "lane",
+      "left"
+    ],
+    "keywordsUr": [
+      "دائیں",
+      "بائیں",
+      "طرف"
+    ]
+  },
+  {
+    "id": "ON-ROUND",
+    "country": "ON",
+    "title": "Ontario MTO Driver's Handbook, Roundabouts",
+    "url": "https://www.ontario.ca/book/export/html/80362",
+    "checkedOn": "2027-01-01",
+    "text": "Traffic already in the roundabout has the right-of-way. Yield as you enter and wait for a large enough gap. Travel counter-clockwise.",
+    "keywords": [
+      "roundabout",
+      "roundabouts",
+      "yield"
+    ],
+    "keywordsUr": [
+      "گول",
+      "چکر",
+      "راؤنڈاباؤٹ"
+    ]
+  },
+  {
+    "id": "ON-PHONE",
+    "country": "ON",
+    "title": "Ontario.ca, Distracted driving",
+    "url": "https://www.ontario.ca/page/distracted-driving",
+    "checkedOn": "2027-01-01",
+    "text": "While driving, including when stopped at a red light, you may not hold a phone or other hand-held device, or use one to text or dial. Hands-free devices are allowed. A securely mounted device may be touched only to make, answer or end a call. You may call emergency services, but pull off the road to a safe place first.",
+    "keywords": [
+      "phone",
+      "phones",
+      "mobile",
+      "call",
+      "text",
+      "texting",
+      "device",
+      "handheld",
+      "hand-held",
+      "hands-free"
+    ],
+    "keywordsUr": [
+      "فون",
+      "موبائل",
+      "کال"
+    ]
+  }
+]
