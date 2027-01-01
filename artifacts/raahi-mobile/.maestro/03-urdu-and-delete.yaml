@@ -1,11 +1,6 @@
 appId: com.raahi.mobile
 ---
 - runFlow: helpers/onboard.yaml
-- tapOn: "Open profile menu"
-- tapOn: "Plans"
-- assertVisible: "Planned, not on sale"
-- assertNotVisible: "Buy.*"
-- tapOn: "Go back"
 - tapOn: "اردو"
 - assertVisible: "ہوم"
 - tapOn: "EN|English"

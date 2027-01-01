@@ -23,8 +23,7 @@ Version 1.0, January 2027. Raahi helps Pakistani learners in the UK and Ontario 
 | F8 | Compare Pakistani and local rules, showing what is not verified | `app/(tabs)/learn.tsx` |
 | F9 | Switch fully between English and Urdu, including reading direction | `src/i18n/` |
 | F10 | Answer tutor questions only from approved passages, or say it cannot | `artifacts/api-server/src/tutor/` |
-| F11 | Show what is free and planned, without selling anything | `app/plans.tsx` |
-| F12 | Delete all stored data after confirmation | `app/privacy.tsx` |
+| F11 | Delete all stored data after confirmation | `app/privacy.tsx` |
 
 ## Quality requirements
 

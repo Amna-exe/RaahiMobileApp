@@ -25,8 +25,9 @@ Before adding more, fix these:
 | Source | Use |
 | --- | --- |
 | The Highway Code | Write original questions from it under the Open Government Licence, with attribution |
-| Official DVSA revision questions | Only with a paid DVSA licence |
-| Ontario MTO Driver's Handbook | Use it to check facts. Copying its text or images commercially generally needs a licence from the Ontario government |
+| UK road sign images | Free to use if accurate and credited as Crown copyright ([GOV.UK](https://www.gov.uk/traffic-sign-images)) |
+| Official DVSA revision questions | Only with a [DVSA licence](https://www.gov.uk/guidance/reuse-dvsa-learning-materials), even in a free app. Urdu probably needs the translation licence too |
+| Ontario MTO Driver's Handbook | Use it for facts. [Ontario allows](https://www.ontario.ca/page/copyright-information) credited copies for non-commercial use, but only unchanged. Ask Publications Ontario before translating or adapting its text or images |
 | Questions from other apps or websites | Do not use |
 
 These are working notes, not legal advice.

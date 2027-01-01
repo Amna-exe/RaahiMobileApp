@@ -35,7 +35,6 @@ prototype.
 - Optional test-date tracking
 - Offline-first mobile prototype using an on-device SQLite database
 - AI tutor that answers only from approved sources (built, switched off)
-- Plans screen showing what is free and what is planned. Nothing is on sale
 - Shared TypeScript API schemas and database models for future expansion
 
 ## Repository layout

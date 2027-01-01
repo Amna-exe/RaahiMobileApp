@@ -11,7 +11,6 @@ import { loadAttempts } from '@/src/storage/attempts';
 import { loadBookmarks, setBookmark } from '@/src/storage/bookmarks';
 import { loadMistakes, saveMistakes } from '@/src/storage/mistakes';
 import { loadSettings, updateSettings } from '@/src/storage/settings';
-import { PLANS } from '@/src/plans/plans';
 
 // Renders the real app, with every screen and the real storage code. Only the
 // device storage itself and font loading are replaced.
@@ -361,20 +360,5 @@ describe('profile and data', () => {
     expect((await screen.findAllByText('General observation, not verified against Pakistani law')).length).toBe(2);
     expect(screen.getAllByText(/Checked against the official page/)).toHaveLength(2);
     expect(screen.getByText('Source: UK Highway Code, Rule 124')).toBeTruthy();
-  });
-});
-
-describe('plans', () => {
-  beforeEach(onboard);
-
-  it('opens from the menu, labels the planned pass and offers nothing to buy', async () => {
-    await openApp();
-    await press(await screen.findByLabelText('Open profile menu'));
-    await press(await screen.findByLabelText('Plans'));
-    await screen.findByText('Exam Pass');
-    expect(screen.getAllByText('Available now')).toHaveLength(1);
-    expect(screen.getAllByText('Planned, not on sale')).toHaveLength(1);
-    for (const feature of PLANS.flatMap((plan) => plan.features)) expect(screen.getByText(feature)).toBeTruthy();
-    expect(screen.queryByText(/[£$€]|\bbuy\b|subscribe|upgrade now/i)).toBeNull();
   });
 });
