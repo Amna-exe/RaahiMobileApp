@@ -1,7 +1,7 @@
 // M3a-02
 import { MaterialIcons } from '@expo/vector-icons';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { TopBar } from '@/src/components/ui/TopBar';
@@ -23,6 +23,9 @@ import { ruleRepository } from '@/src/data/ruleRepository';
 import { loadAttempts, type ExamAttempt } from '@/src/storage/attempts';
 import { loadMistakes, type Mistake } from '@/src/storage/mistakes';
 import { testDateLabel } from '@/src/utils/testDate';
+import { Text } from '@/src/components/ui/Text';
+import { Notice } from '@/src/components/ui/Notice';
+import { useTranslation } from '@/hooks/useTranslation';
 
 function ActionCard({
   icon,
@@ -39,13 +42,19 @@ function ActionCard({
   colors: ReturnType<typeof useColors>;
   onPress: () => void;
 }) {
+  // Two columns are too narrow once the phone's text size is turned well up.
+  const { fontScale } = useWindowDimensions();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={[styles.actionCard, { backgroundColor: colors.card, opacity: disabled ? 0.6 : 1 }]}
+      style={[
+        styles.actionCard,
+        fontScale > 1.3 && styles.actionCardWide,
+        { backgroundColor: colors.card, opacity: disabled ? 0.6 : 1 },
+      ]}
     >
       <View style={[styles.actionIcon, { backgroundColor: colors.primaryFixed }]}>
         <MaterialIcons name={icon} size={22} color={colors.primaryContainer} />
@@ -60,9 +69,10 @@ function ActionCard({
 
 export default function HomeScreen() {
   const colors = useColors();
+  const { t, language } = useTranslation();
   const { settings, failed } = useSettings();
   const country = settings?.country ?? null;
-  const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
+  const [attempts, setAttempts] = useState<ExamAttempt[] | null>(null);
   const [mistakes, setMistakes] = useState<Mistake[]>([]);
   const [bank, setBank] = useState<QuizQuestion[]>([]);
   const [loadError, setLoadError] = useState(false);
@@ -94,7 +104,6 @@ export default function HomeScreen() {
   const mistakeCount = country ? mistakes.length : 0;
   const examConfig = country ? EXAM_CONFIGS[country] : null;
   const tip = country ? ruleRepository.getTipOfTheDay(country) : null;
-  const language = settings?.language ?? 'en';
 
   return (
     <SafeAreaView edges={['bottom']} style={[styles.safeArea, { backgroundColor: colors.surface }]}>
@@ -103,34 +112,35 @@ export default function HomeScreen() {
         <View style={styles.header}>
           {settings?.testDate ? (
             <View style={styles.dateChip}>
-              <Chip variant="primaryFixed">{testDateLabel(settings.testDate)}</Chip>
+              <Chip variant="primaryFixed">{testDateLabel(settings.testDate, t)}</Chip>
             </View>
           ) : null}
           <Text style={[styles.title, { color: colors.foreground }]}>
-            {settings?.displayName ? `Welcome back, ${settings.displayName}` : 'Welcome back'}
+            {settings?.displayName ? t('Welcome back, {name}', { name: settings.displayName }) : 'Welcome back'}
           </Text>
           {country && examConfig ? (
             <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-              Target: {examConfig.passMarkPercent}% pass mark • {COUNTRY_LABELS[country]}
+              {t('Target: {percent}% pass mark • {country}', {
+                percent: examConfig.passMarkPercent,
+                country: t(COUNTRY_LABELS[country]),
+              })}
             </Text>
           ) : null}
         </View>
 
         {loadError || failed ? (
-          <Text style={[styles.error, { color: colors.error }]}>
-            Could not load saved progress from this device.
-          </Text>
+          <Notice tone="error">Could not load saved progress from this device.</Notice>
         ) : null}
 
-        <ReadinessCard attempts={attempts} country={country} bank={bank} />
+        {attempts ? <ReadinessCard attempts={attempts} country={country} bank={bank} /> : null}
 
         <View style={styles.section}>
-          <SectionHeader title="Quick Practice Modes" action="Tap to launch" />
+          <SectionHeader title="Quick Practice Modes" />
           <View style={styles.grid}>
             <ActionCard
               icon="bolt"
               title="Quick quiz"
-              subtitle={country ? `${Math.min(QUICK_QUIZ_SIZE, bank.length)} random questions` : 'Choose a country in Practice'}
+              subtitle={country ? t('{count} random questions', { count: Math.min(QUICK_QUIZ_SIZE, bank.length) }) : 'Choose a country in Practice'}
               disabled={!country}
               colors={colors}
               onPress={() => country && router.push({ pathname: '/quiz', params: { country, mode: 'quick' } })}
@@ -145,7 +155,7 @@ export default function HomeScreen() {
             <ActionCard
               icon="error-outline"
               title="My mistakes"
-              subtitle={mistakeCount > 0 ? `${mistakeCount} ${mistakeCount === 1 ? 'question' : 'questions'} to review` : 'No mistakes yet'}
+              subtitle={mistakeCount > 0 ? t(mistakeCount === 1 ? '1 question to review' : '{count} questions to review', { count: mistakeCount }) : 'No mistakes yet'}
               colors={colors}
               onPress={() => router.push({ pathname: '/progress', params: { view: 'saved' } })}
             />
@@ -168,7 +178,7 @@ export default function HomeScreen() {
               </View>
               <View style={styles.tipCopy}>
                 <Text style={[styles.tipTitle, { color: colors.foreground }]}>Tip of the day</Text>
-                <Text style={[styles.tipText, language === 'ur' && styles.urdu, { color: colors.mutedForeground }]}>
+                <Text style={[styles.tipText, { color: colors.mutedForeground }]}>
                   {language === 'ur' ? tip.tip_ur : tip.tip_en}
                 </Text>
               </View>
@@ -177,7 +187,7 @@ export default function HomeScreen() {
         ) : null}
 
         <Text style={[styles.disclaimer, { color: colors.mutedForeground }]}>
-          Questions and rule cards are study drafts based on the UK Highway Code and the Ontario MTO Driver&apos;s Handbook and are not verified by any authority. Raahi is not affiliated with any government body.
+          Questions and rule cards are study drafts based on the UK Highway Code and the Ontario MTO Driver’s Handbook and are not verified by any authority. Raahi is not affiliated with any government body.
         </Text>
       </ScreenContainer>
     </SafeAreaView>
@@ -190,11 +200,11 @@ const styles = StyleSheet.create({
   dateChip: { flexDirection: 'row' },
   title: { fontFamily: 'Inter_700Bold', fontSize: 28, lineHeight: 36 },
   subtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
-  error: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   section: { gap: 12 },
   iconChip: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   actionCard: { flexGrow: 1, flexBasis: '45%', minHeight: 148, borderRadius: 12, padding: 14, gap: 10 },
+  actionCardWide: { flexBasis: '100%', minHeight: 0 },
   actionIcon: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   actionCopy: { flex: 1, gap: 4 },
   actionTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 16, lineHeight: 24 },
@@ -203,6 +213,5 @@ const styles = StyleSheet.create({
   tipCopy: { flex: 1, gap: 4 },
   tipTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
   tipText: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
-  urdu: { fontFamily: 'NotoNastaliqUrdu_400Regular', lineHeight: 32, textAlign: 'right', writingDirection: 'rtl' },
   disclaimer: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, paddingBottom: 8 },
 });

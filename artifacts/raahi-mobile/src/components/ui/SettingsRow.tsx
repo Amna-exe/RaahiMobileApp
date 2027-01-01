@@ -1,6 +1,9 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { Text } from '@/src/components/ui/Text';
+import { DirectionalIcon } from '@/src/components/ui/DirectionalIcon';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function SettingsRow({
   icon,
@@ -14,10 +17,11 @@ export function SettingsRow({
   onPress: () => void;
 }) {
   const colors = useColors();
+  const { t } = useTranslation();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={value ? `${label}, ${value}` : label}
+      accessibilityLabel={value ? `${t(label)}, ${t(value)}` : t(label)}
       onPress={onPress}
       style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}
     >
@@ -26,13 +30,13 @@ export function SettingsRow({
         <Text style={[styles.label, { color: colors.foreground }]}>{label}</Text>
         {value ? <Text style={[styles.value, { color: colors.mutedForeground }]}>{value}</Text> : null}
       </View>
-      <MaterialIcons name="chevron-right" size={24} color={colors.mutedForeground} />
+      <DirectionalIcon name="chevron-right" size={24} color={colors.mutedForeground} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
+  row: {paddingVertical: 8, 
     minHeight: 64,
     flexDirection: 'row',
     alignItems: 'center',

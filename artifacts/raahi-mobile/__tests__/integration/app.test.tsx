@@ -61,8 +61,9 @@ async function completeQuiz(total: number, isCorrect: (index: number) => boolean
 describe('first run', () => {
   it('requires a country, then opens Home', async () => {
     await openApp();
-    await screen.findByText('Where are you taking your test?');
+    await screen.findByText('Choose your language');
     expect(screen.queryByText('Skip')).toBeNull();
+    await press(screen.getByText('Next'));
     await press(screen.getByText('Next'));
     expect(screen.getByText('Where are you taking your test?')).toBeTruthy();
 
@@ -75,9 +76,20 @@ describe('first run', () => {
   it('asks again when an earlier version saved no country, and keeps the name', async () => {
     await updateSettings({ onboarded: true, displayName: 'Sana' });
     await openApp();
-    await press(await screen.findByText('United Kingdom'));
+    await press(await screen.findByText('Next'));
+    await press(screen.getByText('United Kingdom'));
     await press(screen.getByText('Skip'));
     await screen.findByText('Welcome back, Sana');
+  });
+
+  it('continues in Urdu as soon as it is chosen', async () => {
+    await openApp();
+    await press(await screen.findByText('اردو'));
+    await press(await screen.findByText('اگلا'));
+    await press(screen.getByText('برطانیہ'));
+    await press(screen.getByText('چھوڑ دیں'));
+    await screen.findByText('خوش آمدید');
+    expect(await loadSettings()).toMatchObject({ country: 'UK', language: 'ur', onboarded: true });
   });
 
   it('opens a linked screen instead of Home', async () => {
@@ -86,6 +98,31 @@ describe('first run', () => {
     await screen.findByText('Where is my progress stored?');
     await press(screen.getByLabelText('Go back'));
     await screen.findByText('Welcome back');
+  });
+});
+
+describe('language', () => {
+  beforeEach(onboard);
+
+  it('switches the whole interface and back without a restart', async () => {
+    await openApp();
+    await screen.findByText('Full mock test');
+    await press(screen.getByLabelText('اردو'));
+    await screen.findByText('مکمل فرضی ٹیسٹ');
+    expect(screen.queryByText('Full mock test')).toBeNull();
+    await press(screen.getByLabelText('English'));
+    await screen.findByText('Full mock test');
+  });
+
+  it('finds a topic by its Urdu or English name', async () => {
+    await updateSettings({ language: 'ur' });
+    await openApp('/learn');
+    const search = await screen.findByLabelText('موضوعات تلاش کریں');
+    for (const query of ['گول چکر', 'roundabouts']) {
+      await fireEvent.changeText(search, query);
+      expect(screen.getAllByLabelText(/کا کوئز شروع کریں/)).toHaveLength(1);
+      expect(screen.getByText('گول چکر')).toBeTruthy();
+    }
   });
 });
 
@@ -229,7 +266,7 @@ describe('mock test', () => {
     await press(await screen.findByText('Full mock test'));
     await screen.findByText('57 minutes');
     await press(screen.getByText('Start mock test'));
-    await screen.findByText(`Question 1/${uk.length}`);
+    await screen.findByText(`Question 1 / ${uk.length}`);
     const question = shownQuestion();
     await press(screen.getByTestId(`mock-option-${((question.correct_index + 1) % 4) + 1}`));
     await press(screen.getByTestId('mock-open-review'));
@@ -254,7 +291,7 @@ describe('profile and data', () => {
   it('keeps a profile change after the app restarts', async () => {
     await openApp('/edit-profile');
     await fireEvent.changeText(await screen.findByLabelText('Display name'), 'Sana');
-    await press(screen.getByLabelText('Ontario'));
+    await press(screen.getByLabelText('Ontario, Canada'));
     await press(screen.getByText('Save changes'));
     await settle();
     expect(await loadSettings()).toMatchObject({ displayName: 'Sana', country: 'ON' });
@@ -273,7 +310,7 @@ describe('profile and data', () => {
     expect(await loadBookmarks()).toHaveLength(1);
     const button = alert.mock.calls[0][2]?.find((item) => item.text === 'Delete all data');
     await act(async () => button?.onPress?.());
-    await screen.findByText('Where are you taking your test?');
+    await screen.findByText('Choose your language');
     expect(await AsyncStorage.getAllKeys()).toEqual([]);
   });
 

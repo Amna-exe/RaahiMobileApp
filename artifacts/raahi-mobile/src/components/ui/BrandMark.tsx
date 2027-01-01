@@ -1,6 +1,7 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import headerLogo from '@/assets/images/header-logo.png';
+import { Text } from '@/src/components/ui/Text';
 
 export function BrandMark({
   size = 'sm',
@@ -30,7 +31,8 @@ export function BrandMark({
       />
       {variant === 'full' ? (
         <Text
-          maxFontSizeMultiplier={1.2}
+          numberOfLines={1}
+          maxFontSizeMultiplier={1.1}
           style={[
             styles.wordmark,
             { color: colors.foreground },

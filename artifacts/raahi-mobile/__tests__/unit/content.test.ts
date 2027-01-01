@@ -1,5 +1,6 @@
 import { parseCountry, questionRepository } from '@/src/data/questionRepository';
 import { ruleRepository } from '@/src/data/ruleRepository';
+import { translate, type TranslationValues } from '@/src/i18n/translate';
 import { daysUntil, isValidTestDate, testDateLabel } from '@/src/utils/testDate';
 
 describe('question repository', () => {
@@ -64,6 +65,7 @@ describe('comparison cards', () => {
 
 describe('test dates', () => {
   const now = new Date(2027, 2, 27, 18, 0);
+  const english = (text: string, values?: TranslationValues) => translate('en', text, values);
   const at = (month: number, day: number, hour = 9) => new Date(2027, month, day, hour).toISOString();
 
   it('counts calendar days, whatever the time of day', () => {
@@ -81,9 +83,9 @@ describe('test dates', () => {
   });
 
   it('describes the date', () => {
-    expect(testDateLabel(at(2, 27), now)).toBe('Test today');
-    expect(testDateLabel(at(2, 28), now)).toBe('Test in 1 day');
-    expect(testDateLabel(at(3, 3), now)).toBe('Test in 7 days');
-    expect(testDateLabel(at(2, 1), now)).toBe('Your test date has passed');
+    expect(testDateLabel(at(2, 27), english, now)).toBe('Test today');
+    expect(testDateLabel(at(2, 28), english, now)).toBe('Test in 1 day');
+    expect(testDateLabel(at(3, 3), english, now)).toBe('Test in 7 days');
+    expect(testDateLabel(at(2, 1), english, now)).toBe('Your test date has passed');
   });
 });

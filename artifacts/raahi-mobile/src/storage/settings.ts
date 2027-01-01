@@ -70,7 +70,8 @@ export function subscribeSettings(listener: () => void): () => void {
   };
 }
 
-function notify() {
+/** Makes every screen read the saved settings again. */
+export function notifySettingsChanged() {
   listeners.forEach((listener) => listener());
 }
 
@@ -85,10 +86,10 @@ export async function updateSettings(changes: Partial<AppSettings>): Promise<voi
     entries.push([DISPLAY_NAME_KEY, changes.displayName?.trim().slice(0, 30) ?? '']);
   }
   await AsyncStorage.multiSet(entries);
-  notify();
+  notifySettingsChanged();
 }
 
 export async function clearAllData(): Promise<void> {
   await AsyncStorage.multiRemove([...SETTINGS_KEYS]);
-  notify();
+  notifySettingsChanged();
 }

@@ -1,7 +1,7 @@
 // M3a-06
 import { MaterialIcons } from '@expo/vector-icons';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { TopBar } from '@/src/components/ui/TopBar';
 import { ScreenContainer } from '@/src/components/ui/ScreenContainer';
@@ -17,6 +17,10 @@ import type { QuizMode } from '@/src/quiz/selection';
 import { loadBookmarks } from '@/src/storage/bookmarks';
 import { loadMistakes, type Mistake } from '@/src/storage/mistakes';
 import { updateSettings } from '@/src/storage/settings';
+import { Text } from '@/src/components/ui/Text';
+import { DirectionalIcon } from '@/src/components/ui/DirectionalIcon';
+import { Notice } from '@/src/components/ui/Notice';
+import { useTranslation } from '@/hooks/useTranslation';
 
 const countries: CountryCode[] = ['UK', 'ON'];
 
@@ -36,6 +40,7 @@ function PracticeCard({
   onPress: () => void;
 }) {
   const colors = useColors();
+  const { t } = useTranslation();
   return (
     <Pressable
       accessibilityRole="button"
@@ -61,12 +66,12 @@ function PracticeCard({
         </Text>
         {count !== undefined ? (
           <Text style={[styles.count, { color: colors.primary }]}>
-            {count === 1 ? '1 question' : `${count} questions`}
+            {t(count === 1 ? '1 question' : '{count} questions', { count })}
           </Text>
         ) : null}
       </View>
       {!disabled ? (
-        <MaterialIcons name="chevron-right" size={22} color={colors.mutedForeground} />
+        <DirectionalIcon name="chevron-right" size={22} color={colors.mutedForeground} />
       ) : null}
     </Pressable>
   );
@@ -74,6 +79,7 @@ function PracticeCard({
 
 export default function PracticeScreen() {
   const colors = useColors();
+  const { t } = useTranslation();
   const { settings, failed } = useSettings();
   const country = settings?.country ?? null;
   const [mistakes, setMistakes] = useState<Mistake[]>([]);
@@ -158,23 +164,18 @@ export default function PracticeScreen() {
           </View>
         </View>
 
-        <View style={[styles.notice, { backgroundColor: colors.warningBackground, borderColor: colors.warning }]}>
-          <MaterialIcons name="info-outline" size={20} color={colors.warning} />
-          <Text style={[styles.noticeText, { color: colors.foreground }]}>
-            Questions are AI-drafted samples and are not verified. Raahi is not affiliated with any government body.
-          </Text>
-        </View>
+        <Notice tone="warning">
+          Questions are AI-drafted samples and are not verified. Raahi is not affiliated with any government body.
+        </Notice>
 
         {error || failed ? (
-          <Text style={[styles.error, { color: colors.error }]}>
-            {error ?? 'Could not load your settings from this device.'}
-          </Text>
+          <Notice tone="error">{error ?? 'Could not load your settings from this device.'}</Notice>
         ) : null}
 
         <PracticeCard
           icon="bolt"
           title="Quick quiz"
-          subtitle={`Random questions for ${country ? COUNTRY_LABELS[country] : 'your country'}`}
+          subtitle={t('Random questions for {country}', { country: t(country ? COUNTRY_LABELS[country] : 'your country') })}
           count={country ? Math.min(QUICK_QUIZ_SIZE, questionCount) : 0}
           disabled={!country}
           onPress={() => startQuiz('quick')}
@@ -224,9 +225,6 @@ const styles = StyleSheet.create({
   countryChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   countryChip: { minHeight: 48, justifyContent: 'center', borderWidth: 1, borderRadius: 999, paddingHorizontal: 14 },
   countryText: { fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 18 },
-  notice: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderWidth: 1, borderRadius: 12, padding: 14 },
-  noticeText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
-  error: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   practiceCard: { minHeight: 88, flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 12, padding: 14 },
   icon: { width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   copy: { flex: 1, gap: 3 },

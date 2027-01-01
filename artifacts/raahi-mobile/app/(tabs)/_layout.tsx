@@ -1,11 +1,15 @@
 // M2-01
 import { MaterialIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from '@/hooks/useTranslation';
 import { useColors } from '@/hooks/useColors';
+import { Text } from '@/src/components/ui/Text';
 
 const TAB_BAR_HEIGHT = 64;
+// Nastaliq labels need taller lines than Latin ones.
+const URDU_TAB_BAR_HEIGHT = 76;
 
 const TABS = [
   { name: 'index', title: 'Home', icon: 'home', accessibilityLabel: 'Home tab' },
@@ -59,16 +63,18 @@ function TabIcon({
 
 export default function TabLayout() {
   const colors = useColors();
+  const { t, rtl } = useTranslation();
   const insets = useSafeAreaInsets();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
+        sceneStyle: { backgroundColor: colors.surface },
         tabBarActiveTintColor: colors.primaryContainer,
         tabBarInactiveTintColor: colors.onSurfaceVariant,
         tabBarStyle: {
-          height: TAB_BAR_HEIGHT + insets.bottom,
+          height: (rtl ? URDU_TAB_BAR_HEIGHT : TAB_BAR_HEIGHT) + insets.bottom,
           paddingBottom: insets.bottom,
           paddingTop: 4,
           backgroundColor: colors.card,
@@ -89,7 +95,7 @@ export default function TabLayout() {
           name={tab.name}
           options={{
             title: tab.title,
-            tabBarAccessibilityLabel: tab.accessibilityLabel,
+            tabBarAccessibilityLabel: t(tab.accessibilityLabel),
             tabBarButton: ({
               children,
               onPress,
@@ -99,7 +105,7 @@ export default function TabLayout() {
             }) => (
               <Pressable
                 accessibilityRole="tab"
-                accessibilityLabel={tab.accessibilityLabel}
+                accessibilityLabel={t(tab.accessibilityLabel)}
                 accessibilityState={accessibilityState}
                 onPress={onPress}
                 onLongPress={onLongPress}
@@ -117,6 +123,8 @@ export default function TabLayout() {
             ),
             tabBarLabel: ({ color, focused, children }) => (
               <Text
+                numberOfLines={1}
+                maxFontSizeMultiplier={1.2}
                 style={[
                   styles.label,
                   {

@@ -1,11 +1,13 @@
 // PROF-05: Offline FAQ for content, storage, and readiness behavior.
 import { MaterialIcons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { goBack } from '@/src/utils/navigation';
 import { useColors } from '@/hooks/useColors';
 import { ScreenContainer } from '@/src/components/ui/ScreenContainer';
+import { ScreenHeader } from '@/src/components/ui/ScreenHeader';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
 
 const faqs = [
   ['Is the content verified?', 'No. The drafts are based on open sources and are not verified by a government authority.'],
@@ -16,22 +18,18 @@ const faqs = [
 
 export default function HelpScreen() {
   const colors = useColors();
+  const { t } = useTranslation();
   const [open, setOpen] = useState<number | null>(null);
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <ScreenContainer scroll>
-        <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={goBack} style={styles.iconButton}>
-            <MaterialIcons name="arrow-back" size={24} color={colors.foreground} />
-          </Pressable>
-          <Text style={[styles.title, { color: colors.foreground }]}>Help and support</Text>
-        </View>
+        <ScreenHeader title="Help and support" />
         <View style={styles.items}>
           {faqs.map(([question, answer], index) => (
             <View key={question} style={[styles.item, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={question}
+                accessibilityLabel={t(question)}
                 accessibilityState={{ expanded: open === index }}
                 onPress={() => setOpen(open === index ? null : index)}
                 style={styles.question}
@@ -50,12 +48,9 @@ export default function HelpScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 },
-  iconButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 32 },
   items: { gap: 10 },
   item: { borderWidth: 1, borderRadius: 16, paddingHorizontal: 16 },
-  question: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  question: { paddingVertical: 8, minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 10 },
   questionText: { flex: 1, fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 22 },
   answer: { paddingBottom: 16, fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21 },
 });

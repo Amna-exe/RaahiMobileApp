@@ -1,7 +1,6 @@
 // PROF-03: Edit the locally saved profile settings.
-import { MaterialIcons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { Card } from '@/src/components/ui/Card';
@@ -11,9 +10,14 @@ import { TestDateField } from '@/src/components/ui/TestDateField';
 import { goBack } from '@/src/utils/navigation';
 import { loadSettings, updateSettings } from '@/src/storage/settings';
 import type { CountryCode } from '@/src/data/questionRepository';
+import { ScreenHeader } from '@/src/components/ui/ScreenHeader';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
+import { COUNTRY_LABELS } from '@/src/data/questionRepository';
 
 export default function EditProfileScreen() {
   const colors = useColors();
+  const { t, rtl } = useTranslation();
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -57,31 +61,27 @@ export default function EditProfileScreen() {
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <ScreenContainer scroll>
-        <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={goBack} style={styles.iconButton}>
-            <MaterialIcons name="arrow-back" size={24} color={colors.foreground} />
-          </Pressable>
-          <Text style={[styles.title, { color: colors.foreground }]}>Edit profile</Text>
-        </View>
+        <ScreenHeader title="Edit profile" />
         {loaded ? (
           <>
             <Card>
               <Text style={[styles.label, { color: colors.foreground }]}>Name</Text>
               <TextInput
-                accessibilityLabel="Display name"
+                accessibilityLabel={t('Display name')}
                 value={name}
                 onChangeText={(value) => {
                   setName(value);
                   setError(null);
                 }}
                 maxLength={31}
-                placeholder="Learner"
+                placeholder={t('Learner')}
                 placeholderTextColor={colors.mutedForeground}
                 style={[
                   styles.input,
                   {
                     backgroundColor: colors.surfaceLow,
                     color: colors.foreground,
+                    textAlign: rtl ? 'right' : 'left',
                     borderColor: error ? colors.error : colors.border,
                   },
                 ]}
@@ -95,7 +95,7 @@ export default function EditProfileScreen() {
                   <Pressable
                     key={value}
                     accessibilityRole="radio"
-                    accessibilityLabel={value === 'UK' ? 'United Kingdom' : 'Ontario'}
+                    accessibilityLabel={t(COUNTRY_LABELS[value])}
                     accessibilityState={{ selected: country === value }}
                     onPress={() => setCountry(value)}
                     style={[
@@ -108,10 +108,13 @@ export default function EditProfileScreen() {
                   >
                     <Text
                       style={{
+                        fontFamily: 'Inter_600SemiBold',
+                        fontSize: 14,
+                        lineHeight: 20,
                         color: country === value ? colors.primaryForeground : colors.foreground,
                       }}
                     >
-                      {value === 'UK' ? 'United Kingdom' : 'Ontario'}
+                      {COUNTRY_LABELS[value]}
                     </Text>
                   </Pressable>
                 ))}
@@ -127,7 +130,7 @@ export default function EditProfileScreen() {
           </>
         ) : null}
         {saveError ? <Text style={[styles.error, { color: colors.error }]}>{saveError}</Text> : null}
-        <Pressable accessibilityRole="button" accessibilityLabel="Cancel profile changes" onPress={goBack} style={styles.cancel}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('Cancel profile changes')} onPress={goBack} style={styles.cancel}>
           <Text style={[styles.cancelText, { color: colors.foreground }]}>Cancel</Text>
         </Pressable>
       </ScreenContainer>
@@ -137,19 +140,6 @@ export default function EditProfileScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginBottom: 16,
-  },
-  iconButton: {
-    width: 48,
-    height: 48,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 32 },
   label: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 22 },
   input: {
     minHeight: 52,
@@ -166,7 +156,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
   },
-  chips: { flexDirection: 'row', gap: 10, marginTop: 12 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
   countryChip: {
     minHeight: 48,
     borderWidth: 1,

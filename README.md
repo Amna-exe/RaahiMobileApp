@@ -87,6 +87,7 @@ Run these from the repository root.
 
 - [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
 - [Phase 1 report: changes, decisions, test results and limitations](docs/PHASE_1_REPORT.md)
+- [Phase 2 report: dark mode, Urdu layout, test results and limitations](docs/PHASE_2_REPORT.md)
 
 ## License
 

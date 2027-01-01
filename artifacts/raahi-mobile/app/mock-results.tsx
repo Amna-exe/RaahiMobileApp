@@ -1,27 +1,21 @@
 // M4-03
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
 import { EXAM_CONFIGS } from '@/src/config/exams';
-import {
-  COUNTRY_LABELS,
-  parseCountry,
+import { parseCountry,
   questionRepository,
   type QuizQuestion,
 } from '@/src/data/questionRepository';
 import { saveAttempt } from '@/src/storage/attempts';
 import { scoreMock, UNANSWERED, type MockScore } from '@/src/quiz/mockScoring';
 import { saveMistakes } from '@/src/storage/mistakes';
+import { PrimaryButton } from '@/src/components/ui/PrimaryButton';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface MockResult extends MockScore {
   questions: QuizQuestion[];
@@ -29,6 +23,7 @@ interface MockResult extends MockScore {
 
 export default function MockResultsScreen() {
   const colors = useColors();
+  const { t } = useTranslation();
   const params = useLocalSearchParams<{
     country?: string;
     questionIds?: string;
@@ -47,8 +42,7 @@ export default function MockResultsScreen() {
     questionIds.length > 0 &&
     questionIds.length === answers.length &&
     answers.every(
-      (answer) =>
-        Number.isInteger(answer) && (answer === UNANSWERED || (answer >= 0 && answer <= 3)),
+      (answer) => Number.isInteger(answer) && (answer === UNANSWERED || (answer >= 0 && answer <= 3)),
     );
   const [result, setResult] = useState<MockResult | null>(null);
   const [loading, setLoading] = useState(true);
@@ -66,9 +60,7 @@ export default function MockResultsScreen() {
     questionRepository
       .getQuestions(country)
       .then((bank) => {
-        const questionsById = new Map(
-          bank.map((question) => [question.id, question]),
-        );
+        const questionsById = new Map(bank.map((question) => [question.id, question]));
         const attemptQuestions = questionIds.map((id) => questionsById.get(id));
         if (attemptQuestions.some((question) => !question)) {
           throw new Error('Some questions from this mock test are unavailable.');
@@ -139,9 +131,7 @@ export default function MockResultsScreen() {
     return (
       <SafeAreaView style={[styles.centered, { backgroundColor: colors.background }]}>
         <ActivityIndicator color={colors.primary} />
-        <Text style={[styles.bodyText, { color: colors.mutedForeground }]}>
-          Calculating your result…
-        </Text>
+        <Text style={[styles.bodyText, { color: colors.mutedForeground }]}>Calculating your result…</Text>
       </SafeAreaView>
     );
   }
@@ -152,60 +142,33 @@ export default function MockResultsScreen() {
         <Text style={[styles.errorText, { color: colors.error }]}>
           {loadError ?? 'This result is unavailable.'}
         </Text>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.dismissTo('/')}
-          style={[styles.primaryButton, { backgroundColor: colors.primary }]}
-        >
-          <Text style={[styles.primaryButtonText, { color: colors.primaryForeground }]}>
-            Back to practice
-          </Text>
-        </Pressable>
+        <PrimaryButton title="Back to practice" onPress={() => router.dismissTo('/')} />
       </SafeAreaView>
     );
   }
 
   const outcomeColor = result.passed ? colors.success : colors.error;
-  const outcomeBackground = result.passed
-    ? colors.successBackground
-    : colors.errorBackground;
+  const outcomeBackground = result.passed ? colors.successBackground : colors.errorBackground;
 
   return (
-    <SafeAreaView
-      edges={['top', 'bottom']}
-      style={[styles.safeArea, { backgroundColor: colors.background }]}
-    >
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
+    <SafeAreaView edges={['top', 'bottom']} style={[styles.safeArea, { backgroundColor: colors.background }]}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.resultHeader}>
-          <View
-            style={[
-              styles.outcomeIcon,
-              { backgroundColor: outcomeBackground },
-            ]}
-          >
-            <Feather
-              name={result.passed ? 'check' : 'x'}
-              size={24}
-              color={outcomeColor}
-            />
+          <View style={[styles.outcomeIcon, { backgroundColor: outcomeBackground }]}>
+            <Feather name={result.passed ? 'check' : 'x'} size={24} color={outcomeColor} />
           </View>
           <Text style={[styles.title, { color: outcomeColor }]}>
             {result.passed ? 'Passed' : 'Not passed'}
           </Text>
           <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-            {COUNTRY_LABELS[country]} mock test
+            {EXAM_CONFIGS[country].name}
           </Text>
           <Text style={[styles.score, { color: colors.primary }]}>
             {result.score} / {result.questions.length}
           </Text>
-          <Text style={[styles.percentage, { color: colors.foreground }]}>
-            {result.percentage}%
-          </Text>
+          <Text style={[styles.percentage, { color: colors.foreground }]}>{result.percentage}%</Text>
           <Text style={[styles.bodyText, { color: colors.mutedForeground }]}>
-            Pass mark: {config.passMarkPercent}%
+            {t('Pass mark: {percent}%', { percent: config.passMarkPercent })}
           </Text>
           <Text style={[styles.bodyText, { color: colors.mutedForeground }]}>
             {saved
@@ -214,29 +177,18 @@ export default function MockResultsScreen() {
                 ? 'Your result could not be saved.'
                 : 'Saving your result…'}
           </Text>
-          {saveError ? (
-            <Text style={[styles.errorText, { color: colors.error }]}>
-              {saveError}
-            </Text>
-          ) : null}
+          {saveError ? <Text style={[styles.errorText, { color: colors.error }]}>{saveError}</Text> : null}
         </View>
 
         <View style={styles.breakdownSection}>
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-            Per-topic breakdown
-          </Text>
+          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Per-topic breakdown</Text>
           <View style={styles.breakdownList}>
             {result.topicResults.map((topicResult) => (
               <View
                 key={topicResult.topic}
-                style={[
-                  styles.topicRow,
-                  { backgroundColor: colors.card, borderColor: colors.border },
-                ]}
+                style={[styles.topicRow, { backgroundColor: colors.card, borderColor: colors.border }]}
               >
-                <Text style={[styles.topicName, { color: colors.foreground }]}>
-                  {topicResult.topic}
-                </Text>
+                <Text style={[styles.topicName, { color: colors.foreground }]}>{topicResult.topic}</Text>
                 <Text style={[styles.topicScore, { color: colors.mutedForeground }]}>
                   {topicResult.score} / {topicResult.total}
                 </Text>
@@ -247,53 +199,31 @@ export default function MockResultsScreen() {
 
         <View style={styles.actions}>
           {result.missed.length > 0 ? (
-            <Pressable
-              accessibilityRole="button"
+            <PrimaryButton
+              title="Review missed questions"
               testID="mock-review-wrong"
               onPress={() =>
                 router.push({
                   pathname: '/mock-review',
                   params: {
                     country,
-                    questionIds: result.missed
-                      .map(({ question }) => question.id)
-                      .join(','),
-                    answers: result.missed
-                      .map(({ selectedIndex }) => String(selectedIndex))
-                      .join(','),
+                    questionIds: result.missed.map(({ question }) => question.id).join(','),
+                    answers: result.missed.map(({ selectedIndex }) => String(selectedIndex)).join(','),
                   },
                 })
               }
-              style={({ pressed }) => [
-                styles.primaryButton,
-                {
-                  backgroundColor: colors.primary,
-                  opacity: pressed ? 0.82 : 1,
-                },
-              ]}
-            >
-              <Text style={[styles.primaryButtonText, { color: colors.primaryForeground }]}>
-                Review missed questions
-              </Text>
-            </Pressable>
+            />
           ) : (
             <Text style={[styles.bodyText, { color: colors.success }]}>
               You answered every question correctly.
             </Text>
           )}
-          <Pressable
-            accessibilityRole="button"
+          <PrimaryButton
+            title="Back to practice"
+            variant="secondary"
             testID="mock-result-back"
             onPress={() => router.dismissTo('/')}
-            style={({ pressed }) => [
-              styles.secondaryButton,
-              { borderColor: colors.border, opacity: pressed ? 0.72 : 1 },
-            ]}
-          >
-            <Text style={[styles.secondaryButtonText, { color: colors.foreground }]}>
-              Back to practice
-            </Text>
-          </Pressable>
+          />
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -390,31 +320,4 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   actions: { gap: 12 },
-  primaryButton: {
-    minHeight: 56,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-    borderRadius: 12,
-    paddingHorizontal: 18,
-  },
-  primaryButtonText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  secondaryButton: {
-    minHeight: 56,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: 18,
-  },
-  secondaryButtonText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 16,
-    lineHeight: 24,
-  },
 });

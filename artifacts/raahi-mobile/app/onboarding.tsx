@@ -2,17 +2,14 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { TestDateField } from '@/src/components/ui/TestDateField';
 import { loadSettings, updateSettings, type AppLanguage } from '@/src/storage/settings';
 import type { CountryCode } from '@/src/data/questionRepository';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
 
 const countries: { code: CountryCode; title: string; subtitle: string }[] = [
   { code: 'UK', title: 'United Kingdom', subtitle: 'Theory test practice' },
@@ -21,10 +18,10 @@ const countries: { code: CountryCode; title: string; subtitle: string }[] = [
 
 export default function OnboardingScreen() {
   const colors = useColors();
+  const { t, language } = useTranslation();
   const [step, setStep] = useState(0);
   const [country, setCountry] = useState<CountryCode | null>(null);
   const [testDate, setTestDate] = useState<string | null>(null);
-  const [language, setLanguage] = useState<AppLanguage>('en');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -34,17 +31,23 @@ export default function OnboardingScreen() {
       .then((saved) => {
         setCountry(saved.country);
         setTestDate(saved.testDate);
-        setLanguage(saved.language);
       })
       .catch(() => undefined);
   }, []);
+
+  // Saved straight away, so the remaining steps appear in the chosen language.
+  function chooseLanguage(next: AppLanguage) {
+    updateSettings({ language: next }).catch(() =>
+      setError('Could not save your choices on this device. Try again.'),
+    );
+  }
 
   async function finish() {
     if (!country) return;
     setSaving(true);
     setError(null);
     try {
-      await updateSettings({ country, testDate, language, onboarded: true });
+      await updateSettings({ country, testDate, onboarded: true });
       router.replace('/');
     } catch {
       setError('Could not save your choices on this device. Try again.');
@@ -81,7 +84,7 @@ export default function OnboardingScreen() {
         {country ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Skip the remaining steps"
+            accessibilityLabel={t('Skip the remaining steps')}
             onPress={() => void finish()}
             disabled={saving}
             style={styles.skipButton}
@@ -91,15 +94,54 @@ export default function OnboardingScreen() {
         ) : null}
       </View>
 
-      <View style={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={[styles.stepIcon, { backgroundColor: colors.primaryTint }]}>
           <MaterialIcons
-            name={step === 0 ? 'location-on' : step === 1 ? 'event' : 'translate'}
+            name={step === 0 ? 'translate' : step === 1 ? 'location-on' : 'event'}
             size={28}
             color={colors.primaryContainer}
           />
         </View>
         {step === 0 ? (
+          <>
+            <Text style={[styles.title, { color: colors.foreground }]}>Choose your language</Text>
+            <View style={styles.options}>
+              {([
+                ['en', 'English'],
+                ['ur', 'اردو'],
+              ] as const).map(([value, label]) => {
+                const selected = language === value;
+                return (
+                  <Pressable
+                    key={value}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected }}
+                    onPress={() => chooseLanguage(value)}
+                    style={[
+                      styles.languageCard,
+                      {
+                        backgroundColor: selected ? colors.primaryTint : colors.card,
+                        borderColor: selected ? colors.primaryContainer : colors.border,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.cardTitle,
+                                                { color: selected ? colors.primaryContainer : colors.foreground },
+                      ]}
+                    >
+                      {label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Text style={[styles.description, { color: colors.mutedForeground }]}>
+              This sets the language of the app, questions and explanations. You can change it any time.
+            </Text>
+          </>
+        ) : step === 1 ? (
           <>
             <Text style={[styles.title, { color: colors.foreground }]}>
               Where are you taking your test?
@@ -137,53 +179,13 @@ export default function OnboardingScreen() {
               })}
             </View>
           </>
-        ) : step === 1 ? (
+        ) : (
           <>
             <Text style={[styles.title, { color: colors.foreground }]}>When is your test?</Text>
             <TestDateField value={testDate} onChange={setTestDate} />
           </>
-        ) : (
-          <>
-            <Text style={[styles.title, { color: colors.foreground }]}>Choose your language</Text>
-            <View style={styles.options}>
-              {([
-                ['en', 'English'],
-                ['ur', 'اردو'],
-              ] as const).map(([value, label]) => {
-                const selected = language === value;
-                return (
-                  <Pressable
-                    key={value}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected }}
-                    onPress={() => setLanguage(value)}
-                    style={[
-                      styles.languageCard,
-                      {
-                        backgroundColor: selected ? colors.primaryTint : colors.card,
-                        borderColor: selected ? colors.primaryContainer : colors.border,
-                      },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.cardTitle,
-                        value === 'ur' && styles.urdu,
-                        { color: selected ? colors.primaryContainer : colors.foreground },
-                      ]}
-                    >
-                      {label}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-            <Text style={[styles.description, { color: colors.mutedForeground }]}>
-              This sets the language of questions and explanations. You can change it any time.
-            </Text>
-          </>
         )}
-      </View>
+      </ScrollView>
 
       {error ? <Text style={[styles.error, { color: colors.error }]}>{error}</Text> : null}
       <View style={styles.actions}>
@@ -200,8 +202,8 @@ export default function OnboardingScreen() {
         <Pressable
           accessibilityRole="button"
           onPress={next}
-          disabled={saving || (step === 0 && !country)}
-          style={[styles.next, { backgroundColor: colors.primaryContainer, opacity: saving || !country ? 0.5 : 1 }]}
+          disabled={saving || (step === 1 && !country)}
+          style={[styles.next, { backgroundColor: colors.primaryContainer, opacity: saving || (step === 1 && !country) ? 0.5 : 1 }]}
         >
           <Text style={[styles.nextText, { color: colors.primaryForeground }]}>
             {step === 2 ? 'Get started' : 'Next'}
@@ -219,7 +221,7 @@ const styles = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4 },
   skipButton: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 },
   skip: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
-  content: { flex: 1, justifyContent: 'center', gap: 24 },
+  content: { flexGrow: 1, paddingVertical: 24, justifyContent: 'center', gap: 24 },
   stepIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: 'Inter_700Bold', fontSize: 28, lineHeight: 36 },
   options: { gap: 12 },
@@ -228,7 +230,6 @@ const styles = StyleSheet.create({
   cardTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 16, lineHeight: 24 },
   cardSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   languageCard: { minHeight: 64, justifyContent: 'center', borderWidth: 1, borderRadius: 16, padding: 16 },
-  urdu: { fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 18, lineHeight: 36 },
   error: { marginBottom: 12, fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   description: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 16 },

@@ -1,14 +1,16 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { useSettings } from '@/hooks/useSettings';
 import { SidePanel } from '@/components/SidePanel';
 import { updateSettings } from '@/src/storage/settings';
-import { SegmentedControl } from './SegmentedControl';
+import { LanguageToggle } from '@/components/LanguageToggle';
 import { BrandMark } from './BrandMark';
+import { Text } from '@/src/components/ui/Text';
+import { useTranslation } from '@/hooks/useTranslation';
 
 function LogoMark({ color, foreground }: { color: string; foreground: string }) {
   return (
@@ -29,6 +31,7 @@ export function TopBar({
   showLogo?: boolean;
 }) {
   const colors = useColors();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { settings } = useSettings();
   const [panelVisible, setPanelVisible] = useState(false);
@@ -41,7 +44,7 @@ export function TopBar({
         ) : showLogo ? (
           <View style={styles.titleBrand}>
             <BrandMark variant="icon" />
-            <Text style={[styles.screenTitle, { color: colors.foreground }]}>
+            <Text numberOfLines={1} maxFontSizeMultiplier={1.1} style={[styles.screenTitle, { color: colors.foreground }]}>
               {title}
             </Text>
           </View>
@@ -51,16 +54,14 @@ export function TopBar({
             <Text style={[styles.wordmark, { color: colors.primaryContainer }]}>Raahi</Text>
           </>
         )}
-        <View style={styles.spacer} />
-        <SegmentedControl
-          options={['en', 'ur'] as const}
-          value={settings?.language ?? 'en'}
+        {showLogo ? null : <View style={styles.spacer} />}
+        <LanguageToggle
+          language={settings?.language ?? 'en'}
           onChange={(language) => void updateSettings({ language }).catch(() => undefined)}
-          labels={{ en: 'EN', ur: 'اردو' }}
         />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Open profile menu"
+          accessibilityLabel={t('Open profile menu')}
           style={[styles.avatar, { backgroundColor: colors.primaryFixed }]}
           onPress={() => setPanelVisible(true)}
         >
@@ -73,10 +74,10 @@ export function TopBar({
 }
 
 const styles = StyleSheet.create({
-  row: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 20 },
+  row: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16 },
   wordmark: { fontFamily: 'Inter_700Bold', fontSize: 20, lineHeight: 28 },
-  titleBrand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  screenTitle: { fontFamily: 'Inter_700Bold', fontSize: 20, lineHeight: 28 },
+  titleBrand: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  screenTitle: { flex: 1, fontFamily: 'Inter_700Bold', fontSize: 18, lineHeight: 28 },
   spacer: { flex: 1 },
   avatar: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
 });

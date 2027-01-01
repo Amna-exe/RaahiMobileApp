@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
+import { Text } from '@/src/components/ui/Text';
 
 export type ChipVariant = 'primaryFixed' | 'secondaryFixed' | 'success' | 'error' | 'neutral';
 

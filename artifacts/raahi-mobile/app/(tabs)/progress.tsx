@@ -1,6 +1,6 @@
 // M3a-05
 import { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { TopBar } from '@/src/components/ui/TopBar';
@@ -17,6 +17,10 @@ import { useSettings } from '@/hooks/useSettings';
 import { getProgressStats } from '@/src/data/progressStats';
 import { questionRepository, type QuizQuestion } from '@/src/data/questionRepository';
 import type { QuizMode } from '@/src/quiz/selection';
+import { Text } from '@/src/components/ui/Text';
+import { Notice } from '@/src/components/ui/Notice';
+import { useTranslation } from '@/hooks/useTranslation';
+import { formatDate } from '@/src/utils/formatDate';
 
 type ProgressView = 'overview' | 'saved';
 
@@ -27,22 +31,18 @@ function percentage(score: number, total: number): number {
   return Math.max(0, Math.min(100, Math.round((safeScore / safeTotal) * 100) || 0));
 }
 
-function formatDate(value: string): string {
-  return new Date(value).toLocaleDateString();
-}
-
 function attemptTypeLabel(type: ExamAttempt['type']): string {
   return type === 'mock' ? 'Mock' : 'Quiz';
 }
 
 export default function ProgressScreen() {
   const colors = useColors();
+  const { t, language } = useTranslation();
   const view: ProgressView =
     useLocalSearchParams<{ view?: string }>().view === 'saved' ? 'saved' : 'overview';
   const { settings, failed } = useSettings();
   const country = settings?.country ?? null;
-  const language = settings?.language ?? 'en';
-  const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
+  const [attempts, setAttempts] = useState<ExamAttempt[] | null>(null);
   const [mistakes, setMistakes] = useState<Mistake[]>([]);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [bank, setBank] = useState<QuizQuestion[]>([]);
@@ -72,7 +72,7 @@ export default function ProgressScreen() {
     }, [load]),
   );
 
-  const countryAttempts = getProgressStats(attempts, country).attempts;
+  const countryAttempts = getProgressStats(attempts ?? [], country).attempts;
   const recentAttempts = countryAttempts.slice(0, 6);
   const savedQuestions = (ids: string[]) =>
     questionRepository.getQuestionsByIds(ids).filter((question) => question.country === country);
@@ -103,7 +103,7 @@ export default function ProgressScreen() {
       <ScreenContainer scroll>
         <View style={styles.heading}>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            Progress & readiness
+            Progress and readiness
           </Text>
           <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
             Based on your recent quizzes
@@ -118,12 +118,10 @@ export default function ProgressScreen() {
         />
 
         {error || failed ? (
-          <Text style={[styles.error, { color: colors.error }]}>
-            {error ?? 'Could not load your settings from this device.'}
-          </Text>
+          <Notice tone="error">{error ?? 'Could not load your settings from this device.'}</Notice>
         ) : null}
 
-        {view === 'overview' ? (
+        {attempts === null ? null : view === 'overview' ? (
           <>
             <ReadinessCard attempts={attempts} country={country} bank={bank} />
 
@@ -134,7 +132,9 @@ export default function ProgressScreen() {
                     Score trajectory
                   </Text>
                   <Text style={[styles.cardSubtitle, { color: colors.mutedForeground }]}>
-                    {recentAttempts.length === 1 ? 'Last attempt' : `Last ${recentAttempts.length} attempts`}
+                    {recentAttempts.length === 1
+                      ? 'Last attempt'
+                      : t('Last {count} attempts', { count: recentAttempts.length })}
                   </Text>
                 </View>
               </View>
@@ -203,7 +203,7 @@ export default function ProgressScreen() {
                             {attemptTypeLabel(attempt.type)}
                           </Text>
                           <Text style={[styles.attemptDate, { color: colors.mutedForeground }]}>
-                            {formatDate(attempt.finishedAt)}
+                            {formatDate(attempt.finishedAt, language)}
                           </Text>
                         </View>
                         <View style={styles.attemptScore}>
@@ -258,7 +258,6 @@ const styles = StyleSheet.create({
   heading: { gap: 4 },
   title: { fontFamily: 'Inter_700Bold', fontSize: 28, lineHeight: 36 },
   subtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
-  error: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   cardHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   cardTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 18, lineHeight: 26 },
   cardSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },
