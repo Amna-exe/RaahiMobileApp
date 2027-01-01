@@ -1,6 +1,6 @@
 # Integration test report
 
-Run on 1 January 2027. **34 passed, 0 failed.** The tests open the real screens with the real storage code. Device storage uses Node's SQLite, and the tutor's server is simulated.
+Run on 1 January 2027. **36 passed, 0 failed.** The tests open the real screens with the real storage code. Device storage uses Node's SQLite, and the tutor's server is simulated.
 
 Run again with `pnpm --filter @workspace/raahi-mobile test:integration`.
 
@@ -17,6 +17,6 @@ Run again with `pnpm --filter @workspace/raahi-mobile test:integration`.
 | Tutor request | opens from an answered question and shows the rule, its source and the explanation apart | Passed |
 | AI unavailable | Tests for no connection, limits and server failure | Passed |
 
-Also covered: first run, language switching, double taps, failed saves, data deletion and earlier app data.
+Also covered: first run, language switching, double taps, failed saves, data deletion, earlier app data and the Plans screen.
 
 "Restart" here means closing the screens and database, then opening both again. It is not an Android process restart. The app and the built server were also run together in a browser with a simulated AI service in Phase 4.

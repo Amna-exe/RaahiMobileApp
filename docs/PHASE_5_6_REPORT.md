@@ -2,8 +2,6 @@
 
 Date: 1 January 2027. Overall status is in the [completion matrix](COMPLETION_MATRIX.md).
 
-**Later the same day** the owner decided that Raahi will sell nothing. The Plans screen described below was removed.
-
 ## What changed
 
 - **Plans screen**, opened from the menu, in English and Urdu. It sells nothing and locks nothing.

@@ -296,7 +296,11 @@ export default function QuizScreen() {
               resizeMode="contain"
             />
           ) : null}
-          <SourceLine reference={question.source_ref} url={question.source_url} />
+          <SourceLine
+                reference={question.source_ref}
+                url={question.source_url}
+                unverified={question.review_status !== 'verified'}
+              />
         </Card>
 
         <View style={styles.options}>
@@ -384,7 +388,11 @@ export default function QuizScreen() {
               >
                 {explanation}
               </Text>
-              <SourceLine reference={question.source_ref} url={question.source_url} />
+              <SourceLine
+                reference={question.source_ref}
+                url={question.source_url}
+                unverified={question.review_status !== 'verified'}
+              />
             </View>
           </View>
         ) : null}

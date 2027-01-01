@@ -46,6 +46,6 @@ flowchart LR
 | AI key only on the server | Anything inside an app can be extracted |
 | Keyword search over passages | 37 passages do not need a vector database, and matches are easy to check |
 | Show an AI answer only after checks | Invented sources, numbers and links are withheld |
-| No payments or paid plans | Raahi is a free study aid |
+| Plans screen without payments | Nothing may be sold before the content is verified |
 
 More detail: [database](DATABASE.md), [API](API.md), [AI tutor](AI_TUTOR.md).

@@ -29,6 +29,7 @@ export const urdu: Record<string, string> = {
   'Close menu': 'مینو بند کریں',
   'Open profile menu': 'پروفائل مینو کھولیں',
   Source: 'ماخذ',
+  'Not verified yet': 'ابھی تصدیق شدہ نہیں',
   Country: 'ملک',
   Language: 'زبان',
   Name: 'نام',
@@ -307,6 +308,9 @@ export const urdu: Record<string, string> = {
   Roundabouts: 'گول چکر',
   'Safe driving': 'محفوظ ڈرائیونگ',
   'Safety margins': 'محفوظ فاصلہ',
+  'Road signs': 'سڑک کے نشانات',
+  'Emergency vehicles': 'ہنگامی گاڑیاں',
+  'Licence rules': 'لائسنس کے قواعد',
   'School buses': 'اسکول بسیں',
   'Seat belts': 'سیٹ بیلٹ',
   Signals: 'اشارے',
@@ -337,4 +341,25 @@ export const urdu: Record<string, string> = {
   'The tutor needs an internet connection. Check it and try again.': 'ٹیوٹر کے لیے انٹرنیٹ درکار ہے۔ کنکشن دیکھیں اور دوبارہ کوشش کریں۔',
   'You have asked a lot of questions. Try again later.': 'آپ بہت سے سوالات پوچھ چکے ہیں۔ بعد میں دوبارہ کوشش کریں۔',
   'The tutor could not answer this. Try again, or ask in another way.': 'ٹیوٹر اس کا جواب نہیں دے سکا۔ دوبارہ کوشش کریں یا کسی اور طرح پوچھیں۔',
+
+  // Plans
+  Plans: 'پلان',
+  'Free plan': 'مفت پلان',
+  'Raahi Extra': 'راہی ایکسٹرا',
+  'Available now': 'ابھی دستیاب',
+  'Planned, not on sale': 'زیرِ غور، فروخت کے لیے نہیں',
+  'Everything in Raahi is free today. Nothing can be bought in this version, and no payment details are asked for.':
+    'آج راہی میں سب کچھ مفت ہے۔ اس ورژن میں کچھ خریدا نہیں جا سکتا اور ادائیگی کی کوئی معلومات نہیں مانگی جاتی۔',
+  'Explanations in English and Urdu': 'انگریزی اور اردو میں وضاحتیں',
+  'Bookmarks and My mistakes': 'بک مارکس اور میری غلطیاں',
+  'Basic progress and readiness': 'بنیادی پیش رفت اور تیاری',
+  'Practice mock test': 'مشقی فرضی ٹیسٹ',
+  'More full-length mock tests': 'مزید مکمل فرضی ٹیسٹ',
+  'A larger question bank, checked by a qualified person': 'سوالات کا بڑا مجموعہ، جسے کسی مستند فرد نے جانچا ہو',
+  'Road sign questions': 'سڑک کے نشانات کے سوالات',
+  'Detailed mastery for each topic': 'ہر موضوع میں مہارت کی تفصیل',
+  'The extra is optional. Everything that is free now stays free. The price is not decided.':
+    'یہ اضافی حصہ اختیاری ہے۔ جو کچھ اب مفت ہے وہ مفت رہے گا۔ قیمت ابھی طے نہیں ہوئی۔',
+  'Raahi will not charge for road safety content that has not been checked by a qualified person.':
+    'راہی سڑک کی حفاظت کے ایسے مواد کی قیمت نہیں لے گا جسے کسی مستند فرد نے نہ جانچا ہو۔',
 };

@@ -3,11 +3,19 @@ import { useColors } from '@/hooks/useColors';
 import { Text } from '@/src/components/ui/Text';
 import { useTranslation } from '@/hooks/useTranslation';
 
+interface SourceLineProps {
+  label?: string;
+  reference: string;
+  url?: string;
+  /** Says that no qualified person has checked the question against this source. */
+  unverified?: boolean;
+}
+
 /** A source reference, tappable when it has an https link. */
-export function SourceLine({ label = 'Source', reference, url }: { label?: string; reference: string; url?: string }) {
+export function SourceLine({ label = 'Source', reference, url, unverified = false }: SourceLineProps) {
   const colors = useColors();
   const { t } = useTranslation();
-  const text = `${t(label)}: ${reference}`;
+  const text = `${t(label)}: ${reference}${unverified ? ` · ${t('Not verified yet')}` : ''}`;
   if (!url?.startsWith('https://')) {
     return <Text style={[styles.text, { color: colors.mutedForeground }]}>{text}</Text>;
   }

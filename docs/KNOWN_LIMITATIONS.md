@@ -2,7 +2,7 @@
 
 ## Must be solved before publishing
 
-- **No question is verified.** There are 44 for the UK and 14 for Ontario. Four pairs are near duplicates.
+- **No question is verified.** There are 69 for the UK and 39 for Ontario. Four pairs are near duplicates.
 - **The Urdu was drafted by AI.** No native speaker has reviewed it.
 - **The app has never run on an Android phone**, and no installable build exists.
 - **A public privacy policy page is missing.**
@@ -11,8 +11,8 @@
 
 - Statements about Pakistani rules are general observations. No readable text of the law was found to check them.
 - The UK section covers Great Britain in general. Some limits differ in Wales, such as 20 mph in built-up areas.
-- Mock tests are shorter than the real ones, because the bank has only 44 UK and 14 Ontario questions. The Ontario mock has no timer.
-- There is no hazard perception practice and there are no road-sign images.
+- The UK bank is only slightly larger than one mock test, so repeat tests use many of the same questions. Ontario has 39 questions, one short of its 40-question mock. The Ontario mock has no timer.
+- There is no hazard perception practice and road signs are described in words, without pictures.
 
 ## AI tutor
 

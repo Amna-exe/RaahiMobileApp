@@ -11,6 +11,7 @@ import { loadAttempts } from '@/src/storage/attempts';
 import { loadBookmarks, setBookmark } from '@/src/storage/bookmarks';
 import { loadMistakes, saveMistakes } from '@/src/storage/mistakes';
 import { loadSettings, updateSettings } from '@/src/storage/settings';
+import { PLANS } from '@/src/plans/plans';
 
 // Renders the real app, with every screen and the real storage code. Only the
 // device storage itself and font loading are replaced.
@@ -150,6 +151,12 @@ describe('practice', () => {
     expect(screen.getByText(questions[3].text_en)).toBeTruthy();
   });
 
+  it('says that a draft question is not verified, next to its source', async () => {
+    await openApp('/quiz?country=UK&mode=quick');
+    await screen.findByText('Question 1 / 10');
+    expect(screen.getAllByText(/^Source: .* · Not verified yet$/).length).toBeGreaterThan(0);
+  });
+
   it('ignores a second tap on another answer', async () => {
     await openApp(`/quiz?country=UK&mode=question&questionIds=${uk[0].id}`);
     await screen.findByText('Question 1 / 1');
@@ -270,17 +277,17 @@ describe('mock test', () => {
     await press(await screen.findByText('Full mock test'));
     await screen.findByText('57 minutes');
     await press(screen.getByText('Start mock test'));
-    await screen.findByText(`Question 1 / ${uk.length}`);
+    await screen.findByText('Question 1 / 50');
     const question = shownQuestion();
     await press(screen.getByTestId(`mock-option-${((question.correct_index + 1) % 4) + 1}`));
     await press(screen.getByTestId('mock-open-review'));
-    await screen.findByText(`Answered 1 · Unanswered ${uk.length - 1} · Flagged 0`);
+    await screen.findByText('Answered 1 · Unanswered 49 · Flagged 0');
     await press(screen.getByTestId('mock-submit'));
     await screen.findByTestId('mock-review-wrong');
 
     await settle();
     expect(await loadAttempts()).toHaveLength(1);
-    expect((await loadAttempts())[0]).toMatchObject({ type: 'mock', score: 0, total: uk.length });
+    expect((await loadAttempts())[0]).toMatchObject({ type: 'mock', score: 0, total: 50 });
     expect((await loadMistakes('UK')).map((item) => item.questionId)).toEqual([question.id]);
 
     await press(screen.getByTestId('mock-review-wrong'));
@@ -360,5 +367,20 @@ describe('profile and data', () => {
     expect((await screen.findAllByText('General observation, not verified against Pakistani law')).length).toBe(2);
     expect(screen.getAllByText(/Checked against the official page/)).toHaveLength(2);
     expect(screen.getByText('Source: UK Highway Code, Rule 124')).toBeTruthy();
+  });
+});
+
+describe('plans', () => {
+  beforeEach(onboard);
+
+  it('opens from the menu, labels the planned extra and offers nothing to buy', async () => {
+    await openApp();
+    await press(await screen.findByLabelText('Open profile menu'));
+    await press(await screen.findByLabelText('Plans'));
+    await screen.findByText('Raahi Extra');
+    expect(screen.getAllByText('Available now')).toHaveLength(1);
+    expect(screen.getAllByText('Planned, not on sale')).toHaveLength(1);
+    for (const feature of PLANS.flatMap((plan) => plan.features)) expect(screen.getByText(feature)).toBeTruthy();
+    expect(screen.queryByText(/[£$€]|\bbuy\b|subscribe|upgrade now/i)).toBeNull();
   });
 });

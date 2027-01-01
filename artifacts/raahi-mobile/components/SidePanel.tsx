@@ -238,6 +238,7 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
                 onChange={(language: AppLanguage) => save({ language })}
               />
             </View>
+            <MenuRow icon="workspace-premium" label="Plans" colors={colors} onPress={() => navigate('/plans')} />
             <MenuRow
               icon="info-outline"
               label="About"
