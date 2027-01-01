@@ -1,4 +1,4 @@
-import { MaterialIcons } from '@expo/vector-icons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /** An arrow or chevron that turns around in right-to-left layouts. */

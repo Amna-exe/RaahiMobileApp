@@ -15,6 +15,7 @@ Before adding more, fix these:
 
 - Eight questions have no exact source: UK-001 to UK-004 and ON-001 to ON-004.
 - Near-duplicates to merge or rewrite: UK-003 and UK-B1-06, UK-004 and UK-B1-05, ON-003 and ON-B1-04, ON-004 and ON-B1-09.
+- UK-B2-01 gives one built-up speed limit. Wales normally uses 20 mph, so the question should name the nation.
 - UK-B2-12 needs checking against Highway Code Rule 195.
 - In 25 of 58 questions the right answer is the longest option, which gives it away.
 - Ontario's largest topic is school buses, with 4 of 14 questions. It has no road sign questions.

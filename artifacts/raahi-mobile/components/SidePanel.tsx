@@ -1,4 +1,4 @@
-import { MaterialIcons } from '@expo/vector-icons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { router, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Dimensions, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -238,6 +238,7 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
                 onChange={(language: AppLanguage) => save({ language })}
               />
             </View>
+            <MenuRow icon="workspace-premium" label="Plans" colors={colors} onPress={() => navigate('/plans')} />
             <MenuRow
               icon="info-outline"
               label="About"

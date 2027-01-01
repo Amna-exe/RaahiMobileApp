@@ -1,0 +1,16 @@
+appId: com.raahi.mobile
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Open profile menu"
+- tapOn: "Plans"
+- assertVisible: "Planned, not on sale"
+- assertNotVisible: "Buy.*"
+- tapOn: "Go back"
+- tapOn: "اردو"
+- assertVisible: "ہوم"
+- tapOn: "EN|English"
+- tapOn: "Open profile menu"
+- tapOn: "Privacy and disclaimer"
+- tapOn: "Delete all my data on this device"
+- tapOn: "(?i)Delete all data"
+- assertVisible: "Choose your language"

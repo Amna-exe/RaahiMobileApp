@@ -1,0 +1,9 @@
+appId: com.raahi.mobile
+---
+# Everything except the tutor works without a connection.
+- setAirplaneMode: enabled
+- runFlow: helpers/onboard.yaml
+- tapOn: "Quick quiz"
+- runFlow: helpers/answer.yaml
+- assertVisible: "Question 2 / 10"
+- setAirplaneMode: disabled
