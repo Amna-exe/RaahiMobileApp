@@ -151,6 +151,12 @@ describe('practice', () => {
     expect(screen.getByText(questions[3].text_en)).toBeTruthy();
   });
 
+  it('says that a draft question is not verified, next to its source', async () => {
+    await openApp('/quiz?country=UK&mode=quick');
+    await screen.findByText('Question 1 / 10');
+    expect(screen.getAllByText(/^Source: .* · Not verified yet$/).length).toBeGreaterThan(0);
+  });
+
   it('ignores a second tap on another answer', async () => {
     await openApp(`/quiz?country=UK&mode=question&questionIds=${uk[0].id}`);
     await screen.findByText('Question 1 / 1');
@@ -271,17 +277,17 @@ describe('mock test', () => {
     await press(await screen.findByText('Full mock test'));
     await screen.findByText('57 minutes');
     await press(screen.getByText('Start mock test'));
-    await screen.findByText(`Question 1 / ${uk.length}`);
+    await screen.findByText('Question 1 / 50');
     const question = shownQuestion();
     await press(screen.getByTestId(`mock-option-${((question.correct_index + 1) % 4) + 1}`));
     await press(screen.getByTestId('mock-open-review'));
-    await screen.findByText(`Answered 1 · Unanswered ${uk.length - 1} · Flagged 0`);
+    await screen.findByText('Answered 1 · Unanswered 49 · Flagged 0');
     await press(screen.getByTestId('mock-submit'));
     await screen.findByTestId('mock-review-wrong');
 
     await settle();
     expect(await loadAttempts()).toHaveLength(1);
-    expect((await loadAttempts())[0]).toMatchObject({ type: 'mock', score: 0, total: uk.length });
+    expect((await loadAttempts())[0]).toMatchObject({ type: 'mock', score: 0, total: 50 });
     expect((await loadMistakes('UK')).map((item) => item.questionId)).toEqual([question.id]);
 
     await press(screen.getByTestId('mock-review-wrong'));
@@ -367,11 +373,11 @@ describe('profile and data', () => {
 describe('plans', () => {
   beforeEach(onboard);
 
-  it('opens from the menu, labels the planned pass and offers nothing to buy', async () => {
+  it('opens from the menu, labels the planned extra and offers nothing to buy', async () => {
     await openApp();
     await press(await screen.findByLabelText('Open profile menu'));
     await press(await screen.findByLabelText('Plans'));
-    await screen.findByText('Exam Pass');
+    await screen.findByText('Raahi Extra');
     expect(screen.getAllByText('Available now')).toHaveLength(1);
     expect(screen.getAllByText('Planned, not on sale')).toHaveLength(1);
     for (const feature of PLANS.flatMap((plan) => plan.features)) expect(screen.getByText(feature)).toBeTruthy();

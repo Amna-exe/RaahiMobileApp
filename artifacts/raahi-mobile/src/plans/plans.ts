@@ -6,8 +6,8 @@ export interface Plan {
 }
 
 /**
- * Nothing is locked and nothing is sold. When the Exam Pass goes on sale, the
- * free list must still work without it. See docs/BUSINESS_MODEL.md.
+ * Nothing is locked and nothing is sold. When the extra goes on sale, everything
+ * that is free today must stay free. See docs/BUSINESS_MODEL.md.
  */
 export const PLANS: Plan[] = [
   {
@@ -19,17 +19,16 @@ export const PLANS: Plan[] = [
       'Bookmarks and My mistakes',
       'Basic progress and readiness',
       'Practice mock test',
+      'Road sign questions',
     ],
   },
   {
-    name: 'Exam Pass',
+    name: 'Raahi Extra',
     available: false,
     features: [
       'More full-length mock tests',
       'A larger question bank, checked by a qualified person',
-      'Road sign practice',
       'Detailed mastery for each topic',
-      'More questions to the AI tutor',
     ],
   },
 ];

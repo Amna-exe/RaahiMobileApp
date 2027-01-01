@@ -1,6 +1,6 @@
 # Integration test report
 
-Run on 1 January 2027. **35 passed, 0 failed.** The tests open the real screens with the real storage code. Device storage uses Node's SQLite, and the tutor's server is simulated.
+Run on 1 January 2027. **36 passed, 0 failed.** The tests open the real screens with the real storage code. Device storage uses Node's SQLite, and the tutor's server is simulated.
 
 Run again with `pnpm --filter @workspace/raahi-mobile test:integration`.
 

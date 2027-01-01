@@ -1,12 +1,12 @@
 # Business model
 
-Nothing is on sale. The Plans screen in the app shows what is free and what is planned, with no buy button and no payment form. Every price below is a proposal for you to accept or change.
+The owner agreed the plan on 1 January 2027: a free app, plus one optional paid extra later. Nothing is on sale. The Plans screen in the app shows what is free and what is planned, with no buy button and no payment form. Every price below is a proposal for you to accept or change.
 
 ## Recommendation
 
-Keep the learning core free, sell one fixed-length Exam Pass, and offer licences to driving schools later. A one-off pass fits a learner who needs the app until test day better than a subscription they must remember to cancel.
+Keep everything that exists today free, and sell one extra for a single payment. That fits a learner who needs the app until test day better than a subscription they must remember to cancel.
 
-**Do not sell the pass yet.** All 58 questions are unverified, and the rule is that Raahi never charges for unverified road-safety information.
+**Do not sell the extra yet.** All 108 questions are unverified, and the rule is that Raahi never charges for unverified road-safety information.
 
 ## Who it is for
 
@@ -19,14 +19,14 @@ There is no market-size figure here because none has been researched.
 
 ## Plans
 
-| | Free | Exam Pass (planned) |
+| | Free | Raahi Extra (optional, planned) |
 | --- | --- | --- |
-| Topic practice, English and Urdu explanations | Yes | Yes |
-| Bookmarks, My mistakes, basic progress | Yes | Yes |
-| Mock tests | Unlimited today. A limit could start only when the pass does | More full-length tests |
-| Larger, reviewed question bank and road signs | No | Planned, not built |
-| Detailed mastery | No | Planned, not built |
-| AI tutor | Small daily allowance | Larger allowance, with a total cap |
+| Everything in the app today: topic practice, English and Urdu explanations, road sign questions, mock test, bookmarks, My mistakes and progress | Yes | Yes |
+| More full-length mock tests | No | Planned, not built |
+| Larger question bank, checked by a qualified person | No | Planned, not built |
+| Detailed mastery for each topic | No | Planned, not built |
+
+Everything that is free now stays free. The AI tutor is not part of the extra, because each answer costs money.
 
 ## Comparable prices
 
@@ -40,7 +40,7 @@ These are listed prices on App Store pages, read from copies saved in November a
 
 All three pages list English only. That supports Urdu as the difference, but it is not proof that learners will pay.
 
-## Proposed price: £4.99 in the UK, CA$9.99 in Ontario, for 90 days
+## Proposed price: £4.99 in the UK, CA$9.99 in Ontario, once
 
 | Per sale | UK | Ontario |
 | --- | --- | --- |
@@ -62,16 +62,25 @@ Assumptions: VAT applies at 20%, and the learner installed after 30 June 2026. A
 | Instructor and Urdu review | Not quoted | Likely the largest starting cost |
 | Official DVSA questions | 13% royalty plus licence terms | Optional. See [the question bank plan](QUESTION_BANK_PLAN.md) |
 
-**The tutor needs a cap.** One learner asking the maximum 40 questions every day could cost up to about US$0.80 a day and use up a UK pass within a week. A total of 50 to 100 answers per pass keeps the cost at or below about US$2. The server limits by network address today. Limits per buyer need purchase checks first.
+**To keep running costs at zero, launch without the tutor.** The rest of Raahi needs no server.
+
+## Other ways to earn
+
+| Way | Upfront cost | Note |
+| --- | --- | --- |
+| Referrals to driving courses | None | [PassMeFast](https://ui.awin.com/merchant-profile/25069) has a UK programme. Its rate, and whether it accepts apps, are not confirmed |
+| Ads | None | Google pays out [from US$100](https://support.google.com/admob/answer/2772208?hl=en). They distract learners and need more privacy work |
+
+Selling the extra makes Raahi commercial. Its own questions may still be written from the Highway Code, with credit, and from facts in the Ontario handbook. Copying Ontario's text or images, or using DVSA's questions, would need a licence.
 
 ## Driving-school licences (later)
 
 A yearly licence per school with access codes for students. This needs accounts, a school view and a privacy review, none of which exist. Interview a few schools before building it.
 
-## Before the pass can be sold
+## Before the extra can be sold
 
 1. A qualified person verifies the questions, and a native speaker reviews the Urdu.
-2. The pass features are built.
+2. The extra features are built.
 3. Google Play billing is added, with purchases checked on the server and a way to restore them.
 4. Terms, refunds and tax are settled.
 

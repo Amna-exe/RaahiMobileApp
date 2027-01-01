@@ -29,6 +29,7 @@ export const urdu: Record<string, string> = {
   'Close menu': 'مینو بند کریں',
   'Open profile menu': 'پروفائل مینو کھولیں',
   Source: 'ماخذ',
+  'Not verified yet': 'ابھی تصدیق شدہ نہیں',
   Country: 'ملک',
   Language: 'زبان',
   Name: 'نام',
@@ -307,6 +308,9 @@ export const urdu: Record<string, string> = {
   Roundabouts: 'گول چکر',
   'Safe driving': 'محفوظ ڈرائیونگ',
   'Safety margins': 'محفوظ فاصلہ',
+  'Road signs': 'سڑک کے نشانات',
+  'Emergency vehicles': 'ہنگامی گاڑیاں',
+  'Licence rules': 'لائسنس کے قواعد',
   'School buses': 'اسکول بسیں',
   'Seat belts': 'سیٹ بیلٹ',
   Signals: 'اشارے',
@@ -341,7 +345,7 @@ export const urdu: Record<string, string> = {
   // Plans
   Plans: 'پلان',
   'Free plan': 'مفت پلان',
-  'Exam Pass': 'امتحان پاس',
+  'Raahi Extra': 'راہی ایکسٹرا',
   'Available now': 'ابھی دستیاب',
   'Planned, not on sale': 'زیرِ غور، فروخت کے لیے نہیں',
   'Everything in Raahi is free today. Nothing can be bought in this version, and no payment details are asked for.':
@@ -352,10 +356,10 @@ export const urdu: Record<string, string> = {
   'Practice mock test': 'مشقی فرضی ٹیسٹ',
   'More full-length mock tests': 'مزید مکمل فرضی ٹیسٹ',
   'A larger question bank, checked by a qualified person': 'سوالات کا بڑا مجموعہ، جسے کسی مستند فرد نے جانچا ہو',
-  'Road sign practice': 'سڑک کے نشانات کی مشق',
+  'Road sign questions': 'سڑک کے نشانات کے سوالات',
   'Detailed mastery for each topic': 'ہر موضوع میں مہارت کی تفصیل',
-  'More questions to the AI tutor': 'مصنوعی ذہانت کے ٹیوٹر سے مزید سوالات',
-  'These are plans, not promises. The price is not decided.': 'یہ منصوبے ہیں، وعدے نہیں۔ قیمت ابھی طے نہیں ہوئی۔',
+  'The extra is optional. Everything that is free now stays free. The price is not decided.':
+    'یہ اضافی حصہ اختیاری ہے۔ جو کچھ اب مفت ہے وہ مفت رہے گا۔ قیمت ابھی طے نہیں ہوئی۔',
   'Raahi will not charge for road safety content that has not been checked by a qualified person.':
     'راہی سڑک کی حفاظت کے ایسے مواد کی قیمت نہیں لے گا جسے کسی مستند فرد نے نہ جانچا ہو۔',
 };

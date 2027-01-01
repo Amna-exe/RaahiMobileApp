@@ -1,7 +1,15 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+// pnpm run import:batch data/raw/<file>.json
+const file = process.argv[2];
+if (!file) {
+  console.error('Name the batch file to import, such as data/raw/questions_batch3_signs_ontario.json.');
+  process.exit(1);
+}
 
 const mainPath = new URL('../artifacts/raahi-mobile/data/questions.json', import.meta.url);
-const batchPath = new URL('../data/raw/questions_batch2_uk_rules.json', import.meta.url);
+const batchPath = pathToFileURL(file);
 
 const main = JSON.parse(readFileSync(mainPath, 'utf8'));
 const batch = JSON.parse(readFileSync(batchPath, 'utf8'));

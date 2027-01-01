@@ -22,7 +22,7 @@ export default function PlansScreen() {
           <PlanCard key={plan.name} plan={plan} />
         ))}
         <Text style={[styles.body, { color: colors.mutedForeground }]}>
-          These are plans, not promises. The price is not decided.
+          The extra is optional. Everything that is free now stays free. The price is not decided.
         </Text>
         <Text style={[styles.body, { color: colors.mutedForeground }]}>
           Raahi will not charge for road safety content that has not been checked by a qualified person.

@@ -1536,5 +1536,1355 @@
     "source": "Sample, not verified",
     "source_url": "https://www.gov.uk/guidance/the-highway-code",
     "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-01",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "What shape is a stop sign in Ontario?",
+    "text_ur": "اونٹاریو میں اسٹاپ سائن کی شکل کیا ہوتی ہے؟",
+    "options_en": [
+      "Triangle",
+      "Eight-sided",
+      "Diamond",
+      "Five-sided"
+    ],
+    "options_ur": [
+      "تکون",
+      "آٹھ کونوں والی",
+      "ہیرے جیسی",
+      "پانچ کونوں والی"
+    ],
+    "correct_index": 1,
+    "explanation_en": "A stop sign has eight sides, a red background and white letters. You must come to a complete stop.",
+    "explanation_ur": "اسٹاپ سائن کے آٹھ کونے، سرخ پس منظر اور سفید حروف ہوتے ہیں۔ آپ کو گاڑی مکمل روکنی ہوتی ہے۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-02",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "You see a five-sided sign with a fluorescent yellow-green background. What is it warning you about?",
+    "text_ur": "آپ کو چمکدار پیلے سبز رنگ کا پانچ کونوں والا نشان نظر آتا ہے۔ یہ کس بارے میں خبردار کر رہا ہے؟",
+    "options_en": [
+      "A school zone",
+      "Road work",
+      "A railway crossing",
+      "A hospital entrance"
+    ],
+    "options_ur": [
+      "اسکول کا علاقہ",
+      "سڑک پر کام",
+      "ریلوے پھاٹک",
+      "ہسپتال کا داخلی راستہ"
+    ],
+    "correct_index": 0,
+    "explanation_en": "Five-sided fluorescent yellow-green signs mark a school zone. Slow down and watch for children.",
+    "explanation_ur": "پانچ کونوں والا چمکدار پیلا سبز نشان اسکول کے علاقے کی نشاندہی کرتا ہے۔ رفتار کم کریں اور بچوں کا خیال رکھیں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-03",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "What is the usual meaning of a yellow diamond-shaped sign?",
+    "text_ur": "ہیرے کی شکل کے پیلے نشان کا عام مطلب کیا ہے؟",
+    "options_en": [
+      "The way to a city",
+      "A parking rule",
+      "The end of a lower speed limit",
+      "A hazard or change ahead"
+    ],
+    "options_ur": [
+      "شہر کا راستہ",
+      "پارکنگ کا قاعدہ",
+      "کم رفتار کی حد کا خاتمہ",
+      "آگے خطرہ یا سڑک میں تبدیلی ہے"
+    ],
+    "correct_index": 3,
+    "explanation_en": "Warning signs are usually yellow diamonds with black letters or symbols. They tell you about hazards such as curves or slippery pavement.",
+    "explanation_ur": "خبردار کرنے والے نشان عموماً پیلے ہیرے کی شکل کے ہوتے ہیں جن پر سیاہ حروف یا علامتیں ہوتی ہیں۔ یہ موڑ یا پھسلن جیسے خطرات بتاتے ہیں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-04",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "A diamond-shaped sign has an orange background. What does the colour tell you?",
+    "text_ur": "ہیرے کی شکل کے ایک نشان کا پس منظر نارنجی ہے۔ یہ رنگ کیا بتاتا ہے؟",
+    "options_en": [
+      "A sharp curve that is always there",
+      "A school zone",
+      "Temporary conditions, such as road work",
+      "A tourist attraction"
+    ],
+    "options_ur": [
+      "تیز موڑ جو ہمیشہ موجود ہے",
+      "اسکول کا علاقہ",
+      "عارضی حالات، جیسے سڑک پر کام",
+      "سیاحتی مقام"
+    ],
+    "correct_index": 2,
+    "explanation_en": "Orange signs warn of temporary conditions such as road work, detours and lane closures.",
+    "explanation_ur": "نارنجی نشان عارضی حالات سے خبردار کرتے ہیں، جیسے سڑک پر کام، متبادل راستے اور بند لینیں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-05",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "A sign shows an activity inside a red circle with a line through it. What does it mean?",
+    "text_ur": "ایک نشان میں کوئی عمل سرخ دائرے میں دکھایا گیا ہے جس پر لکیر ہے۔ اس کا کیا مطلب ہے؟",
+    "options_en": [
+      "That activity is allowed",
+      "That activity is not allowed",
+      "That activity is required",
+      "That activity is allowed only at night"
+    ],
+    "options_ur": [
+      "اس عمل کی اجازت ہے",
+      "اس عمل کی اجازت نہیں",
+      "یہ عمل لازمی ہے",
+      "اس عمل کی اجازت صرف رات کو ہے"
+    ],
+    "correct_index": 1,
+    "explanation_en": "A red circle with a line through it means no. A green circle means the activity is allowed or required.",
+    "explanation_ur": "لکیر والا سرخ دائرہ ممانعت ظاہر کرتا ہے۔ سبز دائرے کا مطلب ہے کہ عمل کی اجازت ہے یا وہ لازمی ہے۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-06",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "You are in an area marked with no stopping signs. What may you do?",
+    "text_ur": "آپ ایسی جگہ ہیں جہاں گاڑی نہ روکنے (No stopping) کے نشان لگے ہیں۔ آپ کیا کر سکتے ہیں؟",
+    "options_en": [
+      "Keep moving and not stop, even for a moment",
+      "Stop to let passengers out",
+      "Stop to load goods",
+      "Park for up to five minutes with your lights on"
+    ],
+    "options_ur": [
+      "چلتے رہیں اور ایک لمحے کے لیے بھی نہ رکیں",
+      "مسافر اتارنے کے لیے رکیں",
+      "سامان لادنے کے لیے رکیں",
+      "بتیاں روشن رکھ کر پانچ منٹ تک پارک کریں"
+    ],
+    "correct_index": 0,
+    "explanation_en": "No stopping means you may not stop in that area, even for a moment.",
+    "explanation_ur": "No stopping کا مطلب ہے کہ آپ اس جگہ ایک لمحے کے لیے بھی نہیں رک سکتے۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-07",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "In an area with no standing signs, what is the only reason you may stop?",
+    "text_ur": "جہاں گاڑی کھڑی نہ کرنے (No standing) کے نشان ہوں، وہاں آپ صرف کس وجہ سے رک سکتے ہیں؟",
+    "options_en": [
+      "To load or unload merchandise",
+      "To wait for a friend",
+      "To make a phone call",
+      "To load or unload passengers"
+    ],
+    "options_ur": [
+      "سامان لادنے یا اتارنے کے لیے",
+      "دوست کا انتظار کرنے کے لیے",
+      "فون کال کرنے کے لیے",
+      "مسافر بٹھانے یا اتارنے کے لیے"
+    ],
+    "correct_index": 3,
+    "explanation_en": "With no standing signs you may stop only for passengers. No parking signs also allow you to stop for merchandise.",
+    "explanation_ur": "No standing کے نشان پر آپ صرف مسافروں کے لیے رک سکتے ہیں۔ No parking کے نشان پر سامان کے لیے بھی رک سکتے ہیں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-08",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "An orange triangle with a red border is on the back of a vehicle ahead. What does it tell you?",
+    "text_ur": "آگے والی گاڑی کے پیچھے سرخ کنارے والا نارنجی تکون لگا ہے۔ یہ کیا بتاتا ہے؟",
+    "options_en": [
+      "It carries dangerous goods",
+      "It is a police vehicle",
+      "It travels at 40 km/h or less",
+      "It has broken down"
+    ],
+    "options_ur": [
+      "اس میں خطرناک سامان ہے",
+      "یہ پولیس کی گاڑی ہے",
+      "یہ 40 کلومیٹر فی گھنٹہ یا اس سے کم رفتار پر چلتی ہے",
+      "یہ خراب ہو گئی ہے"
+    ],
+    "correct_index": 2,
+    "explanation_en": "This is the slow-moving vehicle sign. Farm tractors and other vehicles that travel at 40 km/h or less must show it.",
+    "explanation_ur": "یہ سست رفتار گاڑی کا نشان ہے۔ ٹریکٹر اور 40 کلومیٹر فی گھنٹہ یا اس سے کم رفتار والی گاڑیوں پر یہ لازمی ہے۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-09",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "Which car may use a high occupancy vehicle (HOV) lane?",
+    "text_ur": "زیادہ مسافروں والی گاڑیوں کی لین (HOV) کون سی کار استعمال کر سکتی ہے؟",
+    "options_en": [
+      "Any car travelling at the speed limit",
+      "One with at least the number of people on the sign",
+      "Any car whose driver holds a full G licence",
+      "Any car that is turning left"
+    ],
+    "options_ur": [
+      "رفتار کی حد پر چلنے والی کوئی بھی کار",
+      "جس میں نشان پر لکھی تعداد کے برابر یا زیادہ افراد ہوں",
+      "کوئی بھی کار جس کے ڈرائیور کے پاس مکمل G لائسنس ہو",
+      "بائیں مڑنے والی کوئی بھی کار"
+    ],
+    "correct_index": 1,
+    "explanation_en": "HOV lanes are for public vehicles such as buses, and for passenger vehicles with at least the stated number of people.",
+    "explanation_ur": "HOV لین بسوں جیسی عوامی گاڑیوں اور ان مسافر گاڑیوں کے لیے ہے جن میں کم از کم بتائی گئی تعداد میں افراد ہوں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-10",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "What is different inside a community safety zone?",
+    "text_ur": "کمیونٹی سیفٹی زون میں کیا بات مختلف ہوتی ہے؟",
+    "options_en": [
+      "Traffic fines are increased",
+      "Only local residents may drive there",
+      "Parking is always free",
+      "The limit is always 20 km/h"
+    ],
+    "options_ur": [
+      "ٹریفک جرمانے بڑھ جاتے ہیں",
+      "وہاں صرف مقامی رہائشی گاڑی چلا سکتے ہیں",
+      "پارکنگ ہمیشہ مفت ہوتی ہے",
+      "حد ہمیشہ 20 کلومیٹر فی گھنٹہ ہوتی ہے"
+    ],
+    "correct_index": 0,
+    "explanation_en": "These signs mark areas with a special risk to pedestrians. Traffic offences there bring higher fines.",
+    "explanation_ur": "یہ نشان ایسے علاقے دکھاتے ہیں جہاں پیدل چلنے والوں کو خاص خطرہ ہو۔ وہاں ٹریفک کی خلاف ورزی پر زیادہ جرمانہ ہوتا ہے۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-11",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "A yellow warning sign at a curve also shows a speed. What is that speed?",
+    "text_ur": "موڑ پر لگے پیلے خبردار کرنے والے نشان پر ایک رفتار بھی لکھی ہے۔ یہ کون سی رفتار ہے؟",
+    "options_en": [
+      "The minimum speed allowed",
+      "The limit for trucks only",
+      "The speed limit after the curve",
+      "The maximum safe speed for the curve"
+    ],
+    "options_ur": [
+      "کم سے کم اجازت شدہ رفتار",
+      "صرف ٹرکوں کی حد",
+      "موڑ کے بعد کی رفتار کی حد",
+      "موڑ کے لیے زیادہ سے زیادہ محفوظ رفتار"
+    ],
+    "correct_index": 3,
+    "explanation_en": "The speed on a yellow warning sign is the maximum safe speed for the curve or ramp ahead.",
+    "explanation_ur": "پیلے نشان پر لکھی رفتار آگے والے موڑ یا ریمپ کے لیے زیادہ سے زیادہ محفوظ رفتار ہے۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-12",
+    "country": "ON",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "What do rectangular green signs with white letters usually show?",
+    "text_ur": "سفید حروف والے مستطیل سبز نشان عموماً کیا دکھاتے ہیں؟",
+    "options_en": [
+      "Road hazards",
+      "Parking limits",
+      "Directions and distances",
+      "Road work"
+    ],
+    "options_ur": [
+      "سڑک کے خطرات",
+      "پارکنگ کی حدود",
+      "راستے اور فاصلے",
+      "سڑک پر کام"
+    ],
+    "correct_index": 2,
+    "explanation_en": "Information and direction signs are usually green rectangles with white letters.",
+    "explanation_ur": "معلومات اور راستہ بتانے والے نشان عموماً سفید حروف والے سبز مستطیل ہوتے ہیں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-13",
+    "country": "ON",
+    "category": "Traffic lights",
+    "topic": "Traffic lights",
+    "text_en": "Your light is green and a green left arrow is also showing. What does this mean?",
+    "text_ur": "آپ کی بتی سبز ہے اور بائیں کا سبز تیر بھی روشن ہے۔ اس کا کیا مطلب ہے؟",
+    "options_en": [
+      "You must turn left",
+      "You may turn left while oncoming traffic has a red light",
+      "Oncoming traffic has a green light too, so wait for a gap",
+      "Only buses may turn left"
+    ],
+    "options_ur": [
+      "آپ کو لازماً بائیں مڑنا ہے",
+      "آپ بائیں مڑ سکتے ہیں اور سامنے سے آنے والوں کی بتی سرخ ہے",
+      "سامنے سے آنے والوں کی بتی بھی سبز ہے، اس لیے خالی جگہ کا انتظار کریں",
+      "صرف بسیں بائیں مڑ سکتی ہیں"
+    ],
+    "correct_index": 1,
+    "explanation_en": "This is an advance green. You may turn left, go straight or turn right from the proper lane while oncoming traffic still has a red light.",
+    "explanation_ur": "اسے ایڈوانس گرین کہتے ہیں۔ آپ درست لین سے بائیں، سیدھا یا دائیں جا سکتے ہیں جبکہ سامنے سے آنے والوں کی بتی ابھی سرخ ہے۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Traffic lights",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-14",
+    "country": "ON",
+    "category": "Traffic lights",
+    "topic": "Traffic lights",
+    "text_en": "You come to a flashing red light at an intersection. What must you do?",
+    "text_ur": "آپ چوراہے پر جلتی بجھتی سرخ بتی کے پاس پہنچتے ہیں۔ آپ کو کیا کرنا چاہیے؟",
+    "options_en": [
+      "Stop completely, then go when it is safe",
+      "Slow down and continue",
+      "Wait behind the line until it turns green",
+      "Turn around"
+    ],
+    "options_ur": [
+      "مکمل رکیں، پھر محفوظ ہونے پر چلیں",
+      "رفتار کم کر کے چلتے رہیں",
+      "سبز ہونے تک لائن کے پیچھے انتظار کریں",
+      "واپس مڑ جائیں"
+    ],
+    "correct_index": 0,
+    "explanation_en": "Treat a flashing red light as a stop. Come to a full stop, then go only when it is safe.",
+    "explanation_ur": "جلتی بجھتی سرخ بتی پر مکمل رکیں، پھر صرف محفوظ ہونے پر آگے بڑھیں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Traffic lights",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-15",
+    "country": "ON",
+    "category": "Traffic lights",
+    "topic": "Traffic lights",
+    "text_en": "A power failure has left the traffic lights blank. How should you treat the intersection?",
+    "text_ur": "بجلی جانے سے ٹریفک لائٹس بند ہیں۔ آپ چوراہے کو کیسا سمجھیں؟",
+    "options_en": [
+      "As a green light",
+      "As a yield for side roads only",
+      "As a closed road",
+      "As an all-way stop"
+    ],
+    "options_ur": [
+      "سبز بتی",
+      "صرف چھوٹی سڑکوں کے لیے راستہ دینے کی جگہ",
+      "بند سڑک",
+      "ہر طرف سے رکنے والا چوراہا (all-way stop)"
+    ],
+    "correct_index": 3,
+    "explanation_en": "Treat it as an all-way stop. Yield to vehicles already in the intersection and to vehicles entering from your right.",
+    "explanation_ur": "اسے all-way stop سمجھیں۔ چوراہے میں موجود گاڑیوں اور دائیں سے داخل ہونے والی گاڑیوں کو راستہ دیں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Traffic lights",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-16",
+    "country": "ON",
+    "category": "Traffic lights",
+    "topic": "Traffic lights",
+    "text_en": "Above the traffic light is a round signal with a white vertical bar. Who may go?",
+    "text_ur": "ٹریفک لائٹ کے اوپر گول سگنل میں سفید عمودی لکیر ہے۔ کون جا سکتا ہے؟",
+    "options_en": [
+      "All vehicles",
+      "Only cyclists",
+      "Transit vehicles such as buses",
+      "Only vehicles that are turning right"
+    ],
+    "options_ur": [
+      "تمام گاڑیاں",
+      "صرف سائیکل سوار",
+      "بسوں جیسی ٹرانزٹ گاڑیاں",
+      "صرف وہ گاڑیاں جو دائیں مڑ رہی ہوں"
+    ],
+    "correct_index": 2,
+    "explanation_en": "This is a transit priority signal. Transit vehicles may go while other traffic that could cross their path has a red light.",
+    "explanation_ur": "یہ ٹرانزٹ کی ترجیح کا سگنل ہے۔ ٹرانزٹ گاڑیاں جا سکتی ہیں جبکہ ان کے راستے میں آنے والی باقی ٹریفک کی بتی سرخ ہوتی ہے۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Traffic lights",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/traffic-lights",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-17",
+    "country": "ON",
+    "category": "Parking and reversing",
+    "topic": "Parking and reversing",
+    "text_en": "How far from a fire hydrant must you park in Ontario?",
+    "text_ur": "اونٹاریو میں فائر ہائیڈرنٹ سے کم از کم کتنی دور پارک کرنا لازمی ہے؟",
+    "options_en": [
+      "1 metre",
+      "3 metres",
+      "2 metres",
+      "30 centimetres"
+    ],
+    "options_ur": [
+      "1 میٹر",
+      "3 میٹر",
+      "2 میٹر",
+      "30 سینٹی میٹر"
+    ],
+    "correct_index": 1,
+    "explanation_en": "Do not park within 3 metres of a fire hydrant.",
+    "explanation_ur": "فائر ہائیڈرنٹ کے 3 میٹر کے اندر پارک نہ کریں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Parking along roadways",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/parking-along-roadways",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-18",
+    "country": "ON",
+    "category": "Parking and reversing",
+    "topic": "Parking and reversing",
+    "text_en": "You park facing downhill. Which way should you turn the front wheels?",
+    "text_ur": "آپ ڈھلوان پر نیچے کی طرف رخ کر کے پارک کرتے ہیں۔ اگلے پہیے کس طرف موڑنے چاہئیں؟",
+    "options_en": [
+      "Towards the curb or right shoulder",
+      "Towards the middle of the road ahead",
+      "Straight ahead",
+      "Any direction"
+    ],
+    "options_ur": [
+      "فٹ پاتھ یا دائیں کنارے کی طرف",
+      "آگے سڑک کے درمیان کی طرف",
+      "بالکل سیدھے",
+      "کسی بھی طرف"
+    ],
+    "correct_index": 0,
+    "explanation_en": "Turned this way, the wheels keep the vehicle from rolling into traffic.",
+    "explanation_ur": "اس طرح پہیے گاڑی کو ٹریفک میں لڑھکنے سے روکتے ہیں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Parking along roadways",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/parking-along-roadways",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-19",
+    "country": "ON",
+    "category": "Parking and reversing",
+    "topic": "Parking and reversing",
+    "text_en": "An intersection has traffic lights. How far from it must you park?",
+    "text_ur": "ایک چوراہے پر ٹریفک لائٹس ہیں۔ اس سے کم از کم کتنی دور پارک کرنا لازمی ہے؟",
+    "options_en": [
+      "3 metres",
+      "6 metres",
+      "9 metres",
+      "15 metres"
+    ],
+    "options_ur": [
+      "3 میٹر",
+      "6 میٹر",
+      "9 میٹر",
+      "15 میٹر"
+    ],
+    "correct_index": 3,
+    "explanation_en": "Stay at least 9 metres from an intersection, or 15 metres if it has traffic lights.",
+    "explanation_ur": "چوراہے سے کم از کم 9 میٹر دور رہیں، اور اگر ٹریفک لائٹس ہوں تو 15 میٹر۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Parking along roadways",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/parking-along-roadways",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-20",
+    "country": "ON",
+    "category": "Crossings",
+    "topic": "Crossings",
+    "text_en": "A train is coming at a railway crossing. How far from the nearest rail or gate must you stop?",
+    "text_ur": "ریلوے پھاٹک پر ٹرین آ رہی ہے۔ قریب ترین پٹری یا گیٹ سے کم از کم کتنی دور رکنا لازمی ہے؟",
+    "options_en": [
+      "1 metre",
+      "2 metres",
+      "5 metres",
+      "3 metres"
+    ],
+    "options_ur": [
+      "1 میٹر",
+      "2 میٹر",
+      "5 میٹر",
+      "3 میٹر"
+    ],
+    "correct_index": 2,
+    "explanation_en": "Stop at least 5 metres from the nearest rail or gate. Do not cross until you are sure the train has passed.",
+    "explanation_ur": "قریب ترین پٹری یا گیٹ سے کم از کم 5 میٹر دور رکیں۔ جب تک یقین نہ ہو کہ ٹرین گزر چکی ہے، پار نہ کریں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Stopping",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook/stopping",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-21",
+    "country": "ON",
+    "category": "Emergency vehicles",
+    "topic": "Emergency vehicles",
+    "text_en": "On a two-way street, an ambulance with lights and siren comes up behind you. What should you do?",
+    "text_ur": "دو طرفہ سڑک پر سائرن اور بتیوں والی ایمبولینس آپ کے پیچھے آتی ہے۔ آپ کو کیا کرنا چاہیے؟",
+    "options_en": [
+      "Speed up to stay ahead",
+      "Pull to the right, clear of any intersection, and stop",
+      "Stop at once in your lane",
+      "Pull to the left and keep driving"
+    ],
+    "options_ur": [
+      "آگے رہنے کے لیے رفتار بڑھائیں",
+      "دائیں طرف ہو کر، چوراہے سے ہٹ کر، رک جائیں",
+      "اپنی لین میں فوراً رک جائیں",
+      "بائیں طرف ہو کر چلتے رہیں"
+    ],
+    "correct_index": 1,
+    "explanation_en": "Slow down, signal, move to the right side of the road clear of any intersection, and stop until it has passed.",
+    "explanation_ur": "رفتار کم کریں، اشارہ دیں، چوراہے سے ہٹ کر سڑک کے دائیں طرف آئیں اور اس کے گزرنے تک رکے رہیں۔",
+    "source_ref": "Ontario.ca, Driving near emergency vehicles",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/page/driving-near-emergency-vehicles",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-22",
+    "country": "ON",
+    "category": "Emergency vehicles",
+    "topic": "Emergency vehicles",
+    "text_en": "A fire vehicle is answering a call. How far behind it must you stay?",
+    "text_ur": "آگ بجھانے والی گاڑی ہنگامی کال پر جا رہی ہے۔ آپ کو اس سے کم از کم کتنا پیچھے رہنا لازمی ہے؟",
+    "options_en": [
+      "150 metres",
+      "15 metres",
+      "30 metres",
+      "50 metres"
+    ],
+    "options_ur": [
+      "150 میٹر",
+      "15 میٹر",
+      "30 میٹر",
+      "50 میٹر"
+    ],
+    "correct_index": 0,
+    "explanation_en": "Do not follow within 150 metres of a fire vehicle or ambulance that is responding to a call.",
+    "explanation_ur": "ہنگامی کال پر جانے والی فائر گاڑی یا ایمبولینس کے 150 میٹر کے اندر پیچھے نہ چلیں۔",
+    "source_ref": "Ontario.ca, Driving near emergency vehicles",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/page/driving-near-emergency-vehicles",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-23",
+    "country": "ON",
+    "category": "Licence rules",
+    "topic": "Licence rules",
+    "text_en": "Between which times may a G1 driver not drive?",
+    "text_ur": "G1 ڈرائیور کن اوقات کے درمیان گاڑی نہیں چلا سکتا؟",
+    "options_en": [
+      "9 p.m. and midnight",
+      "10 p.m. and 6 a.m.",
+      "5 a.m. and 7 a.m.",
+      "Midnight and 5 a.m."
+    ],
+    "options_ur": [
+      "رات 9 بجے سے 12 بجے تک",
+      "رات 10 بجے سے صبح 6 بجے تک",
+      "صبح 5 بجے سے 7 بجے تک",
+      "رات 12 بجے سے صبح 5 بجے تک"
+    ],
+    "correct_index": 3,
+    "explanation_en": "A G1 driver must not drive between midnight and 5 a.m.",
+    "explanation_ur": "G1 ڈرائیور رات 12 بجے سے صبح 5 بجے کے درمیان گاڑی نہیں چلا سکتا۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Graduated licensing requirements",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/book/export/html/80362",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-24",
+    "country": "ON",
+    "category": "Licence rules",
+    "topic": "Licence rules",
+    "text_en": "How many years of driving experience must the person accompanying a G1 driver have?",
+    "text_ur": "G1 ڈرائیور کے ساتھ بیٹھنے والے شخص کے پاس کم از کم کتنے سال کا ڈرائیونگ تجربہ ہونا لازمی ہے؟",
+    "options_en": [
+      "One",
+      "Two",
+      "Four",
+      "Three"
+    ],
+    "options_ur": [
+      "ایک",
+      "دو",
+      "چار",
+      "تین"
+    ],
+    "correct_index": 2,
+    "explanation_en": "The accompanying driver must have a full licence and at least four years of driving experience, and must sit in the front passenger seat.",
+    "explanation_ur": "ساتھ بیٹھنے والے کے پاس مکمل لائسنس اور کم از کم چار سال کا تجربہ ہونا چاہیے، اور وہ اگلی مسافر نشست پر بیٹھے۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Graduated licensing requirements",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/book/export/html/80362",
+    "review_status": "unverified"
+  },
+  {
+    "id": "ON-B3-25",
+    "country": "ON",
+    "category": "Safety margins",
+    "topic": "Safety margins",
+    "text_en": "How much space must you leave when passing a cyclist in Ontario, where practical?",
+    "text_ur": "اونٹاریو میں سائیکل سوار سے آگے نکلتے وقت، جہاں ممکن ہو، کم از کم کتنا فاصلہ رکھنا لازمی ہے؟",
+    "options_en": [
+      "Half a metre",
+      "One metre",
+      "30 centimetres",
+      "20 centimetres"
+    ],
+    "options_ur": [
+      "آدھا میٹر",
+      "ایک میٹر",
+      "30 سینٹی میٹر",
+      "20 سینٹی میٹر"
+    ],
+    "correct_index": 1,
+    "explanation_en": "Keep at least one metre between your vehicle and the cyclist, where practical.",
+    "explanation_ur": "جہاں ممکن ہو، اپنی گاڑی اور سائیکل سوار کے درمیان کم از کم ایک میٹر کا فاصلہ رکھیں۔",
+    "source_ref": "Ontario MTO Driver's Handbook, Sharing the road with cyclists",
+    "source": "Sample, not verified",
+    "source_url": "https://www.ontario.ca/book/export/html/80362",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-01",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "What do signs with red circles mostly do?",
+    "text_ur": "سرخ دائرے والے نشان زیادہ تر کیا کرتے ہیں؟",
+    "options_en": [
+      "Give directions to nearby towns",
+      "Tell you what you must not do",
+      "Show parking places",
+      "Warn of a bend"
+    ],
+    "options_ur": [
+      "قریبی شہروں کا راستہ بتاتے ہیں",
+      "بتاتے ہیں کہ کیا کرنا منع ہے",
+      "پارکنگ کی جگہیں دکھاتے ہیں",
+      "موڑ سے خبردار کرتے ہیں"
+    ],
+    "correct_index": 1,
+    "explanation_en": "Signs with red circles are mostly prohibitive, such as no entry or no overtaking.",
+    "explanation_ur": "سرخ دائرے والے نشان زیادہ تر ممانعت کے ہوتے ہیں، جیسے داخلہ منع یا اوورٹیکنگ منع۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-02",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "A round blue sign has no red border. What does this kind of sign mostly give?",
+    "text_ur": "ایک گول نیلے نشان پر سرخ کنارہ نہیں۔ ایسا نشان زیادہ تر کیا دیتا ہے؟",
+    "options_en": [
+      "An instruction you must follow",
+      "A warning of danger on the road ahead",
+      "Tourist information",
+      "The end of a restriction"
+    ],
+    "options_ur": [
+      "ایسی ہدایت جس پر عمل لازمی ہے",
+      "سڑک پر آگے خطرے کی اطلاع",
+      "سیاحتی معلومات",
+      "پابندی کے خاتمے کی اطلاع"
+    ],
+    "correct_index": 0,
+    "explanation_en": "Blue circles without a red border mostly give a positive instruction, such as ahead only.",
+    "explanation_ur": "سرخ کنارے کے بغیر نیلے دائرے زیادہ تر لازمی ہدایت دیتے ہیں، جیسے صرف سیدھا جائیں۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-03",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "What is the main purpose of most triangular signs?",
+    "text_ur": "زیادہ تر تکونی نشانوں کا بنیادی مقصد کیا ہے؟",
+    "options_en": [
+      "To direct you to a town",
+      "To show a minimum speed",
+      "To mark a parking bay",
+      "To warn you"
+    ],
+    "options_ur": [
+      "کسی شہر کا راستہ بتانا",
+      "کم سے کم رفتار دکھانا",
+      "پارکنگ کی جگہ دکھانا",
+      "خبردار کرنا"
+    ],
+    "correct_index": 3,
+    "explanation_en": "Warning signs are mostly triangular. They tell you about hazards such as bends, junctions and crossings.",
+    "explanation_ur": "خبردار کرنے والے نشان زیادہ تر تکونی ہوتے ہیں۔ یہ موڑ، جنکشن اور کراسنگ جیسے خطرات بتاتے ہیں۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-04",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "What does a small plate below a road sign do?",
+    "text_ur": "سڑک کے نشان کے نیچے لگی چھوٹی تختی کیا کرتی ہے؟",
+    "options_en": [
+      "Cancels the sign",
+      "Shows who made the sign",
+      "Adds detail or limits to the sign's message",
+      "Makes the sign apply only to pedestrians"
+    ],
+    "options_ur": [
+      "نشان کو منسوخ کرتی ہے",
+      "نشان بنانے والے کا نام بتاتی ہے",
+      "نشان کے پیغام میں تفصیل یا شرط شامل کرتی ہے",
+      "نشان کو صرف پیدل چلنے والوں تک محدود کرتی ہے"
+    ],
+    "correct_index": 2,
+    "explanation_en": "Plates below signs qualify their message, for example by giving times or exceptions.",
+    "explanation_ur": "نشان کے نیچے کی تختی اس کے پیغام کی وضاحت کرتی ہے، مثلاً اوقات یا استثنا بتاتی ہے۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-05",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "On which roads do direction signs have a blue background?",
+    "text_ur": "کن سڑکوں پر راستہ بتانے والے نشانوں کا پس منظر نیلا ہوتا ہے؟",
+    "options_en": [
+      "Primary routes",
+      "Motorways",
+      "Local roads",
+      "Private roads"
+    ],
+    "options_ur": [
+      "بنیادی شاہراہیں (primary routes)",
+      "موٹروے",
+      "مقامی سڑکیں",
+      "نجی سڑکیں"
+    ],
+    "correct_index": 1,
+    "explanation_en": "Direction signs on motorways have a blue background. Primary routes use green.",
+    "explanation_ur": "موٹروے پر راستہ بتانے والے نشان نیلے ہوتے ہیں۔ بنیادی شاہراہوں پر سبز ہوتے ہیں۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-06",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "You see a direction sign with a green background. What type of road is it on?",
+    "text_ur": "آپ کو سبز پس منظر والا راستہ بتانے والا نشان نظر آتا ہے۔ یہ کس قسم کی سڑک پر ہے؟",
+    "options_en": [
+      "A primary route",
+      "A motorway",
+      "A local route",
+      "A cycle track"
+    ],
+    "options_ur": [
+      "بنیادی شاہراہ (primary route)",
+      "موٹروے",
+      "مقامی راستہ",
+      "سائیکل ٹریک"
+    ],
+    "correct_index": 0,
+    "explanation_en": "Green backgrounds are used for direction signs on primary routes.",
+    "explanation_ur": "سبز پس منظر بنیادی شاہراہوں کے راستہ بتانے والے نشانوں پر ہوتا ہے۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-07",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "What does a brown panel on a direction sign show?",
+    "text_ur": "راستہ بتانے والے نشان پر بھورا حصہ کیا دکھاتا ہے؟",
+    "options_en": [
+      "A road closed ahead",
+      "A route that only lorries may use",
+      "The nearest hospital",
+      "The route to a tourist attraction"
+    ],
+    "options_ur": [
+      "آگے بند سڑک",
+      "ایسا راستہ جو صرف لاریاں استعمال کر سکتی ہیں",
+      "قریب ترین ہسپتال",
+      "سیاحتی مقام کا راستہ"
+    ],
+    "correct_index": 3,
+    "explanation_en": "Brown panels show the route to tourist attractions.",
+    "explanation_ur": "بھورے حصے سیاحتی مقامات کا راستہ دکھاتے ہیں۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-08",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "Countdown markers stand before a motorway exit. How far does each bar represent?",
+    "text_ur": "موٹروے کے ایگزٹ سے پہلے کاؤنٹ ڈاؤن نشان لگے ہیں۔ ہر پٹی کتنا فاصلہ ظاہر کرتی ہے؟",
+    "options_en": [
+      "10 yards",
+      "50 yards",
+      "100 yards",
+      "Half a mile"
+    ],
+    "options_ur": [
+      "10 گز",
+      "50 گز",
+      "100 گز",
+      "آدھا میل"
+    ],
+    "correct_index": 2,
+    "explanation_en": "Each bar represents 100 yards to the exit, so three bars mean 300 yards.",
+    "explanation_ur": "ہر پٹی ایگزٹ تک 100 گز ظاہر کرتی ہے، یعنی تین پٹیوں کا مطلب 300 گز ہے۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-09",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "You are on a road with clearway signs. When may you stop on the main road to drop off a passenger?",
+    "text_ur": "آپ ایسی سڑک پر ہیں جہاں کلیئر وے (clearway) کے نشان لگے ہیں۔ مسافر اتارنے کے لیے مرکزی سڑک پر کب رک سکتے ہیں؟",
+    "options_en": [
+      "When your hazard lights are on",
+      "Not at any time",
+      "For up to two minutes",
+      "When the road is quiet"
+    ],
+    "options_ur": [
+      "جب خطرے کی بتیاں روشن ہوں",
+      "کسی وقت بھی نہیں",
+      "دو منٹ تک",
+      "جب سڑک پر رش نہ ہو"
+    ],
+    "correct_index": 1,
+    "explanation_en": "A clearway sign means no stopping, not even to pick up or set down passengers. You may use a lay-by unless signs say otherwise.",
+    "explanation_ur": "کلیئر وے کا مطلب ہے کہ رکنا منع ہے، مسافر بٹھانے یا اتارنے کے لیے بھی نہیں۔ جب تک نشان منع نہ کریں، سڑک کے ساتھ بنی رکنے کی جگہ (lay-by) استعمال کی جا سکتی ہے۔",
+    "source_ref": "Department for Transport, Know Your Traffic Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://assets.publishing.service.gov.uk/media/655dca78046ed4000d8b9de7/know-your-traffic-signs-dft.pdf",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-10",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "You reach a mini-roundabout sign. Who must you give way to?",
+    "text_ur": "آپ منی راؤنڈ اباؤٹ کے نشان پر پہنچتے ہیں۔ آپ کو کسے راستہ دینا ہے؟",
+    "options_en": [
+      "Vehicles from your immediate right",
+      "Vehicles from your left",
+      "Vehicles behind you",
+      "Nobody, because you have priority"
+    ],
+    "options_ur": [
+      "آپ کے فوراً دائیں سے آنے والی گاڑیوں کو",
+      "بائیں سے آنے والی گاڑیوں کو",
+      "پیچھے والی گاڑیوں کو",
+      "کسی کو نہیں، کیونکہ ترجیح آپ کی ہے"
+    ],
+    "correct_index": 0,
+    "explanation_en": "At a mini-roundabout, give way to vehicles from the immediate right.",
+    "explanation_ur": "منی راؤنڈ اباؤٹ پر فوراً دائیں سے آنے والی گاڑیوں کو راستہ دیں۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-11",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "You pass a sign showing a minimum speed. What should you do?",
+    "text_ur": "آپ کم سے کم رفتار کے نشان سے گزرتے ہیں۔ آپ کو کیا کرنا چاہیے؟",
+    "options_en": [
+      "Never go above that speed",
+      "Drive at exactly that speed",
+      "Ignore it in a car",
+      "Keep to at least that speed unless it is unsafe or not possible"
+    ],
+    "options_ur": [
+      "اس رفتار سے کبھی اوپر نہ جائیں",
+      "بالکل اسی رفتار پر چلیں",
+      "کار میں اسے نظر انداز کریں",
+      "کم از کم اتنی رفتار رکھیں، جب تک یہ غیر محفوظ یا ناممکن نہ ہو"
+    ],
+    "correct_index": 3,
+    "explanation_en": "A minimum speed must be kept unless it is impracticable or unsafe. The normal speed limit still applies.",
+    "explanation_ur": "کم سے کم رفتار رکھنا لازمی ہے، جب تک یہ ناممکن یا غیر محفوظ نہ ہو۔ رفتار کی عام حد پھر بھی لاگو رہتی ہے۔",
+    "source_ref": "Department for Transport, Know Your Traffic Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://assets.publishing.service.gov.uk/media/655dca78046ed4000d8b9de7/know-your-traffic-signs-dft.pdf",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-12",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "A no motor vehicles sign has a plate saying 'Except for access'. Who may drive in?",
+    "text_ur": "موٹر گاڑیوں کی ممانعت والے نشان پر 'Except for access' کی تختی ہے۔ کون اندر جا سکتا ہے؟",
+    "options_en": [
+      "Anyone who wants to use the road as a short cut",
+      "Any driver at night",
+      "Drivers visiting premises there with no other way in",
+      "Only emergency vehicles"
+    ],
+    "options_ur": [
+      "کوئی بھی جو اس سڑک کو مختصر راستے کے طور پر استعمال کرنا چاہے",
+      "رات کو کوئی بھی ڈرائیور",
+      "وہ ڈرائیور جنہیں وہاں کسی عمارت تک جانا ہو اور کوئی اور راستہ نہ ہو",
+      "صرف ہنگامی گاڑیاں"
+    ],
+    "correct_index": 2,
+    "explanation_en": "The plate lets drivers reach premises or land next to the road when there is no other route. It does not allow a short cut.",
+    "explanation_ur": "یہ تختی ان ڈرائیوروں کو اجازت دیتی ہے جنہیں سڑک کے ساتھ عمارت یا زمین تک جانا ہو اور کوئی اور راستہ نہ ہو۔ اس سے مختصر راستہ لینے کی اجازت نہیں ملتی۔",
+    "source_ref": "Department for Transport, Know Your Traffic Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://assets.publishing.service.gov.uk/media/655dca78046ed4000d8b9de7/know-your-traffic-signs-dft.pdf",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-13",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "You pass a sign for the start of a 20 mph zone. What should you also expect?",
+    "text_ur": "آپ 20 میل فی گھنٹہ زون کے آغاز کے نشان سے گزرتے ہیں۔ آپ کو اور کس چیز کی توقع رکھنی چاہیے؟",
+    "options_en": [
+      "A motorway ahead",
+      "Features that slow traffic, such as road humps",
+      "A rule that you must not drop below 20 mph",
+      "No pedestrians"
+    ],
+    "options_ur": [
+      "آگے موٹروے",
+      "رفتار کم کرانے والی چیزیں، جیسے اسپیڈ بریکر",
+      "یہ قاعدہ کہ رفتار 20 میل فی گھنٹہ سے کم نہ ہو",
+      "کوئی پیدل چلنے والا نہیں"
+    ],
+    "correct_index": 1,
+    "explanation_en": "A 20 mph zone may have humps or narrow sections. Keep a low, steady speed.",
+    "explanation_ur": "20 میل فی گھنٹہ کے زون میں اسپیڈ بریکر یا تنگ حصے ہو سکتے ہیں۔ کم اور یکساں رفتار رکھیں۔",
+    "source_ref": "Department for Transport, Know Your Traffic Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://assets.publishing.service.gov.uk/media/655dca78046ed4000d8b9de7/know-your-traffic-signs-dft.pdf",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-14",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "A hill sign shows 20%. Which ratio is the same slope?",
+    "text_ur": "ڈھلوان کے نشان پر 20% لکھا ہے۔ یہ کس نسبت کے برابر ہے؟",
+    "options_en": [
+      "1:5",
+      "1:2",
+      "1:10",
+      "1:20"
+    ],
+    "options_ur": [
+      "1:5",
+      "1:2",
+      "1:10",
+      "1:20"
+    ],
+    "correct_index": 0,
+    "explanation_en": "A gradient of 20% is the same as 1:5. The road rises or falls 1 metre for every 5 metres along.",
+    "explanation_ur": "20% ڈھلوان 1:5 کے برابر ہے، یعنی ہر 5 میٹر پر سڑک 1 میٹر اوپر یا نیچے جاتی ہے۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-15",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "A warning sign says there is two-way traffic straight ahead. What should you expect?",
+    "text_ur": "نشان خبردار کرتا ہے کہ آگے دو طرفہ ٹریفک ہے۔ آپ کو کس چیز کی توقع رکھنی چاہیے؟",
+    "options_en": [
+      "All traffic going your way",
+      "A road closed to cars",
+      "Two lanes just for turning left",
+      "Vehicles coming towards you"
+    ],
+    "options_ur": [
+      "تمام ٹریفک آپ کی سمت میں",
+      "کاروں کے لیے بند سڑک",
+      "صرف بائیں مڑنے کی دو لینیں",
+      "سامنے سے آنے والی گاڑیاں"
+    ],
+    "correct_index": 3,
+    "explanation_en": "The sign warns that traffic ahead moves in both directions, so expect oncoming vehicles.",
+    "explanation_ur": "یہ نشان بتاتا ہے کہ آگے ٹریفک دونوں سمتوں میں چلتی ہے، اس لیے سامنے سے گاڑیاں آ سکتی ہیں۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-16",
+    "country": "UK",
+    "category": "Road signs",
+    "topic": "Road signs",
+    "text_en": "White countdown markers with red bars stand beside the road. What are you coming to?",
+    "text_ur": "سڑک کے ساتھ سرخ پٹیوں والے سفید کاؤنٹ ڈاؤن نشان لگے ہیں۔ آگے کیا ہے؟",
+    "options_en": [
+      "A motorway exit",
+      "A service area with fuel and food",
+      "A level crossing that is hard to see",
+      "A toll booth"
+    ],
+    "options_ur": [
+      "موٹروے کا ایگزٹ",
+      "ایندھن اور کھانے والا سروس ایریا",
+      "ریلوے پھاٹک جو آسانی سے نظر نہیں آتا",
+      "ٹول بوتھ"
+    ],
+    "correct_index": 2,
+    "explanation_en": "White markers with red bars may be used on the approach to a concealed level crossing.",
+    "explanation_ur": "سرخ پٹیوں والے سفید نشان ایسے ریلوے پھاٹک سے پہلے لگائے جا سکتے ہیں جو نظروں سے اوجھل ہو۔",
+    "source_ref": "Highway Code, Traffic signs",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-17",
+    "country": "UK",
+    "category": "Traffic lights",
+    "topic": "Traffic lights",
+    "text_en": "A red cross shows above your lane on a motorway. What must you do?",
+    "text_ur": "موٹروے پر آپ کی لین کے اوپر سرخ کراس روشن ہے۔ آپ کو کیا کرنا لازمی ہے؟",
+    "options_en": [
+      "Slow to 50 mph and stay in the lane",
+      "Not go any further in that lane",
+      "Stay in the lane until the next exit",
+      "Use the lane only to overtake"
+    ],
+    "options_ur": [
+      "رفتار 50 میل فی گھنٹہ کریں اور اسی لین میں رہیں",
+      "اس لین میں مزید آگے نہ جائیں",
+      "اگلے ایگزٹ تک اسی لین میں رہیں",
+      "لین صرف اوورٹیک کے لیے استعمال کریں"
+    ],
+    "correct_index": 1,
+    "explanation_en": "A red cross means you must not proceed further in that lane. Move to an open lane when it is safe.",
+    "explanation_ur": "سرخ کراس کا مطلب ہے کہ اس لین میں مزید آگے جانا منع ہے۔ محفوظ ہونے پر کھلی لین میں چلے جائیں۔",
+    "source_ref": "Highway Code, Light signals controlling traffic",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/light-signals-controlling-traffic",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-18",
+    "country": "UK",
+    "category": "Traffic lights",
+    "topic": "Traffic lights",
+    "text_en": "The main light is red, but a green arrow points left. You want to go left. What may you do?",
+    "text_ur": "مرکزی بتی سرخ ہے لیکن سبز تیر بائیں طرف ہے۔ آپ کو بائیں جانا ہے۔ آپ کیا کر سکتے ہیں؟",
+    "options_en": [
+      "Go left if the way is clear",
+      "Go in any direction",
+      "Wait until the full green light shows",
+      "Go straight ahead slowly"
+    ],
+    "options_ur": [
+      "راستہ صاف ہو تو بائیں جائیں",
+      "کسی بھی سمت جائیں",
+      "پوری سبز بتی روشن ہونے تک انتظار کریں",
+      "آہستہ سیدھے جائیں"
+    ],
+    "correct_index": 0,
+    "explanation_en": "You may go in the direction of a green arrow, whatever the other lights show, if the way is clear.",
+    "explanation_ur": "راستہ صاف ہو تو آپ سبز تیر کی سمت جا سکتے ہیں، چاہے باقی بتیاں کچھ بھی دکھائیں۔",
+    "source_ref": "Highway Code, Light signals controlling traffic",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/light-signals-controlling-traffic",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-19",
+    "country": "UK",
+    "category": "Traffic lights",
+    "topic": "Traffic lights",
+    "text_en": "A white diagonal arrow shows above your lane. What does it tell you?",
+    "text_ur": "آپ کی لین کے اوپر سفید ترچھا تیر روشن ہے۔ یہ کیا بتاتا ہے؟",
+    "options_en": [
+      "Stop in your lane until the arrow goes out",
+      "Turn round",
+      "Speed up",
+      "Change lanes in the direction shown"
+    ],
+    "options_ur": [
+      "تیر بجھنے تک اپنی لین میں رکے رہیں",
+      "واپس مڑیں",
+      "رفتار بڑھائیں",
+      "دکھائی گئی سمت میں لین بدلیں"
+    ],
+    "correct_index": 3,
+    "explanation_en": "On lane control signals, a white diagonal arrow tells you to change lanes in the direction shown.",
+    "explanation_ur": "لین کنٹرول سگنل پر سفید ترچھا تیر دکھائی گئی سمت میں لین بدلنے کی ہدایت دیتا ہے۔",
+    "source_ref": "Highway Code, Light signals controlling traffic",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/light-signals-controlling-traffic",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-20",
+    "country": "UK",
+    "category": "Road markings",
+    "topic": "Road markings",
+    "text_en": "What do double red lines along the edge of a road mean?",
+    "text_ur": "سڑک کے کنارے دوہری سرخ لکیروں کا کیا مطلب ہے؟",
+    "options_en": [
+      "No parking on Sundays only",
+      "Loading is always allowed",
+      "No stopping at any time",
+      "Parking for residents"
+    ],
+    "options_ur": [
+      "صرف اتوار کو پارکنگ منع ہے",
+      "سامان لادنا ہمیشہ جائز ہے",
+      "کسی وقت بھی رکنا منع ہے",
+      "رہائشیوں کی پارکنگ"
+    ],
+    "correct_index": 2,
+    "explanation_en": "Double red lines mark a red route where stopping is not allowed at any time, with limited exceptions such as licensed taxis and Blue Badge holders.",
+    "explanation_ur": "دوہری سرخ لکیریں ایسا راستہ دکھاتی ہیں جہاں کسی وقت بھی رکنا منع ہے۔ لائسنس یافتہ ٹیکسی اور بلیو بیج رکھنے والوں جیسے محدود استثنا ہیں۔",
+    "source_ref": "Highway Code, Road markings",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/road-markings",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-21",
+    "country": "UK",
+    "category": "Road markings",
+    "topic": "Road markings",
+    "text_en": "What do two yellow marks on the kerb mean?",
+    "text_ur": "فٹ پاتھ کے کنارے پر دو پیلے نشانوں کا کیا مطلب ہے؟",
+    "options_en": [
+      "Free parking",
+      "No loading or unloading at any time",
+      "A bus stop",
+      "Loading is allowed at any time of day"
+    ],
+    "options_ur": [
+      "مفت پارکنگ",
+      "کسی وقت بھی سامان لادنا یا اتارنا منع ہے",
+      "بس اسٹاپ",
+      "دن کے کسی بھی وقت سامان لادنا جائز ہے"
+    ],
+    "correct_index": 1,
+    "explanation_en": "Two yellow marks on the kerb mean no loading or unloading at any time. One mark means it is banned at the times shown.",
+    "explanation_ur": "کنارے پر دو پیلے نشانوں کا مطلب ہے کہ کسی وقت بھی سامان لادنا یا اتارنا منع ہے۔ ایک نشان کا مطلب ہے کہ صرف بتائے گئے اوقات میں منع ہے۔",
+    "source_ref": "Highway Code, Road markings",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/road-markings",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-22",
+    "country": "UK",
+    "category": "Road markings",
+    "topic": "Road markings",
+    "text_en": "A road marking outside a school says to keep the entrance clear. May you stop there briefly to drop off a child?",
+    "text_ur": "اسکول کے باہر سڑک پر داخلی راستہ خالی رکھنے کا نشان ہے۔ کیا آپ بچے کو اتارنے کے لیے تھوڑی دیر رک سکتے ہیں؟",
+    "options_en": [
+      "No, not even briefly",
+      "Yes, for up to a minute",
+      "Yes, if you stay in the car",
+      "Yes, if other cars do"
+    ],
+    "options_ur": [
+      "نہیں، تھوڑی دیر کے لیے بھی نہیں",
+      "ہاں، ایک منٹ تک",
+      "ہاں، اگر آپ گاڑی میں رہیں",
+      "ہاں، اگر دوسری گاڑیاں بھی رکیں"
+    ],
+    "correct_index": 0,
+    "explanation_en": "Do not stop on this marking, even to pick up or drop off children. It keeps the view clear for those crossing.",
+    "explanation_ur": "اس نشان پر بچوں کو بٹھانے یا اتارنے کے لیے بھی نہ رکیں۔ اس سے سڑک پار کرنے والوں کو صاف نظر آتا ہے۔",
+    "source_ref": "Highway Code, Road markings",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/road-markings",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-23",
+    "country": "UK",
+    "category": "Junctions and signals",
+    "topic": "Junctions and signals",
+    "text_en": "At red traffic lights there are two white stop lines, with a cycle area between them. Where should a car stop?",
+    "text_ur": "سرخ بتی پر دو سفید اسٹاپ لائنیں ہیں اور ان کے درمیان سائیکلوں کی جگہ ہے۔ کار کہاں رکنی چاہیے؟",
+    "options_en": [
+      "At the second line",
+      "Between the lines",
+      "Past both lines",
+      "At the first line"
+    ],
+    "options_ur": [
+      "دوسری لائن پر",
+      "دونوں لائنوں کے درمیان",
+      "دونوں لائنوں سے آگے",
+      "پہلی لائن پر"
+    ],
+    "correct_index": 3,
+    "explanation_en": "Motorists must stop at the first white line on amber or red. The space ahead gives cyclists room to move off.",
+    "explanation_ur": "پیلی یا سرخ بتی پر موٹر سواروں کو پہلی سفید لائن پر رکنا لازمی ہے۔ آگے کی جگہ سائیکل سواروں کے چلنے کے لیے ہے۔",
+    "source_ref": "Highway Code, Rule 178",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-24",
+    "country": "UK",
+    "category": "Roundabouts",
+    "topic": "Roundabouts",
+    "text_en": "How must a car drive at a mini-roundabout?",
+    "text_ur": "منی راؤنڈ اباؤٹ پر کار کو کیسے چلنا لازمی ہے؟",
+    "options_en": [
+      "Straight over the central markings",
+      "On whichever side is shorter",
+      "Around the central markings",
+      "Along the pavement side only"
+    ],
+    "options_ur": [
+      "درمیانی نشانوں کے اوپر سے سیدھا",
+      "جو طرف چھوٹی ہو",
+      "درمیانی نشانوں کے گرد",
+      "صرف فٹ پاتھ کے ساتھ"
+    ],
+    "correct_index": 2,
+    "explanation_en": "All vehicles must pass around the central markings, except large vehicles that are physically unable to.",
+    "explanation_ur": "تمام گاڑیوں کو درمیانی نشانوں کے گرد سے گزرنا لازمی ہے، سوائے ان بڑی گاڑیوں کے جن کے لیے یہ ممکن نہ ہو۔",
+    "source_ref": "Highway Code, Rule 188",
+    "source": "Sample, not verified",
+    "source_url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "review_status": "unverified"
+  },
+  {
+    "id": "UK-B3-25",
+    "country": "UK",
+    "category": "Crossings",
+    "topic": "Crossings",
+    "text_en": "At a level crossing with half barriers, the red lights have flashed for more than three minutes and no train has come. What should you do?",
+    "text_ur": "آدھی رکاوٹ والے ریلوے پھاٹک پر سرخ بتیاں تین منٹ سے زیادہ سے جل بجھ رہی ہیں اور کوئی ٹرین نہیں آئی۔ آپ کو کیا کرنا چاہیے؟",
+    "options_en": [
+      "Drive across quickly",
+      "Phone the signal operator",
+      "Drive around the barrier",
+      "Sound your horn and cross"
+    ],
+    "options_ur": [
+      "جلدی سے پار کر جائیں",
+      "سگنل آپریٹر کو فون کریں",
+      "رکاوٹ کے گرد سے نکل جائیں",
+      "ہارن بجا کر پار کریں"
+    ],
+    "correct_index": 1,
+    "explanation_en": "Keep waiting behind the line and use the phone at the crossing to speak to the signal operator. This advice does not apply to crossings with full barriers. Never cross while the red lights flash.",
+    "explanation_ur": "لائن کے پیچھے رکے رہیں اور پھاٹک پر لگے فون سے سگنل آپریٹر سے بات کریں۔ یہ ہدایت مکمل رکاوٹ والے پھاٹک کے لیے نہیں۔ سرخ بتیاں جلتی بجھتی ہوں تو کبھی پار نہ کریں۔",
+    "source_ref": "Department for Transport, Know Your Traffic Signs",
+    "source": "Sample, not verified",
+    "source_url": "https://assets.publishing.service.gov.uk/media/655dca78046ed4000d8b9de7/know-your-traffic-signs-dft.pdf",
+    "review_status": "unverified"
   }
 ]

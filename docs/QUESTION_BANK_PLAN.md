@@ -6,9 +6,9 @@
 
 | | UK | Ontario |
 | --- | --- | --- |
-| Questions | 44 | 14 |
+| Questions | 69 | 39 |
 | Target | 200 | 120 |
-| Still to write | 156 | 106 |
+| Still to write | 131 | 81 |
 | Verified | 0 | 0 |
 
 Before adding more, fix these:
@@ -17,16 +17,18 @@ Before adding more, fix these:
 - Near-duplicates to merge or rewrite: UK-003 and UK-B1-06, UK-004 and UK-B1-05, ON-003 and ON-B1-04, ON-004 and ON-B1-09.
 - UK-B2-01 gives one built-up speed limit. Wales normally uses 20 mph, so the question should name the nation.
 - UK-B2-12 needs checking against Highway Code Rule 195.
-- In 25 of 58 questions the right answer is the longest option, which gives it away.
-- Ontario's largest topic is school buses, with 4 of 14 questions. It has no road sign questions.
+- In 46 of 108 questions the right answer is the longest option, which gives it away.
+- Road sign questions describe signs in words. The official UK images are [free to use](https://www.gov.uk/traffic-sign-images) with credit, but the app cannot show question images yet.
+
+Batch 3 added 25 Ontario questions and 25 UK road sign and signal questions. The AI checked each against summaries of the linked official pages, not a full reading. Reviewers can fill in [this sheet](content-review/questions_batch3_signs_ontario_review.csv).
 
 ## What can be used
 
 | Source | Use |
 | --- | --- |
 | The Highway Code | Write original questions from it under the Open Government Licence, with attribution |
-| Official DVSA revision questions | Only with a paid DVSA licence |
-| Ontario MTO Driver's Handbook | Use it to check facts. Copying its text or images commercially generally needs a licence from the Ontario government |
+| Official DVSA revision questions | Only with a [DVSA licence](https://www.gov.uk/guidance/reuse-dvsa-learning-materials), even in a free app. Urdu probably needs the translation licence too |
+| Ontario MTO Driver's Handbook | Use it to check facts. Copying its text or images in an app that sells anything [needs a licence](https://www.ontario.ca/page/copyright-information) |
 | Questions from other apps or websites | Do not use |
 
 These are working notes, not legal advice.
@@ -42,4 +44,4 @@ These are working notes, not legal advice.
 
 ## Recommendation
 
-Get the 58 current questions corrected and verified first. That shows how long a batch takes, and the targets can then be planned from that.
+Get the 108 current questions corrected and verified first. That shows how long a batch takes, and the targets can then be planned from that.

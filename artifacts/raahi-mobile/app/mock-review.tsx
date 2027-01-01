@@ -172,7 +172,11 @@ export default function MockReviewScreen() {
                 >
                   {isUrdu ? question.explanation_ur : question.explanation_en}
                 </Text>
-                <SourceLine reference={question.source_ref} url={question.source_url} />
+                <SourceLine
+                reference={question.source_ref}
+                url={question.source_url}
+                unverified={question.review_status !== 'verified'}
+              />
               </View>
             ))}
           </View>
