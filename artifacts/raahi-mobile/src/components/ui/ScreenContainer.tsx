@@ -37,5 +37,5 @@ export function ScreenContainer({
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { flexGrow: 1, padding: 20, paddingBottom: 88 },
+  scrollContent: { flexGrow: 1, gap: 16, padding: 20, paddingBottom: 88 },
 });

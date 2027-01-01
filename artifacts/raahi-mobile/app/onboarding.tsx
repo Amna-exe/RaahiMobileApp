@@ -1,17 +1,17 @@
 // M3-02
-import DateTimePicker from '@react-native-community/datetimepicker';
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Pressable,
-  SafeAreaView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
-import { saveSettings, type AppLanguage } from '@/src/storage/settings';
+import { TestDateField } from '@/src/components/ui/TestDateField';
+import { loadSettings, updateSettings, type AppLanguage } from '@/src/storage/settings';
 import type { CountryCode } from '@/src/data/questionRepository';
 
 const countries: { code: CountryCode; title: string; subtitle: string }[] = [
@@ -23,20 +23,31 @@ export default function OnboardingScreen() {
   const colors = useColors();
   const [step, setStep] = useState(0);
   const [country, setCountry] = useState<CountryCode | null>(null);
-  const [testDate, setTestDate] = useState<Date | null>(null);
+  const [testDate, setTestDate] = useState<string | null>(null);
   const [language, setLanguage] = useState<AppLanguage>('en');
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Learners who skipped the country in an earlier version come back here with saved choices.
+  useEffect(() => {
+    loadSettings()
+      .then((saved) => {
+        setCountry(saved.country);
+        setTestDate(saved.testDate);
+        setLanguage(saved.language);
+      })
+      .catch(() => undefined);
+  }, []);
 
   async function finish() {
+    if (!country) return;
     setSaving(true);
+    setError(null);
     try {
-      await saveSettings({
-        country,
-        testDate: testDate?.toISOString() ?? null,
-        language,
-        onboarded: true,
-      });
-      router.replace('/(tabs)');
+      await updateSettings({ country, testDate, language, onboarded: true });
+      router.replace('/');
+    } catch {
+      setError('Could not save your choices on this device. Try again.');
     } finally {
       setSaving(false);
     }
@@ -47,16 +58,6 @@ export default function OnboardingScreen() {
       void finish();
     } else {
       setStep((current) => current + 1);
-    }
-  }
-
-  async function skip() {
-    setSaving(true);
-    try {
-      await saveSettings({ country, testDate: null, language, onboarded: true });
-      router.replace('/(tabs)');
-    } finally {
-      setSaving(false);
     }
   }
 
@@ -77,9 +78,17 @@ export default function OnboardingScreen() {
             />
           ))}
         </View>
-        <Pressable accessibilityRole="button" onPress={() => void skip()} disabled={saving}>
-          <Text style={[styles.skip, { color: colors.primary }]}>Skip</Text>
-        </Pressable>
+        {country ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Skip the remaining steps"
+            onPress={() => void finish()}
+            disabled={saving}
+            style={styles.skipButton}
+          >
+            <Text style={[styles.skip, { color: colors.primary }]}>Skip</Text>
+          </Pressable>
+        ) : null}
       </View>
 
       <View style={styles.content}>
@@ -131,16 +140,7 @@ export default function OnboardingScreen() {
         ) : step === 1 ? (
           <>
             <Text style={[styles.title, { color: colors.foreground }]}>When is your test?</Text>
-            <DateTimePicker
-              value={testDate ?? new Date()}
-              mode="date"
-              onChange={(_, date) => {
-                if (date) setTestDate(date);
-              }}
-            />
-            <Pressable onPress={() => setTestDate(null)} accessibilityRole="button">
-              <Text style={[styles.link, { color: colors.primary }]}>I don't have a date yet</Text>
-            </Pressable>
+            <TestDateField value={testDate} onChange={setTestDate} />
           </>
         ) : (
           <>
@@ -185,6 +185,7 @@ export default function OnboardingScreen() {
         )}
       </View>
 
+      {error ? <Text style={[styles.error, { color: colors.error }]}>{error}</Text> : null}
       <View style={styles.actions}>
         <Pressable
           accessibilityRole="button"
@@ -200,7 +201,7 @@ export default function OnboardingScreen() {
           accessibilityRole="button"
           onPress={next}
           disabled={saving || (step === 0 && !country)}
-          style={[styles.next, { backgroundColor: colors.primaryContainer }]}
+          style={[styles.next, { backgroundColor: colors.primaryContainer, opacity: saving || !country ? 0.5 : 1 }]}
         >
           <Text style={[styles.nextText, { color: colors.primaryForeground }]}>
             {step === 2 ? 'Get started' : 'Next'}
@@ -213,9 +214,10 @@ export default function OnboardingScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, padding: 20 },
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  top: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   dots: { flexDirection: 'row', gap: 8 },
   dot: { width: 8, height: 8, borderRadius: 4 },
+  skipButton: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 },
   skip: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
   content: { flex: 1, justifyContent: 'center', gap: 24 },
   stepIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
@@ -227,7 +229,7 @@ const styles = StyleSheet.create({
   cardSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   languageCard: { minHeight: 64, justifyContent: 'center', borderWidth: 1, borderRadius: 16, padding: 16 },
   urdu: { fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 18, lineHeight: 36 },
-  link: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
+  error: { marginBottom: 12, fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   description: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   back: { minHeight: 52, justifyContent: 'center', paddingHorizontal: 12 },

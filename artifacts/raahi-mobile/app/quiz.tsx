@@ -1,6 +1,6 @@
-// M3a-03
+// M3a-03, M3b-02
 import { MaterialIcons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -9,61 +9,63 @@ import {
   Text,
   View,
 } from 'react-native';
-import { Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { LanguageToggle, type Language } from '@/components/LanguageToggle';
 import { useColors } from '@/hooks/useColors';
+import { useExitGuard } from '@/hooks/useExitGuard';
 import { Card } from '@/src/components/ui/Card';
 import { Chip } from '@/src/components/ui/Chip';
 import { PrimaryButton } from '@/src/components/ui/PrimaryButton';
 import { ProgressBar } from '@/src/components/ui/ProgressBar';
 import { ScreenContainer } from '@/src/components/ui/ScreenContainer';
+import { SourceLine } from '@/src/components/ui/SourceLine';
 import {
+  parseCountry,
   questionRepository,
-  type CountryCode,
   type QuizQuestion,
 } from '@/src/data/questionRepository';
-import { loadBookmarks, saveBookmarks } from '@/src/storage/bookmarks';
-import { savePracticeMistake } from '@/src/storage/mistakes';
+import { parseQuizMode, selectQuizQuestions } from '@/src/quiz/selection';
+import { saveAttempt, type AttemptAnswer } from '@/src/storage/attempts';
+import { loadBookmarks, setBookmark } from '@/src/storage/bookmarks';
+import { loadMistakes, removeMistake, saveMistakes } from '@/src/storage/mistakes';
 import { loadSettings } from '@/src/storage/settings';
 
-function parseCountry(value: string | string[] | undefined): CountryCode | null {
-  if (value === 'UK' || value === 'ON') return value;
-  return null;
-}
-
+// The next question appears under the finger that tapped Next, so a double tap
+// must not answer it.
+const DOUBLE_TAP_MS = 400;
 const letters = ['A', 'B', 'C', 'D'] as const;
 
 export default function QuizScreen() {
   const colors = useColors();
-  const {
-    country: rawCountry,
-    topic: rawTopic,
-    questionIds: rawQuestionIds,
-  } = useLocalSearchParams<{
-    country?: string | string[];
-    topic?: string | string[];
-    questionIds?: string | string[];
+  const params = useLocalSearchParams<{
+    country?: string;
+    mode?: string;
+    topic?: string;
+    questionIds?: string;
   }>();
-  const country = parseCountry(rawCountry);
-  const topic =
-    typeof rawTopic === 'string' && rawTopic !== 'All' ? rawTopic : undefined;
-  const questionIds =
-    typeof rawQuestionIds === 'string'
-      ? rawQuestionIds.split(',').filter(Boolean)
-      : [];
+  const country = parseCountry(params.country);
+  const mode = parseQuizMode(params.mode) ?? 'quick';
+  const { topic, questionIds } = params;
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [score, setScore] = useState(0);
+  const [answers, setAnswers] = useState<AttemptAnswer[]>([]);
   const [language, setLanguage] = useState<Language>('en');
   const [bookmarked, setBookmarked] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  // These refs make repeated taps harmless before the screen re-renders.
+  const answeredIndexRef = useRef(-1);
+  const advancedAtRef = useRef(0);
+  const finishingRef = useRef(false);
+  const finishedAtRef = useRef<string | null>(null);
 
   useEffect(() => {
-    loadSettings().then((settings) => setLanguage(settings.language));
+    loadSettings()
+      .then((settings) => setLanguage(settings.language))
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -74,22 +76,22 @@ export default function QuizScreen() {
 
     let active = true;
     setLoading(true);
-    Promise.all([
-      questionRepository.getQuestions(country, topic),
-      loadBookmarks(),
-    ])
-      .then(([loadedQuestions, bookmarks]) => {
-        if (active) {
-          const filteredQuestions =
-            questionIds.length > 0
-              ? loadedQuestions.filter((loadedQuestion) =>
-                  questionIds.includes(loadedQuestion.id),
-                )
-              : loadedQuestions;
-          setQuestions(filteredQuestions);
-          setBookmarked(bookmarks.includes(filteredQuestions[0]?.id ?? ''));
-          setLoadError(null);
-        }
+    async function load(selectedCountry: NonNullable<typeof country>) {
+      const bank = await questionRepository.getQuestions(selectedCountry);
+      const savedIds =
+        mode === 'mistakes'
+          ? (await loadMistakes(selectedCountry)).map((mistake) => mistake.questionId)
+          : mode === 'bookmarks'
+            ? await loadBookmarks()
+            : questionIds?.split(',');
+      return selectQuizQuestions(bank, { mode, topic, questionIds: savedIds });
+    }
+
+    load(country)
+      .then((selected) => {
+        if (!active) return;
+        setQuestions(selected);
+        setLoadError(null);
       })
       .catch(() => {
         if (active) setLoadError('Questions could not be loaded from this device.');
@@ -101,7 +103,7 @@ export default function QuizScreen() {
     return () => {
       active = false;
     };
-  }, [country, questionIds.join(','), topic]);
+  }, [country, mode, questionIds, topic]);
 
   const question = questions[questionIndex];
   const answered = selectedAnswer !== null;
@@ -114,56 +116,98 @@ export default function QuizScreen() {
       .catch(() => setBookmarked(false));
   }, [question]);
 
+  const leave = useExitGuard({
+    active: answers.length > 0,
+    title: 'Leave this quiz?',
+    message: 'Your score for this quiz will not be saved. Mistakes you made are kept.',
+    actionLabel: 'Leave',
+  });
+
   async function chooseAnswer(index: number) {
-    if (answered || !question) return;
+    if (!question || answeredIndexRef.current === questionIndex) return;
+    if (Date.now() - advancedAtRef.current < DOUBLE_TAP_MS) return;
+    answeredIndexRef.current = questionIndex;
+    const correct = index === question.correct_index;
     setSelectedAnswer(index);
-    if (index === question.correct_index) {
-      setScore((currentScore) => currentScore + 1);
-      return;
-    }
+    setAnswers((current) => [
+      ...current,
+      { questionId: question.id, topic: question.topic, correct },
+    ]);
 
     try {
-      await savePracticeMistake({
-        country: question.country,
-        questionId: question.id,
-        selectedIndex: index,
-        correctIndex: question.correct_index,
-        finishedAt: new Date().toISOString(),
-        type: 'practice',
-      });
+      if (!correct) {
+        await saveMistakes([
+          {
+            country: question.country,
+            questionId: question.id,
+            selectedIndex: index,
+            correctIndex: question.correct_index,
+            finishedAt: new Date().toISOString(),
+            type: 'practice',
+          },
+        ]);
+      } else if (mode === 'mistakes' || mode === 'question') {
+        // Getting it right during review clears it from My mistakes.
+        await removeMistake(question.country, question.id);
+      }
     } catch {
-      setLoadError('Could not save this mistake on the device.');
+      setSaveError('My mistakes could not be updated on this device. You can keep going.');
     }
   }
 
   async function toggleBookmark() {
     if (!question) return;
-    const bookmarks = await loadBookmarks();
-    const next = bookmarks.includes(question.id)
-      ? bookmarks.filter((id) => id !== question.id)
-      : [...bookmarks, question.id];
-    await saveBookmarks(next);
-    setBookmarked(!bookmarked);
+    const next = !bookmarked;
+    setBookmarked(next);
+    try {
+      await setBookmark(question.id, next);
+    } catch {
+      setBookmarked(!next);
+      setSaveError('The bookmark could not be saved on this device.');
+    }
   }
 
-  function continueQuiz() {
+  async function continueQuiz() {
     if (!country || !answered) return;
+    setSaveError(null);
 
-    if (questionIndex === questions.length - 1) {
-      router.push({
-        pathname: '/summary',
-        params: {
-          country,
-          score: String(score),
-          total: String(questions.length),
-          finishedAt: new Date().toISOString(),
-        },
-      });
+    if (questionIndex < questions.length - 1) {
+      advancedAtRef.current = Date.now();
+      setQuestionIndex(questionIndex + 1);
+      setSelectedAnswer(null);
       return;
     }
 
-    setQuestionIndex((currentIndex) => currentIndex + 1);
-    setSelectedAnswer(null);
+    if (finishingRef.current) return;
+    finishingRef.current = true;
+    finishedAtRef.current ??= new Date().toISOString();
+    const score = answers.filter((answer) => answer.correct).length;
+    try {
+      await saveAttempt({
+        country,
+        score,
+        total: questions.length,
+        finishedAt: finishedAtRef.current,
+        type: 'quiz',
+        answers,
+      });
+    } catch {
+      finishingRef.current = false;
+      setSaveError('Your result could not be saved. Tap Finish to try again.');
+      return;
+    }
+    // Replacing the quiz means Back cannot return here and finish it twice.
+    router.replace({
+      pathname: '/summary',
+      params: {
+        country,
+        mode,
+        score: String(score),
+        total: String(questions.length),
+        ...(topic ? { topic } : {}),
+        ...(questionIds ? { questionIds } : {}),
+      },
+    });
   }
 
   if (loading) {
@@ -180,8 +224,13 @@ export default function QuizScreen() {
   if (loadError || !question || !country) {
     return (
       <SafeAreaView style={[styles.centered, { backgroundColor: colors.background }]}>
-        <Text style={[styles.errorTitle, { color: colors.error }]}>
-          {loadError ?? 'This quiz is not available.'}
+        <Text style={[styles.errorTitle, { color: loadError ? colors.error : colors.foreground }]}>
+          {loadError ??
+            (mode === 'mistakes'
+              ? 'No mistakes left to review.'
+              : mode === 'bookmarks'
+                ? 'You have no bookmarks for this country.'
+                : 'This quiz is not available.')}
         </Text>
         <PrimaryButton title="Back to start" onPress={() => router.replace('/')} />
       </SafeAreaView>
@@ -191,46 +240,23 @@ export default function QuizScreen() {
   const progress = (questionIndex + 1) / questions.length;
   const explanation = isUrdu ? question.explanation_ur : question.explanation_en;
 
-  async function openSource() {
-    if (!question.source_url || !question.source_url.startsWith('https://')) return;
-    try {
-      await Linking.openURL(question.source_url);
-    } catch {
-      return;
-    }
-  }
-
-  function SourceLine() {
-    const sourceText = `Source: ${question.source_ref}`;
-    if (!question.source_url) {
-      return (
-        <Text style={[styles.sourceLine, { color: colors.mutedForeground }]}>
-          {sourceText}
-        </Text>
-      );
-    }
-    return (
-      <Pressable accessibilityRole="link" onPress={() => void openSource()}>
-        <Text style={[styles.sourceLine, { color: colors.primary }]}>
-          {sourceText}
-        </Text>
-      </Pressable>
-    );
-  }
-
   return (
     <SafeAreaView
       edges={['top', 'bottom']}
       style={[styles.safeArea, { backgroundColor: colors.background }]}
     >
-      <ScreenContainer scroll>
+      {/* The key starts each question at the top of the page. */}
+      <ScreenContainer key={question.id} scroll>
         <View style={styles.topRow}>
-          <View style={styles.questionCountRow}>
-            <Text style={[styles.questionCount, { color: colors.foreground }]}>
-              Question {questionIndex + 1} / {questions.length}
-            </Text>
-            <Chip variant="primaryFixed">{question.topic}</Chip>
-          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Leave quiz"
+            testID="quiz-exit"
+            onPress={() => void leave()}
+            style={[styles.bookmark, { backgroundColor: colors.card }]}
+          >
+            <MaterialIcons name="close" size={24} color={colors.foreground} />
+          </Pressable>
           <View style={styles.topActions}>
             <LanguageToggle language={language} onChange={setLanguage} />
             <Pressable
@@ -247,6 +273,13 @@ export default function QuizScreen() {
               />
             </Pressable>
           </View>
+        </View>
+
+        <View style={styles.questionCountRow}>
+          <Text style={[styles.questionCount, { color: colors.foreground }]}>
+            Question {questionIndex + 1} / {questions.length}
+          </Text>
+          <Chip variant="primaryFixed">{question.topic}</Chip>
         </View>
 
         <ProgressBar progress={progress} />
@@ -266,7 +299,7 @@ export default function QuizScreen() {
               resizeMode="contain"
             />
           ) : null}
-          <SourceLine />
+          <SourceLine reference={question.source_ref} url={question.source_url} />
         </Card>
 
         <View style={styles.options}>
@@ -297,7 +330,7 @@ export default function QuizScreen() {
                 }}
                 testID={`answer-option-${index + 1}`}
                 disabled={answered}
-                onPress={() => chooseAnswer(index)}
+                onPress={() => void chooseAnswer(index)}
                 style={({ pressed }) => [
                   styles.optionCard,
                   { backgroundColor, borderColor, opacity: pressed && !answered ? 0.76 : 1 },
@@ -354,25 +387,19 @@ export default function QuizScreen() {
               >
                 {explanation}
               </Text>
-              {question.source_url ? (
-                <Pressable accessibilityRole="link" onPress={() => void openSource()}>
-                  <Text style={[styles.sourceText, { color: colors.primary }]}>
-                    Source: {question.source_ref}
-                  </Text>
-                </Pressable>
-              ) : (
-                <Text style={[styles.sourceText, { color: colors.mutedForeground }]}>
-                  Source: {question.source_ref}
-                </Text>
-              )}
+              <SourceLine reference={question.source_ref} url={question.source_url} />
             </View>
           </View>
+        ) : null}
+
+        {saveError ? (
+          <Text accessibilityRole="alert" style={[styles.saveError, { color: colors.error }]}>{saveError}</Text>
         ) : null}
 
         {answered ? (
           <PrimaryButton
             title={questionIndex === questions.length - 1 ? 'Finish' : 'Next'}
-            onPress={continueQuiz}
+            onPress={() => void continueQuiz()}
             showArrow
           />
         ) : null}
@@ -387,14 +414,13 @@ const styles = StyleSheet.create({
   loadingText: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   errorTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 16, lineHeight: 24, textAlign: 'center' },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  questionCountRow: { flex: 1, gap: 10 },
+  questionCountRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   topActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   questionCount: { fontFamily: 'Inter_700Bold', fontSize: 20, lineHeight: 28 },
   bookmark: { width: 48, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   questionText: { fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 32 },
   urduQuestion: { marginTop: 16, fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 20, lineHeight: 40, textAlign: 'right', writingDirection: 'rtl' },
   questionImage: { width: '100%', height: 180, marginTop: 16 },
-  sourceLine: { marginTop: 16, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },
   options: { gap: 12 },
   optionCard: { minHeight: 88, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 16, padding: 14 },
   letter: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
@@ -407,5 +433,5 @@ const styles = StyleSheet.create({
   tipTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
   explanationText: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22 },
   urduExplanationText: { fontFamily: 'NotoNastaliqUrdu_400Regular', fontSize: 17, lineHeight: 34, textAlign: 'right', writingDirection: 'rtl' },
-  sourceText: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },
+  saveError: { fontFamily: 'Inter_500Medium', fontSize: 14, lineHeight: 20 },
 });

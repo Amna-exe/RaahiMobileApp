@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ErrorFallback } from '@/components/ErrorFallback';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import {
   Inter_400Regular,
@@ -12,8 +13,7 @@ import {
 } from '@expo-google-fonts/inter';
 import { NotoNastaliqUrdu_400Regular } from '@expo-google-fonts/noto-nastaliq-urdu';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { router } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { loadSettings } from '@/src/storage/settings';
 import * as SplashScreen from 'expo-splash-screen';
 
@@ -22,7 +22,14 @@ SplashScreen.preventAutoHideAsync();
 
 const queryClient = new QueryClient();
 
-function RootLayoutNav() {
+// Going back from a screen opened by a link leads to Home.
+export const unstable_settings = { anchor: '(tabs)' };
+
+function RootLayoutNav({ needsOnboarding }: { needsOnboarding: boolean }) {
+  useEffect(() => {
+    if (needsOnboarding) router.replace('/onboarding');
+  }, [needsOnboarding]);
+
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="onboarding" />
@@ -40,16 +47,18 @@ export default function RootLayout() {
     NotoNastaliqUrdu_400Regular,
   });
   const [settingsLoaded, setSettingsLoaded] = useState(false);
-  const [settingsError, setSettingsError] = useState<string | null>(null);
+  const [needsOnboarding, setNeedsOnboarding] = useState(false);
+  const [settingsError, setSettingsError] = useState<Error | null>(null);
 
   useEffect(() => {
     loadSettings()
       .then((settings) => {
-        router.replace(settings.onboarded ? '/(tabs)' : './onboarding');
+        // Keep the opened route, so links and restored screens still work.
+        setNeedsOnboarding(!settings.onboarded || !settings.country);
         setSettingsLoaded(true);
       })
       .catch(() => {
-        setSettingsError('Could not load saved settings from this device.');
+        setSettingsError(new Error('Could not load saved settings from this device.'));
         setSettingsLoaded(true);
       });
   }, []);
@@ -61,7 +70,6 @@ export default function RootLayout() {
   }, [fontsLoaded, fontError, settingsLoaded]);
 
   if ((!fontsLoaded && !fontError) || !settingsLoaded) return null;
-  if (settingsError) throw new Error(settingsError);
 
   return (
     <SafeAreaProvider>
@@ -69,7 +77,11 @@ export default function RootLayout() {
         <QueryClientProvider client={queryClient}>
           <GestureHandlerRootView>
             <KeyboardProvider>
-              <RootLayoutNav />
+              {settingsError ? (
+                <ErrorFallback error={settingsError} resetError={() => setSettingsError(null)} />
+              ) : (
+                <RootLayoutNav needsOnboarding={needsOnboarding} />
+              )}
             </KeyboardProvider>
           </GestureHandlerRootView>
         </QueryClientProvider>

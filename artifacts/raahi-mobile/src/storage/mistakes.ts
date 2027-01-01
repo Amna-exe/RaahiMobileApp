@@ -1,93 +1,62 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { CountryCode } from '@/src/data/questionRepository';
+import { readList, updateList } from './jsonList';
 
 const MISTAKES_KEY = 'raahi.mistakes';
 
-export interface MockMistake {
+export type MistakeType = 'mock' | 'practice';
+
+export interface Mistake {
   country: CountryCode;
   questionId: string;
   selectedIndex: number;
   correctIndex: number;
   finishedAt: string;
-  type: 'mock';
+  type: MistakeType;
 }
 
-export interface PracticeMistake {
-  country: CountryCode;
-  questionId: string;
-  selectedIndex: number;
-  correctIndex: number;
-  finishedAt: string;
-  type: 'practice';
-}
-
-type StoredMistake = MockMistake | PracticeMistake;
-
-function isStoredMistake(value: unknown): value is StoredMistake {
-  if (typeof value !== 'object' || value === null) return false;
+function parseMistake(value: unknown): Mistake | null {
+  if (typeof value !== 'object' || value === null) return null;
   const record = value as Record<string, unknown>;
-  return (
+  const valid =
     (record.country === 'UK' || record.country === 'ON') &&
     typeof record.questionId === 'string' &&
     Number.isInteger(record.selectedIndex) &&
     Number.isInteger(record.correctIndex) &&
     typeof record.finishedAt === 'string' &&
     !Number.isNaN(Date.parse(record.finishedAt)) &&
-    (record.type === 'mock' || record.type === 'practice')
-  );
+    (record.type === 'mock' || record.type === 'practice');
+  return valid ? (value as Mistake) : null;
 }
 
-export async function loadMockMistakes(): Promise<MockMistake[]> {
-  const mistakes = await loadMistakes();
-  return mistakes.filter((mistake): mistake is MockMistake => mistake.type === 'mock');
+function sameQuestion(a: Mistake, b: Mistake): boolean {
+  return a.country === b.country && a.questionId === b.questionId;
 }
 
-async function loadMistakes(): Promise<StoredMistake[]> {
-  const stored = await AsyncStorage.getItem(MISTAKES_KEY);
-  if (stored === null) return [];
-
-  const parsed: unknown = JSON.parse(stored);
-  if (!Array.isArray(parsed) || !parsed.every(isStoredMistake)) {
-    throw new Error('Saved mistakes have an invalid format.');
-  }
-
-  return parsed;
+/** One entry per question, newest first. */
+function latestPerQuestion(mistakes: Mistake[]): Mistake[] {
+  return [...mistakes]
+    .sort((a, b) => Date.parse(b.finishedAt) - Date.parse(a.finishedAt))
+    .filter((item, index, all) => all.findIndex((other) => sameQuestion(item, other)) === index);
 }
 
-export async function saveMockMistakes(
-  mistakes: MockMistake[],
-): Promise<void> {
+/** Mistakes from practice quizzes and mock tests, one entry per question. */
+export async function loadMistakes(country?: CountryCode | null): Promise<Mistake[]> {
+  const mistakes = latestPerQuestion(await readList(MISTAKES_KEY, parseMistake));
+  return country ? mistakes.filter((mistake) => mistake.country === country) : mistakes;
+}
+
+export async function saveMistakes(mistakes: Mistake[]): Promise<void> {
   if (mistakes.length === 0) return;
-
-  const existing = await loadMistakes();
-  const merged = [...existing];
-  for (const mistake of mistakes) {
-    const alreadySaved = merged.some(
-      (saved) =>
-        saved.country === mistake.country &&
-        saved.questionId === mistake.questionId &&
-        saved.finishedAt === mistake.finishedAt,
-    );
-    if (!alreadySaved) merged.unshift(mistake);
-  }
-
-  await AsyncStorage.setItem(MISTAKES_KEY, JSON.stringify(merged));
+  await updateList(MISTAKES_KEY, parseMistake, (existing) =>
+    latestPerQuestion([...mistakes, ...existing]),
+  );
 }
 
-export async function savePracticeMistake(
-  mistake: PracticeMistake,
-): Promise<void> {
-  const existing = await loadMistakes();
-  const alreadySaved = existing.some(
-    (saved) =>
-      saved.type === 'practice' &&
-      saved.country === mistake.country &&
-      saved.questionId === mistake.questionId,
-  );
-  if (alreadySaved) return;
-
-  await AsyncStorage.setItem(
-    MISTAKES_KEY,
-    JSON.stringify([mistake, ...existing]),
-  );
+export async function removeMistake(country: CountryCode, questionId: string): Promise<void> {
+  await updateList(MISTAKES_KEY, parseMistake, (existing) => {
+    const next = existing.filter(
+      (mistake) => mistake.country !== country || mistake.questionId !== questionId,
+    );
+    return next.length === existing.length ? existing : next;
+  });
 }

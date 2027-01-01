@@ -1,11 +1,12 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
+import { useSettings } from '@/hooks/useSettings';
 import { SidePanel } from '@/components/SidePanel';
-import { loadSettings, saveSettings, type AppLanguage } from '@/src/storage/settings';
+import { updateSettings } from '@/src/storage/settings';
 import { SegmentedControl } from './SegmentedControl';
 import { BrandMark } from './BrandMark';
 
@@ -29,24 +30,11 @@ export function TopBar({
 }) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const [language, setLanguage] = useState<AppLanguage>('en');
+  const { settings } = useSettings();
   const [panelVisible, setPanelVisible] = useState(false);
 
-  useEffect(() => {
-    let active = true;
-    loadSettings().then((settings) => {
-      if (active) setLanguage(settings.language);
-    }).catch(() => undefined);
-    return () => { active = false; };
-  }, []);
-
-  function changeLanguage(nextLanguage: AppLanguage) {
-    setLanguage(nextLanguage);
-    void loadSettings().then((settings) => saveSettings({ ...settings, language: nextLanguage }));
-  }
-
   return (
-    <View style={[styles.container, { paddingTop: insets.top, backgroundColor: colors.card }]}>
+    <View style={{ paddingTop: insets.top, backgroundColor: colors.card }}>
       <View style={styles.row}>
         {homeBrand ? (
           <BrandMark />
@@ -66,8 +54,8 @@ export function TopBar({
         <View style={styles.spacer} />
         <SegmentedControl
           options={['en', 'ur'] as const}
-          value={language}
-          onChange={changeLanguage}
+          value={settings?.language ?? 'en'}
+          onChange={(language) => void updateSettings({ language }).catch(() => undefined)}
           labels={{ en: 'EN', ur: 'اردو' }}
         />
         <Pressable
@@ -85,11 +73,10 @@ export function TopBar({
 }
 
 const styles = StyleSheet.create({
-  container: { height: 56 },
   row: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 20 },
   wordmark: { fontFamily: 'Inter_700Bold', fontSize: 20, lineHeight: 28 },
   titleBrand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   screenTitle: { fontFamily: 'Inter_700Bold', fontSize: 20, lineHeight: 28 },
   spacer: { flex: 1 },
-  avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
 });

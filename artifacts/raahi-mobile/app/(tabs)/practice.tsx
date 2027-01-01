@@ -5,18 +5,18 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { TopBar } from '@/src/components/ui/TopBar';
 import { ScreenContainer } from '@/src/components/ui/ScreenContainer';
-import { Card } from '@/src/components/ui/Card';
-import { Chip } from '@/src/components/ui/Chip';
 import { useColors } from '@/hooks/useColors';
+import { useSettings } from '@/hooks/useSettings';
 import { QUICK_QUIZ_SIZE } from '@/src/config/practice';
 import {
   COUNTRY_LABELS,
   questionRepository,
   type CountryCode,
 } from '@/src/data/questionRepository';
+import type { QuizMode } from '@/src/quiz/selection';
 import { loadBookmarks } from '@/src/storage/bookmarks';
-import { loadMockMistakes } from '@/src/storage/mistakes';
-import { loadSettings, saveSettings } from '@/src/storage/settings';
+import { loadMistakes, type Mistake } from '@/src/storage/mistakes';
+import { updateSettings } from '@/src/storage/settings';
 
 const countries: CountryCode[] = ['UK', 'ON'];
 
@@ -26,7 +26,6 @@ function PracticeCard({
   subtitle,
   count,
   disabled = false,
-  chip,
   onPress,
 }: {
   icon: React.ComponentProps<typeof MaterialIcons>['name'];
@@ -34,7 +33,6 @@ function PracticeCard({
   subtitle: string;
   count?: number;
   disabled?: boolean;
-  chip?: string;
   onPress: () => void;
 }) {
   const colors = useColors();
@@ -57,14 +55,13 @@ function PracticeCard({
           <Text style={[styles.cardTitle, { color: colors.foreground }]}>
             {title}
           </Text>
-          {chip ? <Chip variant="secondaryFixed">{chip}</Chip> : null}
         </View>
         <Text style={[styles.cardSubtitle, { color: colors.mutedForeground }]}>
           {subtitle}
         </Text>
         {count !== undefined ? (
           <Text style={[styles.count, { color: colors.primary }]}>
-            {Number(count) || 0} questions
+            {count === 1 ? '1 question' : `${count} questions`}
           </Text>
         ) : null}
       </View>
@@ -77,31 +74,20 @@ function PracticeCard({
 
 export default function PracticeScreen() {
   const colors = useColors();
-  const [country, setCountry] = useState<CountryCode | null>(null);
-  const [mistakeIds, setMistakeIds] = useState<string[]>([]);
+  const { settings, failed } = useSettings();
+  const country = settings?.country ?? null;
+  const [mistakes, setMistakes] = useState<Mistake[]>([]);
   const [bookmarkIds, setBookmarkIds] = useState<string[]>([]);
-  const [countryQuestionIds, setCountryQuestionIds] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      Promise.all([loadSettings(), loadMockMistakes(), loadBookmarks()])
-        .then(async ([settings, mistakes, bookmarks]) => {
+      Promise.all([loadMistakes(), loadBookmarks()])
+        .then(([loadedMistakes, loadedBookmarks]) => {
           if (!active) return;
-          setCountry(settings.country);
-          setMistakeIds(
-            mistakes
-              .filter((mistake) => !settings.country || mistake.country === settings.country)
-              .map((mistake) => mistake.questionId),
-          );
-          setBookmarkIds(bookmarks);
-          const questions = settings.country
-            ? await questionRepository.getQuestions(settings.country)
-            : [];
-          if (active) {
-            setCountryQuestionIds(questions.map((question) => question.id));
-          }
+          setMistakes(loadedMistakes);
+          setBookmarkIds(loadedBookmarks);
           setError(null);
         })
         .catch(() => {
@@ -113,36 +99,20 @@ export default function PracticeScreen() {
     }, []),
   );
 
-  const countryQuestionCount = country
-    ? questionRepository.getQuestionCount(country)
-    : 0;
-  const countryBookmarks = country
-    ? bookmarkIds.filter((id) => countryQuestionIds.includes(id))
-    : [];
-  const selectedMistakeIds = [...new Set(mistakeIds)];
-  const selectedBookmarkIds = [...new Set(countryBookmarks)];
+  const questionCount = country ? questionRepository.getQuestionCount(country) : 0;
+  const inCountry = (ids: string[]) =>
+    questionRepository.getQuestionsByIds(ids).filter((question) => question.country === country).length;
+  const mistakeCount = inCountry(mistakes.map((mistake) => mistake.questionId));
+  const bookmarkCount = inCountry(bookmarkIds);
 
-  async function selectCountry(nextCountry: CountryCode) {
-    const settings = await loadSettings();
-    await saveSettings({ ...settings, country: nextCountry });
-    setCountry(nextCountry);
-    const questions = await questionRepository.getQuestions(nextCountry);
-    setCountryQuestionIds(questions.map((question) => question.id));
+  function selectCountry(nextCountry: CountryCode) {
+    updateSettings({ country: nextCountry }).catch(() =>
+      setError('Could not save your country on this device.'),
+    );
   }
 
-  function startQuickQuiz() {
-    if (!country) return;
-    const questions = questionRepository.getQuestions(country);
-    void questions.then((loadedQuestions) => {
-      const shuffled = [...loadedQuestions].sort(() => Math.random() - 0.5);
-      const ids = shuffled.slice(0, Math.min(QUICK_QUIZ_SIZE, shuffled.length)).map((question) => question.id);
-      router.push({ pathname: '/quiz', params: { country, questionIds: ids.join(',') } });
-    });
-  }
-
-  function startSavedQuiz(ids: string[]) {
-    if (!country || ids.length === 0) return;
-    router.push({ pathname: '/quiz', params: { country, questionIds: ids.join(',') } });
+  function startQuiz(mode: QuizMode) {
+    if (country) router.push({ pathname: '/quiz', params: { country, mode } });
   }
 
   return (
@@ -166,7 +136,7 @@ export default function PracticeScreen() {
                 key={option}
                 accessibilityRole="button"
                 accessibilityState={{ selected: country === option }}
-                onPress={() => void selectCountry(option)}
+                onPress={() => selectCountry(option)}
                 style={[
                   styles.countryChip,
                   {
@@ -195,46 +165,49 @@ export default function PracticeScreen() {
           </Text>
         </View>
 
-        {error ? <Text style={[styles.error, { color: colors.error }]}>{error}</Text> : null}
+        {error || failed ? (
+          <Text style={[styles.error, { color: colors.error }]}>
+            {error ?? 'Could not load your settings from this device.'}
+          </Text>
+        ) : null}
 
         <PracticeCard
           icon="bolt"
           title="Quick quiz"
           subtitle={`Random questions for ${country ? COUNTRY_LABELS[country] : 'your country'}`}
-          count={country ? Math.min(QUICK_QUIZ_SIZE, countryQuestionCount) : 0}
+          count={country ? Math.min(QUICK_QUIZ_SIZE, questionCount) : 0}
           disabled={!country}
-          onPress={startQuickQuiz}
+          onPress={() => startQuiz('quick')}
         />
         <PracticeCard
           icon="menu-book"
           title="Practice by topic"
           subtitle="Choose a topic"
           disabled={!country}
-          onPress={() => router.push('/(tabs)/learn')}
+          onPress={() => router.push({ pathname: '/learn', params: { view: 'topics' } })}
         />
         <PracticeCard
           icon="error-outline"
           title="Practise my mistakes"
-          subtitle={selectedMistakeIds.length === 0 ? 'No mistakes yet' : 'Review saved mistakes'}
-          count={selectedMistakeIds.length}
-          disabled={!country || selectedMistakeIds.length === 0}
-          onPress={() => startSavedQuiz(selectedMistakeIds)}
+          subtitle={mistakeCount === 0 ? 'No mistakes yet' : 'Answer one correctly to clear it from the list'}
+          count={mistakeCount}
+          disabled={!country || mistakeCount === 0}
+          onPress={() => startQuiz('mistakes')}
         />
         <PracticeCard
           icon="bookmark-border"
           title="Practise my bookmarks"
-          subtitle={selectedBookmarkIds.length === 0 ? 'No bookmarks yet' : 'Review saved bookmarks'}
-          count={selectedBookmarkIds.length}
-          disabled={!country || selectedBookmarkIds.length === 0}
-          onPress={() => startSavedQuiz(selectedBookmarkIds)}
+          subtitle={bookmarkCount === 0 ? 'No bookmarks yet' : 'Review saved bookmarks'}
+          count={bookmarkCount}
+          disabled={!country || bookmarkCount === 0}
+          onPress={() => startQuiz('bookmarks')}
         />
         <PracticeCard
           icon="timer"
           title="Full mock test"
-          subtitle="Coming soon"
-          chip="Soon"
-          disabled
-          onPress={() => {}}
+          subtitle="Exam conditions, with answers shown at the end"
+          disabled={!country}
+          onPress={() => country && router.push({ pathname: '/mock-intro', params: { country } })}
         />
       </ScreenContainer>
     </View>
@@ -248,7 +221,7 @@ const styles = StyleSheet.create({
   subtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
   countrySection: { gap: 10 },
   sectionTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 18, lineHeight: 26 },
-  countryChips: { flexDirection: 'row', gap: 8 },
+  countryChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   countryChip: { minHeight: 48, justifyContent: 'center', borderWidth: 1, borderRadius: 999, paddingHorizontal: 14 },
   countryText: { fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 18 },
   notice: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderWidth: 1, borderRadius: 12, padding: 14 },

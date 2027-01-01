@@ -1,3 +1,4 @@
+import { shuffle } from '@/src/utils/random';
 import questionData from '../../data/questions.json';
 
 export type CountryCode = 'UK' | 'ON';
@@ -23,12 +24,18 @@ export interface QuizQuestion {
 
 export interface QuestionRepository {
   getQuestions(country: CountryCode, topic?: string): Promise<QuizQuestion[]>;
+  getQuestionsByIds(ids: readonly string[]): QuizQuestion[];
   getTopics(country: CountryCode): string[];
   getQuestionCount(country: CountryCode): number;
   getRandomQuestions(
     country: CountryCode,
     totalQuestions: number,
   ): Promise<QuizQuestion[]>;
+}
+
+/** Reads a country from a route parameter or stored value. */
+export function parseCountry(value: unknown): CountryCode | null {
+  return value === 'UK' || value === 'ON' ? value : null;
 }
 
 export const COUNTRY_LABELS: Record<CountryCode, string> = {
@@ -55,6 +62,11 @@ export class JsonQuestionRepository implements QuestionRepository {
     return countryQuestions;
   }
 
+  /** Keeps the order of the ids and skips any that no longer exist. */
+  getQuestionsByIds(ids: readonly string[]): QuizQuestion[] {
+    return ids.flatMap((id) => questions.find((question) => question.id === id) ?? []);
+  }
+
   getTopics(country: CountryCode): string[] {
     return [
       ...new Set(
@@ -73,12 +85,7 @@ export class JsonQuestionRepository implements QuestionRepository {
     country: CountryCode,
     totalQuestions: number,
   ): Promise<QuizQuestion[]> {
-    const pool = await this.getQuestions(country);
-    for (let index = pool.length - 1; index > 0; index -= 1) {
-      const swapIndex = Math.floor(Math.random() * (index + 1));
-      [pool[index], pool[swapIndex]] = [pool[swapIndex], pool[index]];
-    }
-
+    const pool = shuffle(await this.getQuestions(country));
     const requestedCount = Math.max(0, Math.floor(totalQuestions));
     return pool.slice(0, Math.min(requestedCount, pool.length));
   }

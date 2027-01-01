@@ -12,15 +12,9 @@ import { StatTile } from '@/src/components/ui/StatTile';
 import { SettingsRow } from '@/src/components/ui/SettingsRow';
 import { getProgressStats } from '@/src/data/progressStats';
 import { loadAttempts, type ExamAttempt } from '@/src/storage/attempts';
-import { loadSettings, type AppSettings } from '@/src/storage/settings';
-
-function daysUntil(value: string): number {
-  const date = new Date(value);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  date.setHours(0, 0, 0, 0);
-  return Math.ceil((date.getTime() - today.getTime()) / 86400000);
-}
+import { useSettings } from '@/hooks/useSettings';
+import { COUNTRY_LABELS } from '@/src/data/questionRepository';
+import { testDateLabel } from '@/src/utils/testDate';
 
 function initials(name?: string): string {
   const words = name?.trim().split(/\s+/).filter(Boolean) ?? [];
@@ -31,18 +25,22 @@ function initials(name?: string): string {
 
 export default function ProfileScreen() {
   const colors = useColors();
-  const [settings, setSettings] = useState<AppSettings | null>(null);
+  const { settings, failed } = useSettings();
   const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
+  const [loadError, setLoadError] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      Promise.all([loadSettings(), loadAttempts()]).then(([loadedSettings, loadedAttempts]) => {
-        if (active) {
-          setSettings(loadedSettings);
-          setAttempts(loadedAttempts);
-        }
-      });
+      loadAttempts()
+        .then((loaded) => {
+          if (!active) return;
+          setAttempts(loaded);
+          setLoadError(false);
+        })
+        .catch(() => {
+          if (active) setLoadError(true);
+        });
       return () => {
         active = false;
       };
@@ -51,8 +49,7 @@ export default function ProfileScreen() {
 
   const stats = getProgressStats(attempts, settings?.country ?? null);
   const name = settings?.displayName || 'Learner';
-  const dateDays = settings?.testDate ? daysUntil(settings.testDate) : null;
-  const countryLabel = settings?.country === 'UK' ? 'United Kingdom' : settings?.country === 'ON' ? 'Ontario, Canada' : 'Not set';
+  const countryLabel = settings?.country ? COUNTRY_LABELS[settings.country] : 'Not set';
   const languageLabel = settings?.language === 'ur' ? 'اردو' : 'English';
 
   return (
@@ -70,13 +67,19 @@ export default function ProfileScreen() {
           <View style={styles.headingCopy}>
             <Text style={[styles.title, { color: colors.foreground }]}>{name}</Text>
             <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>{countryLabel}</Text>
-            {dateDays !== null ? (
+            {settings?.testDate ? (
               <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-                {dateDays >= 0 ? `${dateDays} days left` : 'Test date passed'}
+                {testDateLabel(settings.testDate)}
               </Text>
             ) : null}
           </View>
         </View>
+
+        {loadError || failed ? (
+          <Text style={[styles.subtitle, { color: colors.error }]}>
+            Could not load your saved data from this device.
+          </Text>
+        ) : null}
 
         <Card>
           <Text style={[styles.cardLabel, { color: colors.mutedForeground }]}>Language</Text>
@@ -84,23 +87,23 @@ export default function ProfileScreen() {
         </Card>
 
         <View style={styles.stats}>
-          <StatTile value={stats.attempts.length} label="Quizzes taken" />
+          <StatTile value={stats.attempts.length} label="Attempts" />
           <StatTile value={stats.accuracy} label="Accuracy" suffix="%" />
         </View>
 
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Edit profile"
-          onPress={() => router.push('../edit-profile')}
+          onPress={() => router.push('/edit-profile')}
           style={[styles.editButton, { backgroundColor: colors.primary }]}
         >
           <Text style={[styles.editButtonText, { color: colors.primaryForeground }]}>Edit profile</Text>
         </Pressable>
 
         <View style={styles.rows}>
-          <SettingsRow icon="settings" label="Settings" onPress={() => router.push('../settings')} />
+          <SettingsRow icon="settings" label="Settings" onPress={() => router.push('/settings')} />
           <SettingsRow icon="privacy-tip" label="Privacy and data" onPress={() => router.push('/privacy')} />
-          <SettingsRow icon="help-outline" label="Help and support" onPress={() => router.push('../help')} />
+          <SettingsRow icon="help-outline" label="Help and support" onPress={() => router.push('/help')} />
           <SettingsRow icon="info-outline" label="About" onPress={() => router.push('/about')} />
         </View>
 

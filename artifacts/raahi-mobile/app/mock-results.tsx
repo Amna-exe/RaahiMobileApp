@@ -1,4 +1,4 @@
-// M2-04
+// M4-03
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -15,55 +15,28 @@ import { useColors } from '@/hooks/useColors';
 import { EXAM_CONFIGS } from '@/src/config/exams';
 import {
   COUNTRY_LABELS,
+  parseCountry,
   questionRepository,
-  type CountryCode,
   type QuizQuestion,
 } from '@/src/data/questionRepository';
 import { saveAttempt } from '@/src/storage/attempts';
-import { saveMockMistakes } from '@/src/storage/mistakes';
+import { scoreMock, UNANSWERED, type MockScore } from '@/src/quiz/mockScoring';
+import { saveMistakes } from '@/src/storage/mistakes';
 
-interface TopicResult {
-  topic: string;
-  score: number;
-  total: number;
-}
-
-interface WrongAnswer {
-  question: QuizQuestion;
-  selectedIndex: number;
-}
-
-interface MockResult {
+interface MockResult extends MockScore {
   questions: QuizQuestion[];
-  score: number;
-  percentage: number;
-  passed: boolean;
-  topicResults: TopicResult[];
-  wrongAnswers: WrongAnswer[];
-}
-
-function getParam(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
-
-function parseCountry(value: string | string[] | undefined): CountryCode | null {
-  const country = getParam(value);
-  if (country === 'UK' || country === 'ON') return country;
-  return null;
 }
 
 export default function MockResultsScreen() {
   const colors = useColors();
   const params = useLocalSearchParams<{
-    country?: string | string[];
-    questionIds?: string | string[];
-    answers?: string | string[];
-    finishedAt?: string | string[];
+    country?: string;
+    questionIds?: string;
+    answers?: string;
+    finishedAt?: string;
   }>();
   const country = parseCountry(params.country);
-  const questionIdsValue = getParam(params.questionIds);
-  const answersValue = getParam(params.answers);
-  const finishedAt = getParam(params.finishedAt);
+  const { questionIds: questionIdsValue, answers: answersValue, finishedAt } = params;
   const questionIds = questionIdsValue?.split(',').filter(Boolean) ?? [];
   const answers = answersValue?.split(',').map(Number) ?? [];
   const config = country ? EXAM_CONFIGS[country] : null;
@@ -75,7 +48,7 @@ export default function MockResultsScreen() {
     questionIds.length === answers.length &&
     answers.every(
       (answer) =>
-        Number.isInteger(answer) && (answer === -1 || (answer >= 0 && answer <= 3)),
+        Number.isInteger(answer) && (answer === UNANSWERED || (answer >= 0 && answer <= 3)),
     );
   const [result, setResult] = useState<MockResult | null>(null);
   const [loading, setLoading] = useState(true);
@@ -102,38 +75,8 @@ export default function MockResultsScreen() {
         }
 
         const questions = attemptQuestions as QuizQuestion[];
-        let score = 0;
-        const topics = new Map<string, TopicResult>();
-        const wrongAnswers: WrongAnswer[] = [];
-
-        questions.forEach((question, index) => {
-          let topicResult = topics.get(question.topic);
-          if (!topicResult) {
-            topicResult = { topic: question.topic, score: 0, total: 0 };
-            topics.set(question.topic, topicResult);
-          }
-
-          topicResult.total += 1;
-          const selectedIndex = answers[index] ?? -1;
-          if (selectedIndex === question.correct_index) {
-            score += 1;
-            topicResult.score += 1;
-          } else if (selectedIndex >= 0) {
-            wrongAnswers.push({ question, selectedIndex });
-          }
-        });
-
-        const exactPercentage = (score / questions.length) * 100;
-        const percentage = Math.round(exactPercentage * 10) / 10;
         if (active) {
-          setResult({
-            questions,
-            score,
-            percentage,
-            passed: exactPercentage >= config!.passMarkPercent,
-            topicResults: [...topics.values()],
-            wrongAnswers,
-          });
+          setResult({ questions, ...scoreMock(questions, answers, config!.passMarkPercent) });
           setLoadError(null);
         }
       })
@@ -152,14 +95,17 @@ export default function MockResultsScreen() {
   useEffect(() => {
     if (!result || !country || !finishedAt) return;
     let active = true;
-    const mistakes = result.wrongAnswers.map(({ question, selectedIndex }) => ({
-      country,
-      questionId: question.id,
-      selectedIndex,
-      correctIndex: question.correct_index,
-      finishedAt,
-      type: 'mock' as const,
-    }));
+    // Blank answers appear in the review but are not stored as wrong choices.
+    const mistakes = result.missed
+      .filter(({ selectedIndex }) => selectedIndex !== UNANSWERED)
+      .map(({ question, selectedIndex }) => ({
+        country,
+        questionId: question.id,
+        selectedIndex,
+        correctIndex: question.correct_index,
+        finishedAt,
+        type: 'mock' as const,
+      }));
 
     Promise.all([
       saveAttempt({
@@ -168,8 +114,9 @@ export default function MockResultsScreen() {
         total: result.questions.length,
         finishedAt,
         type: 'mock',
+        answers: result.answers,
       }),
-      saveMockMistakes(mistakes),
+      saveMistakes(mistakes),
     ])
       .then(() => {
         if (active) {
@@ -299,7 +246,7 @@ export default function MockResultsScreen() {
         </View>
 
         <View style={styles.actions}>
-          {result.wrongAnswers.length > 0 ? (
+          {result.missed.length > 0 ? (
             <Pressable
               accessibilityRole="button"
               testID="mock-review-wrong"
@@ -308,11 +255,10 @@ export default function MockResultsScreen() {
                   pathname: '/mock-review',
                   params: {
                     country,
-                    finishedAt,
-                    questionIds: result.wrongAnswers
+                    questionIds: result.missed
                       .map(({ question }) => question.id)
                       .join(','),
-                    answers: result.wrongAnswers
+                    answers: result.missed
                       .map(({ selectedIndex }) => String(selectedIndex))
                       .join(','),
                   },
@@ -327,12 +273,12 @@ export default function MockResultsScreen() {
               ]}
             >
               <Text style={[styles.primaryButtonText, { color: colors.primaryForeground }]}>
-                Review wrong answers
+                Review missed questions
               </Text>
             </Pressable>
           ) : (
             <Text style={[styles.bodyText, { color: colors.success }]}>
-              No wrong answers to review.
+              You answered every question correctly.
             </Text>
           )}
           <Pressable

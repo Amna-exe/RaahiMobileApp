@@ -1,19 +1,20 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { readList, updateList } from './jsonList';
 
 const BOOKMARKS_KEY = 'raahi.bookmarks';
 
-export async function loadBookmarks(): Promise<string[]> {
-  const stored = await AsyncStorage.getItem(BOOKMARKS_KEY);
-  if (stored === null) return [];
-
-  const parsed: unknown = JSON.parse(stored);
-  if (!Array.isArray(parsed) || !parsed.every((value) => typeof value === 'string')) {
-    throw new Error('Saved bookmarks have an invalid format.');
-  }
-
-  return parsed;
+function parseBookmark(value: unknown): string | null {
+  return typeof value === 'string' && value.trim() ? value : null;
 }
 
-export async function saveBookmarks(bookmarks: string[]): Promise<void> {
-  await AsyncStorage.setItem(BOOKMARKS_KEY, JSON.stringify([...new Set(bookmarks)]));
+export async function loadBookmarks(): Promise<string[]> {
+  return [...new Set(await readList(BOOKMARKS_KEY, parseBookmark))];
+}
+
+export async function setBookmark(questionId: string, bookmarked: boolean): Promise<void> {
+  await updateList(BOOKMARKS_KEY, parseBookmark, (existing) => {
+    if (existing.includes(questionId) === bookmarked) return existing;
+    return bookmarked
+      ? [...existing, questionId]
+      : existing.filter((id) => id !== questionId);
+  });
 }

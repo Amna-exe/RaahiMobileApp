@@ -3,7 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { goBack } from '@/src/utils/navigation';
 import { useColors } from '@/hooks/useColors';
 import { ScreenContainer } from '@/src/components/ui/ScreenContainer';
 
@@ -11,7 +11,7 @@ const faqs = [
   ['Is the content verified?', 'No. The drafts are based on open sources and are not verified by a government authority.'],
   ['Does Raahi work offline?', 'Yes. The question bank, rules, and saved progress are available on this device.'],
   ['Where is my progress stored?', 'Your progress is stored on this device only.'],
-  ['How is the readiness score calculated?', 'Readiness uses your accuracy across saved quiz attempts for the selected country. It is the percentage of correct answers out of answered questions; without attempts, it is 0%.'],
+  ['How is the readiness score calculated?', 'Readiness combines your accuracy in your last 5 attempts with how many topics you have tried. Untouched topics lower the score by up to half. It is an estimate, not a prediction of your result.'],
 ] as const;
 
 export default function HelpScreen() {
@@ -21,7 +21,7 @@ export default function HelpScreen() {
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <ScreenContainer scroll>
         <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.iconButton}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={goBack} style={styles.iconButton}>
             <MaterialIcons name="arrow-back" size={24} color={colors.foreground} />
           </Pressable>
           <Text style={[styles.title, { color: colors.foreground }]}>Help and support</Text>
