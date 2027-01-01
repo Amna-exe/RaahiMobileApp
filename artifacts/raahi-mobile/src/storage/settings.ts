@@ -1,18 +1,25 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { CountryCode } from '@/src/data/questionRepository';
+import { damagedKey } from './jsonList';
 
 const COUNTRY_KEY = 'raahi.country';
 const TEST_DATE_KEY = 'raahi.testDate';
 const LANGUAGE_KEY = 'raahi.language';
 const ONBOARDED_KEY = 'raahi.onboarded';
+const DISPLAY_NAME_KEY = 'raahi.displayName';
 const SETTINGS_KEYS = [
   'raahi.attempts',
   'raahi.bookmarks',
   'raahi.mistakes',
+  damagedKey('raahi.attempts'),
+  damagedKey('raahi.bookmarks'),
+  damagedKey('raahi.mistakes'),
   COUNTRY_KEY,
   TEST_DATE_KEY,
   LANGUAGE_KEY,
   ONBOARDED_KEY,
+  DISPLAY_NAME_KEY,
+  // Written by earlier versions and never read.
   'raahi:last-result',
 ] as const;
 
@@ -41,7 +48,7 @@ export async function loadSettings(): Promise<AppSettings> {
     TEST_DATE_KEY,
     LANGUAGE_KEY,
     ONBOARDED_KEY,
-    'raahi.displayName',
+    DISPLAY_NAME_KEY,
   ]);
 
   return {
@@ -53,17 +60,35 @@ export async function loadSettings(): Promise<AppSettings> {
   };
 }
 
-export async function saveSettings(settings: AppSettings): Promise<void> {
-  const displayName = settings.displayName?.trim().slice(0, 30) ?? '';
-  await AsyncStorage.multiSet([
-    [COUNTRY_KEY, settings.country ?? ''],
-    [TEST_DATE_KEY, settings.testDate ?? ''],
-    [LANGUAGE_KEY, settings.language],
-    [ONBOARDED_KEY, String(settings.onboarded)],
-    ['raahi.displayName', displayName],
-  ]);
+const listeners = new Set<() => void>();
+
+/** Calls the listener after any saved setting changes. Returns an unsubscribe function. */
+export function subscribeSettings(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function notify() {
+  listeners.forEach((listener) => listener());
+}
+
+/** Writes only the given settings, so two screens saving at once cannot undo each other. */
+export async function updateSettings(changes: Partial<AppSettings>): Promise<void> {
+  const entries: [string, string][] = [];
+  if ('country' in changes) entries.push([COUNTRY_KEY, changes.country ?? '']);
+  if ('testDate' in changes) entries.push([TEST_DATE_KEY, changes.testDate ?? '']);
+  if (changes.language) entries.push([LANGUAGE_KEY, changes.language]);
+  if (changes.onboarded !== undefined) entries.push([ONBOARDED_KEY, String(changes.onboarded)]);
+  if ('displayName' in changes) {
+    entries.push([DISPLAY_NAME_KEY, changes.displayName?.trim().slice(0, 30) ?? '']);
+  }
+  await AsyncStorage.multiSet(entries);
+  notify();
 }
 
 export async function clearAllData(): Promise<void> {
-  await AsyncStorage.multiRemove([...SETTINGS_KEYS, 'raahi.displayName']);
+  await AsyncStorage.multiRemove([...SETTINGS_KEYS]);
+  notify();
 }

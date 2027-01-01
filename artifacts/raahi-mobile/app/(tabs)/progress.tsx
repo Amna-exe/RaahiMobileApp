@@ -2,21 +2,21 @@
 import { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { TopBar } from '@/src/components/ui/TopBar';
 import { ScreenContainer } from '@/src/components/ui/ScreenContainer';
 import { Card } from '@/src/components/ui/Card';
-import { Chip } from '@/src/components/ui/Chip';
-import { ProgressBar } from '@/src/components/ui/ProgressBar';
-import { ProgressRing } from '@/src/components/ui/ProgressRing';
+import { ReadinessCard } from '@/src/components/ui/ReadinessCard';
+import { SavedQuestions } from '@/src/components/ui/SavedQuestions';
 import { SegmentedControl } from '@/src/components/ui/SegmentedControl';
-import { StatTile } from '@/src/components/ui/StatTile';
 import { useColors } from '@/hooks/useColors';
 import { loadAttempts, type ExamAttempt } from '@/src/storage/attempts';
-import { loadBookmarks } from '@/src/storage/bookmarks';
-import { loadMockMistakes, type MockMistake } from '@/src/storage/mistakes';
-import { loadSettings } from '@/src/storage/settings';
-import type { CountryCode } from '@/src/data/questionRepository';
+import { loadBookmarks, setBookmark } from '@/src/storage/bookmarks';
+import { loadMistakes, removeMistake, type Mistake } from '@/src/storage/mistakes';
+import { useSettings } from '@/hooks/useSettings';
+import { getProgressStats } from '@/src/data/progressStats';
+import { questionRepository, type QuizQuestion } from '@/src/data/questionRepository';
+import type { QuizMode } from '@/src/quiz/selection';
 
 type ProgressView = 'overview' | 'saved';
 
@@ -37,53 +37,62 @@ function attemptTypeLabel(type: ExamAttempt['type']): string {
 
 export default function ProgressScreen() {
   const colors = useColors();
-  const [view, setView] = useState<ProgressView>('overview');
-  const [country, setCountry] = useState<CountryCode | null>(null);
+  const view: ProgressView =
+    useLocalSearchParams<{ view?: string }>().view === 'saved' ? 'saved' : 'overview';
+  const { settings, failed } = useSettings();
+  const country = settings?.country ?? null;
+  const language = settings?.language ?? 'en';
   const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
-  const [mistakes, setMistakes] = useState<MockMistake[]>([]);
+  const [mistakes, setMistakes] = useState<Mistake[]>([]);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [bank, setBank] = useState<QuizQuestion[]>([]);
   const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      const [loadedAttempts, loadedMistakes, loadedBookmarks, loadedBank] = await Promise.all([
+        loadAttempts(),
+        loadMistakes(),
+        loadBookmarks(),
+        country ? questionRepository.getQuestions(country) : [],
+      ]);
+      setAttempts(loadedAttempts);
+      setMistakes(loadedMistakes);
+      setBookmarks(loadedBookmarks);
+      setBank(loadedBank);
+      setError(null);
+    } catch {
+      setError('Could not load saved progress from this device.');
+    }
+  }, [country]);
 
   useFocusEffect(
     useCallback(() => {
-      let active = true;
-      Promise.all([loadSettings(), loadAttempts(), loadMockMistakes(), loadBookmarks()])
-        .then(([settings, loadedAttempts, loadedMistakes, loadedBookmarks]) => {
-          if (!active) return;
-          setCountry(settings.country);
-          setAttempts(loadedAttempts);
-          setMistakes(loadedMistakes);
-          setBookmarks(loadedBookmarks);
-          setError(null);
-        })
-        .catch(() => {
-          if (active) setError('Could not load saved progress from this device.');
-        });
-
-      return () => {
-        active = false;
-      };
-    }, []),
+      void load();
+    }, [load]),
   );
 
-  const countryAttempts = country
-    ? attempts.filter((attempt) => attempt.country === country)
-    : attempts;
-  const recentAttempts = [...countryAttempts]
-    .sort((a, b) => Date.parse(b.finishedAt) - Date.parse(a.finishedAt))
-    .slice(0, 6);
-  const answered = countryAttempts.reduce(
-    (sum, attempt) => sum + (Number(attempt.total) || 0),
-    0,
-  );
-  const correct = countryAttempts.reduce(
-    (sum, attempt) => sum + (Number(attempt.score) || 0),
-    0,
-  );
-  const accuracy = percentage(correct, answered);
-  const readiness = countryAttempts.length > 0 ? accuracy : 0;
-  const readinessLabel =
-    readiness >= 80 ? 'HIGH' : readiness >= 60 ? 'MEDIUM' : 'LOW';
+  const countryAttempts = getProgressStats(attempts, country).attempts;
+  const recentAttempts = countryAttempts.slice(0, 6);
+  const savedQuestions = (ids: string[]) =>
+    questionRepository.getQuestionsByIds(ids).filter((question) => question.country === country);
+
+  function openQuiz(mode: QuizMode, questionId?: string) {
+    if (!country) return;
+    router.push({
+      pathname: '/quiz',
+      params: { country, mode, ...(questionId ? { questionIds: questionId } : {}) },
+    });
+  }
+
+  async function remove(action: Promise<void>) {
+    try {
+      await action;
+      await load();
+    } catch {
+      setError('Could not remove the question. Try again.');
+    }
+  }
 
   return (
     <SafeAreaView
@@ -104,59 +113,19 @@ export default function ProgressScreen() {
         <SegmentedControl
           options={['overview', 'saved'] as const}
           value={view}
-          onChange={setView}
+          onChange={(next) => router.setParams({ view: next })}
           labels={{ overview: 'Overview', saved: 'Saved' }}
         />
 
-        {error ? <Text style={[styles.error, { color: colors.error }]}>{error}</Text> : null}
+        {error || failed ? (
+          <Text style={[styles.error, { color: colors.error }]}>
+            {error ?? 'Could not load your settings from this device.'}
+          </Text>
+        ) : null}
 
         {view === 'overview' ? (
           <>
-            <Card>
-              <View style={styles.cardHeader}>
-                <View>
-                  <Text style={[styles.cardTitle, { color: colors.foreground }]}>
-                    Exam Readiness
-                  </Text>
-                  <Text style={[styles.cardSubtitle, { color: colors.mutedForeground }]}>
-                    Your current estimate
-                  </Text>
-                </View>
-                {countryAttempts.length > 0 ? (
-                  <Chip variant="success">Ready for practice</Chip>
-                ) : null}
-              </View>
-              {countryAttempts.length === 0 ? (
-                <Text style={[styles.empty, { color: colors.mutedForeground }]}>
-                  Take a quiz to see your readiness
-                </Text>
-              ) : (
-                <>
-                  <View style={styles.readinessRow}>
-                    <View style={styles.readinessCopy}>
-                      <Text style={[styles.readinessValue, { color: colors.primaryContainer }]}>
-                        {readiness}%
-                      </Text>
-                      <Text style={[styles.description, { color: colors.mutedForeground }]}>
-                        Estimate based on your last {countryAttempts.length} quizzes. Not a guarantee of passing.
-                      </Text>
-                    </View>
-                    <View style={styles.ringColumn}>
-                      <ProgressRing progress={readiness / 100} size={96}>
-                        <Text style={[styles.ringValue, { color: colors.primaryContainer }]}>
-                          {readinessLabel}
-                        </Text>
-                      </ProgressRing>
-                    </View>
-                  </View>
-                  <View style={styles.stats}>
-                    <StatTile value={answered} label="Answered" />
-                    <StatTile value={accuracy} suffix="%" label="Accuracy" />
-                    <StatTile value={countryAttempts.length} label="Quizzes" />
-                  </View>
-                </>
-              )}
-            </Card>
+            <ReadinessCard attempts={attempts} country={country} bank={bank} />
 
             <Card>
               <View style={styles.cardHeader}>
@@ -165,7 +134,7 @@ export default function ProgressScreen() {
                     Score trajectory
                   </Text>
                   <Text style={[styles.cardSubtitle, { color: colors.mutedForeground }]}>
-                    Last {recentAttempts.length} attempts
+                    {recentAttempts.length === 1 ? 'Last attempt' : `Last ${recentAttempts.length} attempts`}
                   </Text>
                 </View>
               </View>
@@ -222,11 +191,11 @@ export default function ProgressScreen() {
                 </Text>
               ) : (
                 <View style={styles.attempts}>
-                  {recentAttempts.map((attempt) => {
+                  {recentAttempts.map((attempt, index) => {
                     const score = percentage(attempt.score, attempt.total);
                     return (
                       <View
-                        key={`${attempt.finishedAt}-${attempt.type}`}
+                        key={`${attempt.finishedAt}-${index}`}
                         style={[styles.attemptRow, { backgroundColor: colors.surfaceLow }]}
                       >
                         <View style={styles.attemptCopy}>
@@ -254,48 +223,29 @@ export default function ProgressScreen() {
           </>
         ) : (
           <>
-            <Card>
-              <Text style={[styles.cardTitle, { color: colors.foreground }]}>
-                Mistakes ({mistakes.length})
-              </Text>
-              {mistakes.length === 0 ? (
-                <Text style={[styles.empty, { color: colors.mutedForeground }]}>
-                  No saved mistakes yet
-                </Text>
-              ) : (
-                mistakes.map((mistake) => (
-                  <View
-                    key={`${mistake.questionId}-${mistake.finishedAt}`}
-                    style={[styles.savedRow, { borderBottomColor: colors.border }]}
-                  >
-                    <Text style={[styles.savedText, { color: colors.foreground }]}>
-                      {mistake.questionId}
-                    </Text>
-                  </View>
-                ))
-              )}
-            </Card>
-            <Card>
-              <Text style={[styles.cardTitle, { color: colors.foreground }]}>
-                Bookmarks ({bookmarks.length})
-              </Text>
-              {bookmarks.length === 0 ? (
-                <Text style={[styles.empty, { color: colors.mutedForeground }]}>
-                  No bookmarks yet
-                </Text>
-              ) : (
-                bookmarks.map((bookmark) => (
-                  <View
-                    key={bookmark}
-                    style={[styles.savedRow, { borderBottomColor: colors.border }]}
-                  >
-                    <Text style={[styles.savedText, { color: colors.foreground }]}>
-                      {bookmark}
-                    </Text>
-                  </View>
-                ))
-              )}
-            </Card>
+            <SavedQuestions
+              title="Mistakes"
+              emptyText="No saved mistakes yet"
+              hint="Answer a question correctly to clear it from this list."
+              practiseLabel="Practise my mistakes"
+              removeLabel="Remove mistake"
+              questions={savedQuestions(mistakes.map((mistake) => mistake.questionId))}
+              language={language}
+              onOpen={(question) => openQuiz('question', question.id)}
+              onPractise={() => openQuiz('mistakes')}
+              onRemove={(question) => void remove(removeMistake(question.country, question.id))}
+            />
+            <SavedQuestions
+              title="Bookmarks"
+              emptyText="No bookmarks yet"
+              practiseLabel="Practise my bookmarks"
+              removeLabel="Remove bookmark"
+              questions={savedQuestions(bookmarks)}
+              language={language}
+              onOpen={(question) => openQuiz('question', question.id)}
+              onPractise={() => openQuiz('bookmarks')}
+              onRemove={(question) => void remove(setBookmark(question.id, false))}
+            />
           </>
         )}
       </ScreenContainer>
@@ -313,13 +263,6 @@ const styles = StyleSheet.create({
   cardTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 18, lineHeight: 26 },
   cardSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },
   empty: { marginTop: 16, fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
-  readinessRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 16 },
-  readinessCopy: { flex: 1, gap: 8 },
-  readinessValue: { fontFamily: 'Inter_700Bold', fontSize: 40, lineHeight: 48 },
-  description: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
-  ringColumn: { alignItems: 'center' },
-  ringValue: { fontFamily: 'Inter_700Bold', fontSize: 11, lineHeight: 15 },
-  stats: { flexDirection: 'row', gap: 8, marginTop: 20 },
   chart: { height: 190, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', gap: 8, marginTop: 20 },
   barColumn: { flex: 1, height: '100%', alignItems: 'center', justifyContent: 'flex-end', gap: 6 },
   barValue: { fontFamily: 'Inter_600SemiBold', fontSize: 11, lineHeight: 15 },
@@ -334,6 +277,4 @@ const styles = StyleSheet.create({
   attemptScore: { alignItems: 'flex-end', gap: 2 },
   attemptValue: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
   attemptPercent: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },
-  savedRow: { minHeight: 48, justifyContent: 'center', borderBottomWidth: StyleSheet.hairlineWidth },
-  savedText: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
 });

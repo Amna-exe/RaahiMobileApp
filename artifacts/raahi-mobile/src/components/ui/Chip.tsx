@@ -14,7 +14,7 @@ export function Chip({
   const colors = useColors();
   const palette = {
     primaryFixed: [colors.primaryFixed, colors.primaryContainer],
-    secondaryFixed: [colors.secondaryFixed, colors.secondary],
+    secondaryFixed: [colors.secondaryFixed, colors.onSurfaceVariant],
     success: [colors.successBg, colors.success],
     error: [colors.errorBg, colors.error],
     neutral: [colors.surfaceContainer, colors.onSurfaceVariant],

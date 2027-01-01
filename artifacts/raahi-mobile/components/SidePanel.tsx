@@ -1,12 +1,12 @@
-import DateTimePicker from '@react-native-community/datetimepicker';
 import { MaterialIcons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Dimensions,
   Modal,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -14,11 +14,13 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { useColors } from '@/hooks/useColors';
+import { useSettings } from '@/hooks/useSettings';
+import { TestDateField } from '@/src/components/ui/TestDateField';
+import { COUNTRY_LABELS, questionRepository } from '@/src/data/questionRepository';
 import { loadBookmarks } from '@/src/storage/bookmarks';
-import { loadMockMistakes } from '@/src/storage/mistakes';
+import { loadMistakes } from '@/src/storage/mistakes';
 import {
-  loadSettings,
-  saveSettings,
+  updateSettings,
   type AppLanguage,
   type AppSettings,
 } from '@/src/storage/settings';
@@ -35,7 +37,8 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
   const insets = useSafeAreaInsets();
   const translateX = useRef(new Animated.Value(-PANEL_WIDTH)).current;
   const backdropOpacity = useRef(new Animated.Value(0)).current;
-  const [settings, setSettings] = useState<AppSettings | null>(null);
+  const { settings, failed } = useSettings();
+  const country = settings?.country ?? null;
   const [mistakeCount, setMistakeCount] = useState(0);
   const [bookmarkCount, setBookmarkCount] = useState(0);
   const [editingDate, setEditingDate] = useState(false);
@@ -57,17 +60,29 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
       }),
     ]).start();
 
-    Promise.all([loadSettings(), loadMockMistakes(), loadBookmarks()])
-      .then(([loadedSettings, mistakes, bookmarks]) => {
-        setSettings(loadedSettings);
+  }, [backdropOpacity, translateX, visible]);
+
+  useEffect(() => {
+    if (!visible) return;
+    let active = true;
+    Promise.all([loadMistakes(country), loadBookmarks()])
+      .then(([mistakes, bookmarks]) => {
+        if (!active) return;
         setMistakeCount(mistakes.length);
-        setBookmarkCount(bookmarks.length);
+        setBookmarkCount(
+          questionRepository
+            .getQuestionsByIds(bookmarks)
+            .filter((question) => !country || question.country === country).length,
+        );
         setStorageError(null);
       })
       .catch(() => {
-        setStorageError('Could not load saved menu settings.');
+        if (active) setStorageError('Could not load saved menu settings.');
       });
-  }, [backdropOpacity, translateX, visible]);
+    return () => {
+      active = false;
+    };
+  }, [country, visible]);
 
   function close() {
     Animated.parallel([
@@ -86,25 +101,16 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
     });
   }
 
-  function navigate(path: 'learn' | 'progress' | 'about' | 'privacy' | 'settings' | 'help' | 'profile') {
+  function navigate(href: Href) {
     close();
-    if (path === 'learn') router.push('/(tabs)/learn');
-    if (path === 'progress') router.push('/(tabs)/progress');
-    if (path === 'about') router.push('../about');
-    if (path === 'privacy') router.push('../privacy');
-    if (path === 'settings') router.push('../settings');
-    if (path === 'help') router.push('../help');
-    if (path === 'profile') router.push('/(tabs)/profile');
+    router.push(href);
   }
 
-  async function updateSettings(next: Partial<AppSettings>) {
-    if (!settings) return;
-    const updated = { ...settings, ...next };
-    await saveSettings(updated);
-    setSettings(updated);
+  function save(changes: Partial<AppSettings>) {
+    updateSettings(changes)
+      .then(() => setStorageError(null))
+      .catch(() => setStorageError('Could not save this change on your device.'));
   }
-
-  const selectedDate = settings?.testDate ? new Date(settings.testDate) : new Date();
 
   return (
     <Modal
@@ -163,61 +169,49 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
             ]}
           >
             <Text style={[styles.countryText, { color: colors.primary }]}>
-              {settings?.country ?? 'Choose country'}
+              {country ? COUNTRY_LABELS[country] : 'Choose country'}
             </Text>
           </View>
 
-          {storageError ? (
-            <Text style={[styles.error, { color: colors.error }]}>{storageError}</Text>
+          {storageError || failed ? (
+            <Text style={[styles.error, { color: colors.error }]}>
+              {storageError ?? 'Could not load saved menu settings.'}
+            </Text>
           ) : null}
 
-          <View style={styles.items}>
-            <MenuRow icon="person" label="Profile" colors={colors} onPress={() => navigate('profile')} />
-            <MenuRow icon="settings" label="Settings" colors={colors} onPress={() => navigate('settings')} />
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.items}>
+            <MenuRow icon="person" label="Profile" colors={colors} onPress={() => navigate('/profile')} />
+            <MenuRow icon="settings" label="Settings" colors={colors} onPress={() => navigate('/settings')} />
             <MenuRow
               icon="menu-book"
               label="Pakistan vs Local rules"
               colors={colors}
-              onPress={() => navigate('learn')}
+              onPress={() => navigate({ pathname: '/learn', params: { view: 'rules' } })}
             />
             <MenuRow
               icon="error-outline"
               label="My mistakes"
               count={mistakeCount}
               colors={colors}
-              onPress={() => navigate('progress')}
+              onPress={() => navigate({ pathname: '/progress', params: { view: 'saved' } })}
             />
             <MenuRow
               icon="bookmark-border"
               label="Bookmarks"
               count={bookmarkCount}
               colors={colors}
-              onPress={() => navigate('progress')}
+              onPress={() => navigate({ pathname: '/progress', params: { view: 'saved' } })}
             />
             <MenuRow
               icon="event"
               label="Test date"
-              value={settings?.testDate ? selectedDate.toLocaleDateString() : 'Not set'}
+              value={settings?.testDate ? new Date(settings.testDate).toLocaleDateString() : 'Not set'}
               colors={colors}
               onPress={() => setEditingDate((current) => !current)}
             />
             {editingDate ? (
               <View style={styles.editor}>
-                <DateTimePicker
-                  value={selectedDate}
-                  mode="date"
-                  onChange={(_, date) => {
-                    if (date) {
-                      void updateSettings({ testDate: date.toISOString() });
-                    }
-                  }}
-                />
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => void updateSettings({ testDate: null }).then(() => setEditingDate(false))}
-                >
-                  <Text style={[styles.link, { color: colors.primary }]}>Clear test date</Text>
-                </Pressable>
+                <TestDateField value={settings?.testDate ?? null} onChange={(testDate) => save({ testDate })} />
               </View>
             ) : null}
             <View style={styles.languageRow}>
@@ -227,23 +221,23 @@ export function SidePanel({ visible, onClose }: SidePanelProps) {
               </View>
               <LanguageToggle
                 language={settings?.language ?? 'en'}
-                onChange={(language: AppLanguage) => void updateSettings({ language })}
+                onChange={(language: AppLanguage) => save({ language })}
               />
             </View>
             <MenuRow
               icon="info-outline"
               label="About"
               colors={colors}
-              onPress={() => navigate('about')}
+              onPress={() => navigate('/about')}
             />
             <MenuRow
               icon="privacy-tip"
               label="Privacy and disclaimer"
               colors={colors}
-              onPress={() => navigate('privacy')}
+              onPress={() => navigate('/privacy')}
             />
-            <MenuRow icon="help-outline" label="Help and support" colors={colors} onPress={() => navigate('help')} />
-          </View>
+            <MenuRow icon="help-outline" label="Help and support" colors={colors} onPress={() => navigate('/help')} />
+          </ScrollView>
 
           <Text style={[styles.version, { color: colors.mutedForeground }]}>
             Version 0.4 prototype
@@ -309,6 +303,7 @@ const styles = StyleSheet.create({
   countryChip: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
   countryText: { fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 16 },
   error: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, marginBottom: 8 },
+  scroll: { flex: 1 },
   items: { gap: 2 },
   menuRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12 },
   rowLabel: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -317,7 +312,6 @@ const styles = StyleSheet.create({
   value: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, marginLeft: 'auto' },
   badge: { minWidth: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  editor: { alignItems: 'flex-start', paddingBottom: 8 },
-  link: { fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 18 },
+  editor: { paddingBottom: 8 },
   version: { marginTop: 'auto', fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },
 });

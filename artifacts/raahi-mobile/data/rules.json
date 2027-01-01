@@ -3,32 +3,64 @@
     "id": "UK-R1",
     "country": "UK",
     "topic": "Driving side",
+    "pakistan_en": "Traffic keeps to the left.",
+    "pakistan_ur": "ٹریفک سڑک کے بائیں طرف چلتی ہے۔",
+    "local_en": "Traffic keeps to the left.",
+    "local_ur": "ٹریفک سڑک کے بائیں طرف چلتی ہے۔",
     "tip_en": "Your lane position should feel familiar. Stay alert at roundabouts and junctions, where the local rules still need learning.",
     "tip_ur": "سڑک پر آپ کی لین کی پوزیشن جانی پہچانی لگے گی۔ گول چکروں اور چوراہوں پر خاص طور پر چوکس رہیں، کیونکہ وہاں کے مقامی قواعد پھر بھی سیکھنے ہوتے ہیں۔",
-    "source_ref": "UK Highway Code"
+    "pakistan_status": "general_observation",
+    "local_status": "source_checked",
+    "local_source_ref": "UK Highway Code, Rule 160",
+    "local_source_url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "local_checked_on": "2027-01-01"
   },
   {
     "id": "UK-R2",
     "country": "UK",
     "topic": "Speed units",
+    "pakistan_en": "Speed limits and speedometers usually use kilometres per hour (km/h).",
+    "pakistan_ur": "رفتار کی حدیں اور اسپیڈو میٹر عموماً کلومیٹر فی گھنٹہ (km/h) میں ہوتے ہیں۔",
+    "local_en": "Road signs show speed limits in miles per hour (mph).",
+    "local_ur": "سڑک کے نشانات رفتار کی حد میل فی گھنٹہ (mph) میں دکھاتے ہیں۔",
     "tip_en": "A 30 mph limit is about 48 km/h. Do not read UK signs as km/h.",
     "tip_ur": "30 میل فی گھنٹہ تقریباً 48 کلومیٹر فی گھنٹہ کے برابر ہے۔ برطانوی نشانات کو کلومیٹر فی گھنٹہ نہ سمجھیں۔",
-    "source_ref": "UK Highway Code"
+    "pakistan_status": "general_observation",
+    "local_status": "source_checked",
+    "local_source_ref": "UK Highway Code, Rule 124",
+    "local_source_url": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "local_checked_on": "2027-01-01"
   },
   {
     "id": "ON-R1",
     "country": "ON",
     "topic": "Driving side",
+    "pakistan_en": "Traffic keeps to the left.",
+    "pakistan_ur": "ٹریفک سڑک کے بائیں طرف چلتی ہے۔",
+    "local_en": "Traffic keeps to the right.",
+    "local_ur": "ٹریفک سڑک کے دائیں طرف چلتی ہے۔",
     "tip_en": "This is the opposite of Pakistan. Take extra care at junctions, when turning and when entering a road.",
     "tip_ur": "یہ پاکستان کے بالکل برعکس ہے۔ چوراہوں پر، مڑتے وقت اور سڑک میں داخل ہوتے وقت خاص احتیاط کریں۔",
-    "source_ref": "Ontario Driver's Handbook"
+    "pakistan_status": "general_observation",
+    "local_status": "source_checked",
+    "local_source_ref": "Official MTO Driver's Handbook",
+    "local_source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook",
+    "local_checked_on": "2027-01-01"
   },
   {
     "id": "ON-R2",
     "country": "ON",
     "topic": "Speed units",
+    "pakistan_en": "Speed limits and speedometers usually use kilometres per hour (km/h).",
+    "pakistan_ur": "رفتار کی حدیں اور اسپیڈو میٹر عموماً کلومیٹر فی گھنٹہ (km/h) میں ہوتے ہیں۔",
+    "local_en": "Speed limits are in km/h. With no sign posted, the usual limit in cities and towns is 50 km/h.",
+    "local_ur": "رفتار کی حدیں کلومیٹر فی گھنٹہ میں ہوتی ہیں۔ نشان نہ ہونے پر شہروں اور قصبوں میں عام حد 50 کلومیٹر فی گھنٹہ ہے۔",
     "tip_en": "The unit is the same as in Pakistan, but check the posted sign every time, because limits differ by road.",
     "tip_ur": "اکائی پاکستان جیسی ہی ہے، لیکن ہر بار لگا ہوا نشان دیکھیں، کیونکہ مختلف سڑکوں پر حدیں مختلف ہوتی ہیں۔",
-    "source_ref": "Ontario Driver's Handbook"
+    "pakistan_status": "general_observation",
+    "local_status": "source_checked",
+    "local_source_ref": "Official MTO Driver's Handbook",
+    "local_source_url": "https://www.ontario.ca/document/official-mto-drivers-handbook",
+    "local_checked_on": "2027-01-01"
   }
 ]

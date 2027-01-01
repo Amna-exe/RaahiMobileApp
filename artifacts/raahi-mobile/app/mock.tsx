@@ -1,4 +1,4 @@
-// M2-02, M2-03
+// M4-02
 import { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -13,19 +13,16 @@ import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { LanguageToggle, type Language } from '@/components/LanguageToggle';
 import { useColors } from '@/hooks/useColors';
+import { useExitGuard } from '@/hooks/useExitGuard';
 import { EXAM_CONFIGS } from '@/src/config/exams';
+import { UNANSWERED } from '@/src/quiz/mockScoring';
 import { loadSettings } from '@/src/storage/settings';
 import {
   COUNTRY_LABELS,
+  parseCountry,
   questionRepository,
-  type CountryCode,
   type QuizQuestion,
 } from '@/src/data/questionRepository';
-
-function parseCountry(value: string | string[] | undefined): CountryCode | null {
-  if (value === 'UK' || value === 'ON') return value;
-  return null;
-}
 
 function formatTime(seconds: number): string {
   const minutes = Math.floor(seconds / 60);
@@ -50,7 +47,9 @@ export default function MockScreen() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   useEffect(() => {
-    loadSettings().then((settings) => setLanguage(settings.language));
+    loadSettings()
+      .then((settings) => setLanguage(settings.language))
+      .catch(() => undefined);
   }, []);
   const deadlineRef = useRef<number | null>(null);
   const submittedRef = useRef(false);
@@ -94,6 +93,13 @@ export default function MockScreen() {
     };
   }, [country, exam]);
 
+  const leave = useExitGuard({
+    active: questions.length > 0,
+    title: 'Leave the mock test?',
+    message: 'Your answers will be lost and no result will be saved.',
+    actionLabel: 'Leave test',
+  });
+
   function submitMock() {
     if (!country || submittedRef.current || questions.length === 0) return;
     submittedRef.current = true;
@@ -102,7 +108,7 @@ export default function MockScreen() {
       params: {
         country,
         questionIds: questions.map((question) => question.id).join(','),
-        answers: answers.map((answer) => answer ?? -1).join(','),
+        answers: answers.map((answer) => answer ?? UNANSWERED).join(','),
         finishedAt: new Date().toISOString(),
       },
     });
@@ -289,7 +295,7 @@ export default function MockScreen() {
             accessibilityRole="button"
             accessibilityLabel="Exit mock test"
             testID="mock-exit"
-            onPress={() => router.replace('/')}
+            onPress={() => void leave()}
             style={[styles.iconButton, { backgroundColor: colors.card }]}
           >
             <Feather name="arrow-left" size={20} color={colors.foreground} />
@@ -448,7 +454,7 @@ export default function MockScreen() {
             <Pressable
               accessibilityRole="button"
               testID="mock-previous"
-              onPress={() => setQuestionIndex((current) => current - 1)}
+              onPress={() => setQuestionIndex(questionIndex - 1)}
               style={({ pressed }) => [
                 styles.secondaryButton,
                 { borderColor: colors.border, opacity: pressed ? 0.72 : 1 },
@@ -466,7 +472,7 @@ export default function MockScreen() {
               if (questionIndex === questions.length - 1) {
                 setIsReviewing(true);
               } else {
-                setQuestionIndex((current) => current + 1);
+                setQuestionIndex(questionIndex + 1);
               }
             }}
             style={({ pressed }) => [

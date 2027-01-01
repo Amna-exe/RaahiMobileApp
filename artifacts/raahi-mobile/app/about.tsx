@@ -1,6 +1,7 @@
-import { router } from 'expo-router';
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
+import { goBack } from '@/src/utils/navigation';
 import { useColors } from '@/hooks/useColors';
 
 export default function AboutScreen() {
@@ -8,7 +9,7 @@ export default function AboutScreen() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.icon}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={goBack} style={styles.icon}>
           <MaterialIcons name="arrow-back" size={24} color={colors.foreground} />
         </Pressable>
         <Text style={[styles.title, { color: colors.foreground }]}>About Raahi</Text>

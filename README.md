@@ -28,8 +28,10 @@ prototype.
 - English and Urdu question text, answer options, and explanations
 - Practice quizzes with immediate feedback
 - Topic filtering and source information
-- Mistakes and bookmarks for later review
-- Saved quiz results and progress summaries
+- Mistakes and bookmarks that can be opened, practised and removed
+- Full mock test with a timer (UK), flags, a final review and a pass result
+- Topic progress and a readiness estimate based on saved answers
+- Pakistan and local rule comparison, with a verification status on each side
 - Optional test-date tracking
 - Offline-first mobile prototype using local device storage
 - Shared TypeScript API schemas and database models for future expansion
@@ -67,5 +69,25 @@ The repository is configured to use pnpm. Do not use npm or Yarn to install
 dependencies.
 
 
+## Commands
+
+Run these from the repository root.
+
+| Command | What it does |
+| --- | --- |
+| `pnpm install` | Installs every workspace package |
+| `pnpm --filter @workspace/raahi-mobile exec expo start` | Starts the app for Expo Go or an emulator |
+| `pnpm --filter @workspace/raahi-mobile test` | Runs all unit and integration tests |
+| `pnpm --filter @workspace/raahi-mobile test:unit` | Runs the unit tests only |
+| `pnpm --filter @workspace/raahi-mobile test:integration` | Runs the integration tests only |
+| `pnpm run typecheck` | Type checks every package |
+| `pnpm run validate:data` | Checks the structure of the question bank |
+
+## Progress documents
+
+- [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
+- [Phase 1 report: changes, decisions, test results and limitations](docs/PHASE_1_REPORT.md)
+
+## License
 
 This project is released under the MIT license.

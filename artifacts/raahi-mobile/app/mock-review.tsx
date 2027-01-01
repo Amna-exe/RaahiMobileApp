@@ -1,4 +1,4 @@
-// M2-04
+// M4-04
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -13,13 +13,14 @@ import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { LanguageToggle, type Language } from '@/components/LanguageToggle';
 import { useColors } from '@/hooks/useColors';
+import { SourceLine } from '@/src/components/ui/SourceLine';
 import {
   COUNTRY_LABELS,
+  parseCountry,
   questionRepository,
-  type CountryCode,
   type QuizQuestion,
 } from '@/src/data/questionRepository';
-import { loadMockMistakes } from '@/src/storage/mistakes';
+import { UNANSWERED } from '@/src/quiz/mockScoring';
 import { loadSettings } from '@/src/storage/settings';
 
 interface ReviewedWrongAnswer {
@@ -27,28 +28,15 @@ interface ReviewedWrongAnswer {
   selectedIndex: number;
 }
 
-function getParam(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
-
-function parseCountry(value: string | string[] | undefined): CountryCode | null {
-  const country = getParam(value);
-  if (country === 'UK' || country === 'ON') return country;
-  return null;
-}
-
 export default function MockReviewScreen() {
   const colors = useColors();
   const params = useLocalSearchParams<{
-    country?: string | string[];
-    finishedAt?: string | string[];
-    questionIds?: string | string[];
-    answers?: string | string[];
+    country?: string;
+    questionIds?: string;
+    answers?: string;
   }>();
   const country = parseCountry(params.country);
-  const finishedAt = getParam(params.finishedAt);
-  const questionIdsValue = getParam(params.questionIds);
-  const answersValue = getParam(params.answers);
+  const { questionIds: questionIdsValue, answers: answersValue } = params;
   const questionIds = questionIdsValue?.split(',').filter(Boolean) ?? [];
   const answers = answersValue?.split(',').map(Number) ?? [];
   const [language, setLanguage] = useState<Language>('en');
@@ -56,14 +44,14 @@ export default function MockReviewScreen() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   useEffect(() => {
-    loadSettings().then((settings) => setLanguage(settings.language));
+    loadSettings()
+      .then((settings) => setLanguage(settings.language))
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {
     if (
       !country ||
-      !finishedAt ||
-      Number.isNaN(Date.parse(finishedAt)) ||
       questionIds.length === 0 ||
       questionIds.length !== answers.length
     ) {
@@ -72,30 +60,19 @@ export default function MockReviewScreen() {
     }
 
     let active = true;
-    Promise.all([
-      questionRepository.getQuestions(country),
-      loadMockMistakes(),
-    ])
-      .then(([bank, savedMistakes]) => {
+    questionRepository
+      .getQuestions(country)
+      .then((bank) => {
         const questionsById = new Map(
           bank.map((question) => [question.id, question]),
-        );
-        const savedForAttempt = new Map(
-          savedMistakes
-            .filter(
-              (mistake) =>
-                mistake.country === country &&
-                mistake.finishedAt === finishedAt,
-            )
-            .map((mistake) => [mistake.questionId, mistake.selectedIndex]),
         );
         const reviewed = questionIds.flatMap((id, index) => {
           const question = questionsById.get(id);
           if (!question) return [];
-          const selectedIndex = savedForAttempt.get(id) ?? answers[index] ?? -1;
+          const selectedIndex = answers[index] ?? UNANSWERED;
           if (
             !Number.isInteger(selectedIndex) ||
-            selectedIndex < 0 ||
+            selectedIndex < UNANSWERED ||
             selectedIndex > 3 ||
             selectedIndex === question.correct_index
           ) {
@@ -110,7 +87,7 @@ export default function MockReviewScreen() {
         }
       })
       .catch(() => {
-        if (active) setLoadError('Wrong answers could not be loaded.');
+        if (active) setLoadError('Missed questions could not be loaded.');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -119,7 +96,7 @@ export default function MockReviewScreen() {
     return () => {
       active = false;
     };
-  }, [answersValue, country, finishedAt, questionIdsValue]);
+  }, [answersValue, country, questionIdsValue]);
 
   if (!country) return null;
 
@@ -128,7 +105,7 @@ export default function MockReviewScreen() {
       <SafeAreaView style={[styles.centered, { backgroundColor: colors.background }]}>
         <ActivityIndicator color={colors.primary} />
         <Text style={[styles.supportingText, { color: colors.mutedForeground }]}>
-          Loading wrong answers…
+          Loading missed questions…
         </Text>
       </SafeAreaView>
     );
@@ -173,7 +150,7 @@ export default function MockReviewScreen() {
             <Feather name="arrow-left" size={20} color={colors.foreground} />
           </Pressable>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            Review wrong answers
+            Review missed questions
           </Text>
           <LanguageToggle language={language} onChange={setLanguage} />
         </View>
@@ -184,7 +161,7 @@ export default function MockReviewScreen() {
 
         {wrongAnswers.length === 0 ? (
           <Text style={[styles.supportingText, { color: colors.mutedForeground }]}>
-            No wrong answers to review.
+            No missed questions to review.
           </Text>
         ) : (
           <View style={styles.questionList}>
@@ -224,9 +201,11 @@ export default function MockReviewScreen() {
                       isUrdu && styles.urduText,
                     ]}
                   >
-                    {(isUrdu
-                      ? question.options_ur
-                      : question.options_en)[selectedIndex]}
+                    {selectedIndex === UNANSWERED
+                      ? isUrdu
+                        ? 'جواب نہیں دیا'
+                        : 'Not answered'
+                      : (isUrdu ? question.options_ur : question.options_en)[selectedIndex]}
                   </Text>
                 </View>
                 <View
@@ -259,6 +238,7 @@ export default function MockReviewScreen() {
                 >
                   {isUrdu ? question.explanation_ur : question.explanation_en}
                 </Text>
+                <SourceLine reference={question.source_ref} url={question.source_url} />
               </View>
             ))}
           </View>

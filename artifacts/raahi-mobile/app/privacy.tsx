@@ -1,8 +1,11 @@
-import { Alert } from 'react-native';
+import { useState } from 'react';
 import { router } from 'expo-router';
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
+import { goBack } from '@/src/utils/navigation';
 import { useColors } from '@/hooks/useColors';
+import { confirm } from '@/src/utils/confirm';
 import { clearAllData } from '@/src/storage/settings';
 
 const disclaimer =
@@ -10,26 +13,28 @@ const disclaimer =
 
 export default function PrivacyScreen() {
   const colors = useColors();
-  function deleteData() {
-    Alert.alert(
+  const [failed, setFailed] = useState(false);
+
+  async function deleteData() {
+    const agreed = await confirm(
       'Delete all data?',
       'This removes your profile, settings, progress, mistakes, bookmarks, and saved results from this device.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete all data',
-          style: 'destructive',
-          onPress: () => {
-            void clearAllData().then(() => router.replace('/onboarding'));
-          },
-        },
-      ],
+      'Delete all data',
     );
+    if (!agreed) return;
+    try {
+      await clearAllData();
+      if (router.canDismiss()) router.dismissAll();
+      router.replace('/onboarding');
+    } catch {
+      setFailed(true);
+    }
   }
+
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} style={styles.icon}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={goBack} style={styles.icon}>
           <MaterialIcons name="arrow-back" size={24} color={colors.foreground} />
         </Pressable>
         <Text style={[styles.title, { color: colors.foreground }]}>Privacy and disclaimer</Text>
@@ -43,13 +48,16 @@ export default function PrivacyScreen() {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Delete all my data on this device"
-        onPress={deleteData}
+        onPress={() => void deleteData()}
         style={[styles.deleteButton, { backgroundColor: colors.destructive }]}
       >
         <Text style={[styles.deleteText, { color: colors.destructiveForeground }]}>
           Delete all my data on this device
         </Text>
       </Pressable>
+      {failed ? (
+        <Text style={[styles.body, { color: colors.error }]}>Could not delete your data. Try again.</Text>
+      ) : null}
     </SafeAreaView>
   );
 }
